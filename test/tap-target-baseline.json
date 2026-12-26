@@ -1,0 +1,9 @@
+{
+  "_README": "Known exceptions to this check. The list may only shrink.",
+  "recorded": "2026-08-20",
+  "paidDownTo2": "2026-08-21",
+  "paidDownTo0": "2026-09-04",
+  "measuredWith": "Chromium 375x812, after document.fonts.ready, via the test/functional.spec.js tap-target sweep",
+  "knownShortClasses": [],
+  "_debt": {}
+}

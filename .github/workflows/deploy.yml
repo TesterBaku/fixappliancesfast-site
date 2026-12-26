@@ -1,0 +1,136 @@
+name: Deploy to GitHub Pages
+
+on:
+  pull_request:
+    branches:
+      - master
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Retried: the step intermittently fails when the runner cannot resolve the
+      # Ubuntu apt mirror (azure.archive.ubuntu.com) during --with-deps; a later
+      # attempt usually resolves. Three tries, 20 s apart, then fail the job.
+      - name: Install Chromium
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "Install Chromium attempt $attempt failed"
+            [ "$attempt" -lt 3 ] && sleep 20
+          done
+          exit 1
+
+      - name: Static checks
+        run: npm test
+
+      - name: Screenshot checks
+        run: npm run screenshot
+
+      - name: Functional checks
+        run: npm run test:functional
+
+  package:
+    name: Package site
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    permissions:
+      contents: read
+      actions: write   # list and delete this run's own leftover Pages artifacts
+    runs-on: ubuntu-latest
+    steps:
+      # A fresh runner/checkout keeps validation dependencies and test outputs
+      # out of the public artifact, while checking out the same event revision.
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Strip committed dev/internal files so they are not served on the public
+      # Pages domain (rules, plans, logs, agent configs, build inputs and scripts, tests).
+      # Runs against the throwaway CI checkout only; the repo is untouched.
+      # The static site references none of these at runtime.
+      - name: Prune non-public files
+        run: |
+          rm -rf .claude .agents .codex .hermes .impeccable \
+                 tasks logs test scripts docs .github .husky \
+                 data partials social review-artifacts \
+                 AGENTS.md CLAUDE.md PRODUCT.md DESIGN.md README.md CONTRIBUTING.md \
+                 package.json package-lock.json skills-lock.json \
+                 playwright.config.js tailwind.config.js \
+                 .mcp.json .env.example .editorconfig .gitattributes .gitignore \
+                 .secretlintignore .secretlintrc.json
+
+      # deploy-pages fails unless exactly one "github-pages" artifact exists on
+      # the run. A full re-run ("Re-run all jobs") uploads again beside the one
+      # the earlier attempt left, which then fails with "Artifact count is 2",
+      # so delete what earlier attempts left before uploading.
+      - name: Remove Pages artifacts left by earlier attempts of this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A failed list must stop the step, not read as "nothing to delete":
+          # try three times, then fail before anything is uploaded or deployed.
+          listed=no
+          for attempt in 1 2 3; do
+            if ids=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[] | select(.name == "github-pages") | .id'); then
+              listed=yes
+              break
+            fi
+            echo "Listing artifacts failed (attempt $attempt), retrying"
+            sleep 5
+          done
+          if [ "$listed" != "yes" ]; then
+            echo "Could not list this run's artifacts after 3 attempts" >&2
+            exit 1
+          fi
+          printf '%s\n' "$ids" | grep . | while read -r id; do
+            echo "Deleting leftover artifact $id"
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id"
+          done
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: package
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

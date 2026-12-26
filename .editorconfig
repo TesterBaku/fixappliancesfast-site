@@ -1,0 +1,10 @@
+root = true
+
+[*]
+charset = utf-8
+
+[*.sh]
+end_of_line = lf
+
+[.husky/*]
+end_of_line = lf
