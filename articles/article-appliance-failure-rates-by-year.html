@@ -116,8 +116,8 @@
     .signs dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #555; margin-bottom: 4px; }
     .signs dd { font-size: 15px; color: #444; line-height: 1.7; margin: 0; }
     .article-body .src { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 8px; }
-    .article-body ol.steps { margin: 6px 0 0 20px; }
-    .article-body ol.steps li { margin-bottom: 6px; }
+    .article-body :is(ol, ul).steps { margin: 6px 0 0 20px; }
+    .article-body :is(ol, ul).steps li { margin-bottom: 6px; }
     .article-body .inline-cta h2 { font-size: 20px; font-weight: 700; letter-spacing: 0; margin: 0 0 8px; color: #fff; }
     .article-body .inline-cta p { font-size: 14px; color: #fff; line-height: 1.6; margin-bottom: 20px; }
     .article-body .inline-cta > a { color: #aa3210; font-weight: 700; }
@@ -636,7 +636,7 @@
       <p>For each appliance below, you'll find what you can safely check and what the signs point to. By a bigger job we mean the sealed cooling system, a motor, the tub bearings or a main control board. Prices depend on the brand and model, and our <a href="../pages/appliance-repair-cost-orange-county.html">pricing guide</a> has the ranges.</p>
 
       <div class="callout">
-        <strong>Smell gas? Leave right away.</strong> Don't touch the appliance, light anything or flip a switch. Once you are outside, call 911 or your gas company. For SoCalGas customers that is <span style="white-space:nowrap">1-800-427-2200</span>.
+        <strong>Smell gas? Leave right away.</strong> On your way out, don't touch the appliance, light anything, flip a switch, use a phone or start a car. Once you are outside and well away, call 911 or your gas company. For SoCalGas customers that is <span style="white-space:nowrap">1-800-427-2200</span>.
       </div>
 
       <p><strong>Before you check anything:</strong> settings, doors and sounds can be checked with the power on. Before you clean, reach in or look at parts, unplug the appliance or switch off its breaker. The one exception is watching a gas oven's igniter from a safe distance while the oven is on; don't reach in or touch it. Don't take panels off, and leave gas parts alone.</p>
@@ -657,7 +657,7 @@
 
       <dl class="signs">
         <div><dt>Check first</dt><dd>The temperature setting. Both doors closing fully, with the gaskets sealing. Nothing tall blocking the air vents inside. If the food is warming, move it to a cooler. If your manual says the condenser coils need cleaning, unplug the refrigerator first; GE says most models built since 2001 don't need coil cleaning, though compact and smaller top-freezer models still do.</dd></div>
-        <div><dt>Needs a test</dt><dd>It is still warm 24 hours after you set the controls. GE says you may need service at that point. The cause can be a small part or the sealed system, so have it tested before anyone blames the compressor.</dd></div>
+        <div><dt>Needs a test</dt><dd>It still doesn't keep food cold after those checks. The cause can be a small part or the sealed system, so have it tested before anyone blames the compressor.</dd></div>
         <div><dt>Points to a bigger job</dt><dd>A compressor that tests bad, or lost refrigerant. Sealed-system work is a job for a qualified technician, and for many refrigerants federal rules require EPA Section 608 certification.</dd></div>
       </dl>
       <p class="src">Sources: GE Appliances, U.S. EPA.</p>
@@ -666,7 +666,11 @@
       <h3 class="appl" id="washer">Washing Machine</h3>
 
       <dl class="signs">
-        <div><dt>Check first</dt><dd>Stopped mid-cycle? Wait a few minutes. GE says pauses of up to 3 minutes between cycles are normal on many models. Look for a kinked drain hose. If your front-loader has a small access door low on the front, the pump filter is behind it. Unplug the washer first. Water will come out and may be hot, so let it cool and have towels and a shallow pan ready. Then clean the filter the way your manual shows.</dd></div>
+        <div><dt>Check first</dt><dd><ul class="steps">
+            <li>Stopped mid-cycle? Wait a few minutes. GE says pauses of up to 3 minutes between cycles are normal on many models.</li>
+            <li>Look for a kinked drain hose.</li>
+            <li>If your front-loader has a small access door low on the front, the pump filter is behind it. Unplug the washer first. Water will come out and may be hot, so let it cool and have towels and a shallow pan ready. Then clean the filter the way your manual shows.</li>
+          </ul></dd></div>
         <div><dt>Points to a single part</dt><dd>It won't drain and the hose is clear: the pump filter may be clogged. GE says small items from pockets can get as far as the drain pump. If the tub sits full of water and only hums, GE says to schedule service. It won't spin: Bosch lists a blocked pump and a worn-out drive belt among the causes.</dd></div>
         <div><dt>Points to a bigger job</dt><dd>It won't spin, and the cause is a damaged motor or a faulty control board. Bosch says to get professional help for either. Grinding or loud banging that carries on with a balanced load: LG says that can point to bad tub bearings or worn shock absorbers.</dd></div>
       </dl>
@@ -676,17 +680,24 @@
       <h3 class="appl" id="dryer">Dryer</h3>
 
       <dl class="signs">
-        <div><dt>Check first</dt><dd>Clean the lint filter. Check the vent duct for a kink or a blockage, and see that the flap outside opens freely. GE recommends cleaning the whole duct at least once a year. Check the dryer's breaker too. Don't pull a gas dryer away from the wall, because that can strain the gas line.</dd></div>
-        <div><dt>Points to a single part</dt><dd>It tumbles but doesn't heat. Samsung says a blown thermal fuse can prevent heating and needs professional repair. GE warns that lint build-up could make the heaters fail early, so have the vent checked along with the part.</dd></div>
+        <div><dt>Check first</dt><dd>Clean the lint filter. Check the part of the vent duct you can see for a kink, and see that the flap outside opens freely. GE recommends cleaning the whole duct at least once a year. Check the dryer's breaker too. If it has tripped, leave it off and call a technician. Don't pull a gas dryer away from the wall, because that can strain the gas line.</dd></div>
+        <div><dt>Points to a single part</dt><dd>It tumbles but doesn't heat. The part that makes the heat, or a safety part that cuts it off, needs testing by a technician. GE warns that lint build-up could make the heaters fail early, so have the vent checked along with the part.</dd></div>
         <div><dt>Stop using it</dt><dd>If it smells of burning or gets much hotter than usual. If you see smoke or flames, get out and call 911. Leave a gas dryer's burner and gas valve to a technician.</dd></div>
       </dl>
-      <p class="src">Sources: GE Appliances, Samsung.</p>
+      <p class="src">Source: GE Appliances.</p>
       <p>More: <a href="../pages/dryer-repair-orange-county.html">dryer repair</a> and <a href="article-dryer-repair-cost-orange-county.html">what dryer repairs cost</a>.</p>
 
       <h3 class="appl" id="dishwasher">Dishwasher</h3>
 
       <dl class="signs">
-        <div><dt>Check first</dt><dd>Some models keep a little clean water in the bottom, so check your manual. A tub that stays full is not normal. Switch off its breaker, then clean the filters. Look under the sink for a kinked drain hose. Run the garbage disposal to clear the drain, and never put your hand in it. If you have an air gap by the faucet, lift its cap and clear it. Don't pour drain cleaner into a dishwasher.</dd></div>
+        <div><dt>Check first</dt><dd><ul class="steps">
+            <li>Some models keep a little clean water in the bottom, so check your manual. A tub that stays full is not normal.</li>
+            <li>Switch off its breaker, then clean the filters.</li>
+            <li>Look under the sink for a kinked drain hose.</li>
+            <li>Run the garbage disposal to clear the drain, and never put your hand in it.</li>
+            <li>If you have an air gap by the faucet, lift its cap and clear it.</li>
+            <li>Don't pour drain cleaner into a dishwasher.</li>
+          </ul></dd></div>
         <div><dt>Points to a single part</dt><dd>The filters and hose are clear and water still stands. Bosch says that when a dishwasher stops draining, the pump might be clogged.</dd></div>
         <div><dt>Needs a technician</dt><dd>It still won't drain after those checks. GE says service is needed at that point.</dd></div>
       </dl>
@@ -697,20 +708,20 @@
 
       <dl class="signs">
         <div><dt>Check first</dt><dd>The controls are set to Bake or Broil. The door latch is unlocked after a self-clean. Any knobs you took off for cleaning are back in the right places. On an electric oven, let it cool, switch off the breaker, and look at the lower element for cracks or breaks.</dd></div>
-        <div><dt>Points to a single part</dt><dd>Gas oven: the igniter doesn't glow red, or it glows and the burner doesn't light. One GE range manual says the flame normally comes on in 30 to 90 seconds. Turn the oven off if it doesn't light. If you smell gas, leave and call from outside. Electric oven: a bake element that is cracked or broken.</dd></div>
+        <div><dt>Points to a single part</dt><dd>Gas oven: the igniter glows red but the burner doesn't light. One GE range manual says the flame normally comes on in 30 to 90 seconds. Turn the oven off if it doesn't light. If you smell gas, leave and call from outside. Electric oven: a bake element that is cracked or broken.</dd></div>
         <div><dt>Needs a technician</dt><dd>A gas oven with no red glow. GE says the igniter, the oven control or another electrical part may be at fault, so have it tested before anyone orders a part.</dd></div>
       </dl>
       <p class="src">Source: GE Appliances.</p>
-      <p>More: <a href="../pages/oven-stove-repair-orange-county.html">oven and stove repair</a> and <a href="article-oven-not-heating-tustin.html">an oven that won't heat</a>.</p>
+      <p>More: <a href="../pages/oven-stove-repair-orange-county.html">oven and stove repair</a>, <a href="article-oven-not-heating-tustin.html">an oven that won't heat</a> and <a href="article-stove-burner-not-lighting-orange-county.html">a burner that won't light</a>.</p>
 
       <h3 class="appl" id="microwave">Microwave Oven</h3>
 
       <dl class="signs">
         <div><dt>Check first</dt><dd>That the Timer function wasn't started by mistake, and that the door closes firmly.</dd></div>
-        <div><dt>Never open the cabinet</dt><dd>GE gives no do-it-yourself repair advice for microwaves, because a capacitor inside can hold a high-voltage charge even after the oven is unplugged. If it runs but doesn't heat, LG says a misaligned door safety switch or a burned-out magnetron is a usual cause. Both are a technician's job.</dd></div>
+        <div><dt>Never open the cabinet</dt><dd>GE gives no do-it-yourself repair advice for microwaves, because a capacitor inside can hold a high-voltage charge even after the oven is unplugged. If it runs but doesn't heat, GE says any one of many components may be at fault and recommends service.</dd></div>
         <div><dt>Stop using it</dt><dd>If the door is bent or warped, doesn't close firmly, or the oven keeps running with the door open. That is the FDA's advice.</dd></div>
       </dl>
-      <p class="src">Sources: GE Appliances, LG, U.S. FDA.</p>
+      <p class="src">Sources: GE Appliances, U.S. FDA.</p>
       <p>We repair microwaves, but a new countertop model often costs less than the repair. Built-in and over-the-range units are more often worth fixing.</p>
 
       <h3 class="appl" id="disposal">Garbage Disposal</h3>
@@ -723,8 +734,8 @@
             <li>Switch the disposal off. Then unplug it under the sink, or switch off its breaker.</li>
             <li>Never put your hand inside, even with the power off.</li>
             <li>From below, fit the small wrench that came with the disposal, or a 1/4-inch Allen wrench, into the hole in the center of the bottom. Work it back and forth until it turns freely in full circles.</li>
-            <li>Shine a flashlight down the drain. Lift out anything you see with tongs or pliers.</li>
             <li>Press the red reset button on the bottom. If it won't stay in, wait ten minutes and try again.</li>
+            <li>Shine a flashlight down the drain. Lift out anything you see with tongs or pliers.</li>
             <li>Restore the power. Turn on the water, then the disposal.</li>
           </ol>
           </dd></div>
@@ -735,7 +746,7 @@
 
       <div class="inline-cta">
         <h2>Need a Diagnosis Before You Decide?</h2>
-        <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or send a request. We repair refrigerators, washers, dryers, dishwashers, ovens, microwaves and garbage disposals across Orange County and parts of Los Angeles and Riverside Counties, with same-day service. $99 service call, applied toward the repair if you go ahead. We name the failed part and give you the price before any work starts.</p>
+        <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or send a request. We repair refrigerators, freezers, washers, dryers, dishwashers, ovens, microwaves and garbage disposals across Orange County and parts of Los Angeles and Riverside Counties, with same-day service. $99 service call, applied toward the repair if you go ahead. We name the failed part and give you the price before any work starts.</p>
         <a href="../pages/contact.html">Request a Repair</a>
       </div>
 
@@ -775,8 +786,7 @@
           <li><strong>Lawrence Berkeley National Laboratory.</strong> Lutz and others, <a href="https://www.osti.gov/servlets/purl/1182737" target="_blank" rel="noopener">Using National Survey Data to Estimate Lifetimes of Residential Appliances</a>, October 2011. Used here only for the point that failure rates rise with age; its lifetime figures are older than the Department of Energy's and are not quoted.</li>
           <li><strong>GE Appliances support.</strong> <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=21185" target="_blank" rel="noopener">Refrigerator not cooling enough</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=23080" target="_blank" rel="noopener">top-load washer will not drain</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=23081" target="_blank" rel="noopener">front-load washer will not drain</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=18058" target="_blank" rel="noopener">dryer taking too long to dry</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=16240" target="_blank" rel="noopener">dishwasher not draining</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=38007" target="_blank" rel="noopener">gas oven does not heat</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=16242" target="_blank" rel="noopener">electric oven doesn't heat</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=110" target="_blank" rel="noopener">microwave runs but does not heat</a>; <a href="https://www.geappliances.com/content/older-pdfs/49-85000.PDF" target="_blank" rel="noopener">gas range owner's manual 49-85000</a> (an older manual, used for the lighting time).</li>
           <li><strong>Bosch.</strong> <a href="https://www.bosch-home.com/us/owner-support/washers/troubleshooting/not-spinning" target="_blank" rel="noopener">Washing machine not spinning</a>; <a href="https://www.bosch-home.com/us/owner-support/get-support/support-selfhelp-dishwashers-cleaning-dishwasher-pump" target="_blank" rel="noopener">Check your dishwasher pump for debris</a>.</li>
-          <li><strong>LG.</strong> <a href="https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT20150045-20152102436296/" target="_blank" rel="noopener">Washing machine is making noise during spin cycle</a>; <a href="https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT20150042-20152215153832/" target="_blank" rel="noopener">Microwave not heating</a> (LG India support pages).</li>
-          <li><strong>Samsung.</strong> <a href="https://www.samsung.com/ae/support/home-appliances/what-to-do-when-the-dryer-does-not-heat/" target="_blank" rel="noopener">What to do when the dryer does not heat</a> (Samsung Gulf support page, written for condensing and heat pump dryers).</li>
+          <li><strong>LG.</strong> <a href="https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT20150045-20152102436296/" target="_blank" rel="noopener">Washing machine is making noise during spin cycle</a> (LG India support page).</li>
           <li><strong>InSinkErator.</strong> <a href="https://www.insinkerator.com/en-us/support/fixing-a-jammed-garbage-disposal" target="_blank" rel="noopener">Fixing a Jammed Garbage Disposal</a>.</li>
           <li><strong>U.S. Environmental Protection Agency.</strong> <a href="https://www.epa.gov/section608/section-608-technician-certification-requirements" target="_blank" rel="noopener">Section 608 Technician Certification Requirements</a>.</li>
           <li><strong>U.S. Food and Drug Administration.</strong> <a href="https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens" target="_blank" rel="noopener">Microwave Ovens</a>.</li>
