@@ -1,0 +1,5 @@
+#!/bin/sh
+# Optional extra checks kept outside this repository.
+if [ -f .claude/githooks/guard.mjs ]; then
+  node .claude/githooks/guard.mjs text "$1" || exit 1
+fi

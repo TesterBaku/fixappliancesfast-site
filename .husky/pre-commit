@@ -19,3 +19,8 @@ node test/repo-hygiene.js --staged || exit 1
 # Staged-only is the correct pre-commit scope and runs in seconds.
 git diff --cached --name-only --diff-filter=ACM -z |
   xargs -0 -r -n 20 npx secretlint --secretlintrc .secretlintrc.json
+
+# Optional extra checks kept outside this repository.
+if [ -f .claude/githooks/guard.mjs ]; then
+  node .claude/githooks/guard.mjs staged || exit 1
+fi
