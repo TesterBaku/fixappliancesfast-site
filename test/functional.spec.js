@@ -7700,14 +7700,20 @@ test('mobile 375px: hero text clears the fixed nav, tables fit, callout paragrap
 // ─── site.js scrollable tables: a hint appears only while a table overflows its wrapper ───
 // Most articles load only site.js (not shared.css), so the cue must style and hide itself.
 test.describe('Scrollable table cue (site.js)', () => {
-  const ARTICLE = '/articles/article-appliance-lifespan-data-2026.html';
   const COST = '/articles/article-rental-appliance-law-los-angeles-county.html';
   const settle = async (page) => { await page.evaluate(() => document.fonts && document.fonts.ready); await page.waitForTimeout(250); };
 
-  test('375px: overflowing table gets a visible hint, tabindex 0, region label', async ({ page }) => {
+  test('375px: every overflowing table gets a visible hint, tabindex 0, region label', async ({ page }) => {
+    // The table is served twice so that a page with several wide tables is covered.
+    await page.route('**' + COST, async (route) => {
+      const res = await route.fetch();
+      const html = (await res.text()).replace(/<div class="stat-table-wrap"[\s\S]*?<\/table>\s*<\/div>/, '$&$&');
+      await route.fulfill({ response: res, body: html });
+    });
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto(ARTICLE);
+    await page.goto(COST);
     await settle(page);
+    await expect(page.locator('.table-scrollable')).toHaveCount(2);
     const wrap = page.locator('.table-scrollable').first();
     await expect(wrap).toHaveAttribute('tabindex', '0');
     await expect(wrap).toHaveAttribute('role', 'region');
@@ -7734,10 +7740,6 @@ test.describe('Scrollable table cue (site.js)', () => {
 
   test('1280px: no hint where the table fits, and the attributes site.js added are removed', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(ARTICLE);
-    await settle(page);
-    await expect(page.locator('.table-scroll-hint:visible')).toHaveCount(0);
-    await expect(page.locator('.table-scrollable')).toHaveCount(0);
     await page.goto(COST);
     await settle(page);
     await expect(page.locator('.table-scroll-hint:visible')).toHaveCount(0);

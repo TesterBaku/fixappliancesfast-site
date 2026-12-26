@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
   <title>The Real Cost of Skipping Appliance Maintenance (2026)</title>
-  <meta name="description" content="What missed appliance maintenance can affect, by appliance type. NFPA dryer-fire data, PNNL condenser-coil guidance, and practical diagnostic guidance." />
+  <meta name="description" content="What skipped appliance maintenance costs, where it has been measured: NFPA fire figures for dryers and cooking, plus the upkeep GE and Bosch recommend." />
   <link rel="canonical" href="https://fixappliancesfast.com/articles/article-maintenance-skip-cost-statistics.html" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
@@ -39,7 +39,7 @@
     .article-hero-img { width: 100%; height: 460px; object-fit: cover; display: block; }
     .article-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.50) 35%, rgba(0,0,0,0.82) 100%); }
     .article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
-    .article-intro { font-size: 17px; color: #444; line-height: 1.85; margin-bottom: 40px; background: #fff7f4; border: 1px solid rgba(232,76,30,0.18); border-radius: 12px; padding: 20px 22px; }
+    .article-intro { font-size: 16px; color: #333; line-height: 1.7; margin-bottom: 28px; background: #eef2f6; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px 20px; }
     .article-body h2 { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 44px 0 14px; }
     .article-body h3 { font-size: 16px; font-weight: 700; color: #111; margin: 28px 0 10px; }
     .article-body p { font-size: 15px; color: #444; line-height: 1.85; margin-bottom: 18px; }
@@ -48,12 +48,10 @@
     .article-body strong { color: #111; font-weight: 600; }
     .article-body a { color: #aa3210; font-weight: 600; text-decoration: none; }
     .article-body a:hover { text-decoration: underline; }
-    .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
-    .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .callout-green { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #166534; line-height: 1.75; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
-    .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .inline-cta h3 { font-size: 20px; font-weight: 700; margin: 0 0 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
+    .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta a { display: inline-block; background: #fff; color: #aa3210; font-size: 14px; font-weight: 700; padding: 10px 24px; border-radius: 8px; text-decoration: none; }
     .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #666; margin-bottom: 28px; flex-wrap: wrap; }
     .breadcrumb a { color: #666; text-decoration: none; }
@@ -77,40 +75,30 @@
     .footer-contact-line { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #b3b3b3; margin-bottom: 10px; }
     .footer-bottom { max-width: 1000px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid #1a1a1a; font-size: 11px; color: #999999; }
 
-    /* CENTERPIECE: preventable-causes table */
-    .cause-table-wrap { overflow-x: auto; margin: 28px 0; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
-    .cause-table { width: 100%; border-collapse: collapse; background: #fff; min-width: 600px; }
-    .cause-table caption { font-size: 11px; color: #666; text-align: left; padding: 12px 16px 8px; font-weight: 600; caption-side: top; }
-    .cause-table th { background: #1a1a2e; color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 13px 16px; text-align: left; white-space: nowrap; }
-    .cause-table td { font-size: 13px; color: #444; padding: 11px 16px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
-    .cause-table tr:last-child td { border-bottom: none; }
-    .cause-table td:first-child { font-weight: 600; color: #111; white-space: nowrap; }
-    .cause-table tr:nth-child(even) { background: #fafafa; }
-    .table-source-note { font-size: 11px; color: #666666; line-height: 1.6; margin-top: 10px; }
+    /* DRYER FIRE FIGURES: two columns at every width, no sideways scroll */
+    .article-body h2.chart-title { margin-top: 0; }
+    .fact-chart { margin: 0 0 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+    .fact-table { width: 100%; border-collapse: collapse; }
+    .fact-table thead th { background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 700; padding: 10px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    .fact-table thead th:last-child { text-align: right; }
+    .fact-table tbody th { font-size: 15px; font-weight: 500; color: #111; text-align: left; padding: 13px 16px; border-top: 1px solid #e2e8f0; line-height: 1.4; }
+    .fact-table tbody td { font-size: 15px; font-weight: 700; color: #111; text-align: right; padding: 13px 16px; border-top: 1px solid #e2e8f0; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.4; }
+    .fact-table tbody tr:first-child th, .fact-table tbody tr:first-child td { border-top: 0; }
+    .article-body p.table-source-note { font-size: 14px; color: #555; line-height: 1.65; margin-bottom: 18px; }
+    .care-list li { margin-bottom: 10px; }
 
-    /* COST COMPARISON table */
-    .price-disclaimer { font-size: 12px; color: #6b7280; font-style: italic; margin: 8px 0 28px; padding: 10px 14px; background: #f9fafb; border-left: 3px solid #d1d5db; border-radius: 4px; }
-
-    /* HEAD STATS */
-    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
-    .stat-card { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); padding: 22px 20px; text-align: center; }
-    .stat-card .stat-num { font-size: 32px; font-weight: 800; color: #aa3210; letter-spacing: -0.5px; line-height: 1; margin-bottom: 8px; }
-    .stat-card .stat-label { font-size: 12px; color: #444; line-height: 1.5; }
-    .stat-card .stat-source { font-size: 10px; color: #666666; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
-
-    /* APPLIANCE SECTION CARDS */
-    .appliance-stat { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); padding: 20px 22px; margin: 20px 0; display: flex; gap: 16px; align-items: flex-start; }
-    .appliance-stat-icon { font-size: 28px; flex-shrink: 0; }
-    .appliance-stat-name { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 4px; }
-    .appliance-stat-life { font-size: 12px; color: #666; margin-bottom: 8px; }
-    .stat-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .stat-chip { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
-    .chip-task { background: #eff6ff; color: #1e40af; }
-    .chip-saving { background: #f0fdf4; color: #166534; }
-    .chip-source { background: #f1f5f9; color: #475569; }
+    /* SERVICE AREA LINK ROWS */
+    .area-links { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
+    .area-links__label { font-size: 12px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .article-body .area-links ul { list-style: none; margin: 0; padding: 0; }
+    .article-body .area-links li { margin: 0; border-bottom: 1px solid #e5e7eb; }
+    .article-body .area-links li:last-child { border-bottom: 0; }
+    .area-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 6px 0; font-size: 14px; font-weight: 600; color: #aa3210; text-decoration: none; }
+    .area-links a:hover { text-decoration: underline; }
+    .area-links a::after { content: "\203A"; font-size: 18px; line-height: 1; color: #aa3210; }
 
     /* TOC */
-    .article-toc { background: #f7fafc; border: 1px solid rgba(232,76,30,0.18); border-radius: 12px; padding: 18px 22px; margin: 0 0 32px; }
+    .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px; margin: 28px 0 8px; }
     .article-toc__label { font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
     .article-toc ol { margin: 0; padding-left: 18px; }
     .article-toc li { margin: 6px 0; font-size: 14px; color: #444; line-height: 1.5; }
@@ -130,9 +118,9 @@
 
     /* REFERENCES */
     .references-block { background: #f7fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 22px 24px; margin: 40px 0 20px; }
-    .references-block h3 { font-size: 13px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 14px; }
+    .references-block h3 { font-size: 13px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.07em; margin: 0 0 14px; }
     .references-block ol { padding-left: 18px; }
-    .references-block li { font-size: 12.5px; color: #555; line-height: 1.7; margin-bottom: 8px; }
+    .references-block li { font-size: 14px; color: #555; line-height: 1.65; margin-bottom: 10px; overflow-wrap: anywhere; }
     .references-block a { color: #aa3210; font-weight: 600; text-decoration: none; }
     .references-block a:hover { text-decoration: underline; }
 
@@ -160,6 +148,12 @@
     @media (max-width: 768px) {
       .article-hero-overlay { background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.85) 100%); }
       h1 { font-size: 28px !important; }
+      .article-hero-img { height: 320px; }
+      .article-wrap { padding: 32px 20px 64px; }
+      .breadcrumb { margin-bottom: 18px; }
+      .article-intro { font-size: 15px; padding: 16px 18px; margin-bottom: 22px; }
+      .inline-cta { padding: 28px 20px; }
+      .article-body h2.chart-title { font-size: 20px; }
       .footer-contact-line a { min-height: 44px; display: inline-flex; align-items: center; }
       .footer-contact-line { min-height: 44px; align-items: center; font-size: 14px; }
       .footer-links a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; font-size: 14px; }
@@ -168,7 +162,6 @@
       .nav-hamburger { display: flex; }
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
       .related-grid { grid-template-columns: 1fr; }
-      .stat-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { .nav-hamburger span { transition: none; } }
       .sticky-mobile-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; height: 56px; }
@@ -220,9 +213,9 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "The Real Cost of Skipping Appliance Maintenance: Repair Statistics by Type (2026)",
+    "headline": "The Real Cost of Skipping Appliance Maintenance: What the Evidence Shows (2026)",
     "image": "https://fixappliancesfast.com/images/real/business/completed-maintenance-refrigerator-jennair-fullerton.jpg",
-    "description": "What missed appliance maintenance can affect, by appliance type. NFPA dryer-fire data, PNNL condenser-coil guidance, and practical diagnostic guidance.",
+    "description": "What skipped appliance maintenance costs, where it has been measured: NFPA fire figures for dryers and cooking, plus the upkeep GE and Bosch recommend.",
     "author": {
       "@type": "Organization",
       "name": "Universal Appliances Repair",
@@ -234,7 +227,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2026-05-23T00:00:00+00:00",
-    "dateModified": "2026-12-24T00:00:00+00:00"
+    "dateModified": "2026-12-26T00:00:00+00:00"
   }
   </script>
   <script type="application/ld+json">
@@ -292,42 +285,26 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Is appliance maintenance actually worth the cost?",
+        "name": "What are the signs of a clogged dryer vent?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For dryers and refrigerators, maintenance has documented safety or performance value. NFPA reports failure to clean as the leading factor in 32 percent of home clothes-dryer fires in its 2014-2018 analysis. Cleaning refrigerator condenser coils every 6 to 12 months, per Pacific Northwest National Laboratory's Building America Solution Center, improves efficiency, performance, and lifespan for applicable accessible-coil models. For washers and dishwashers, the documented case is weaker; follow the appliance manual and address visible wear or leaks promptly."
+          "text": "The U.S. Fire Administration's 2012 report on dryer fires names two: heavy clothes such as jeans or towels taking a long time to dry, and clothes feeling hotter than usual at the end of the cycle. It says a clogged dryer vent is then the likely problem. Have the duct checked and cleared before you keep using the dryer."
         }
       },
       {
         "@type": "Question",
-        "name": "How much does it cost to repair a major appliance in 2026?",
+        "name": "Are gas dryers involved in more fires than electric dryers?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Repair cost depends on the diagnosis, model, parts availability, and labor access. In Orange County, our $99 flat diagnostic fee is applied toward the repair if you proceed, and a final quote is provided before work begins."
+          "text": "Not out of proportion to their numbers. In the National Fire Protection Association figures for 2014 to 2018, 78 percent of the dryers involved in home fires were electric and 22 percent were gas. The report calls that generally consistent with usage: it cites the American Housing Survey, which found that 79 percent of household dryers in 2017 were electric and 21 percent were gas."
         }
       },
       {
         "@type": "Question",
-        "name": "Does cleaning refrigerator coils really matter?",
+        "name": "Can maintenance prevent every breakdown?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Pacific Northwest National Laboratory's Building America Solution Center, part of the U.S. Department of Energy, says cleaning a refrigerator's coils regularly improves its efficiency, performance, and lifespan, and recommends cleaning the condenser coils every 6 to 12 months. The mechanism is straightforward: a compressor that has to run longer to maintain temperature wears out faster, and an overworked sealed system is the most expensive failure on a refrigerator."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the single most preventable appliance failure?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Clothes-dryer fires from lint buildup, by a wide margin. The U.S. National Fire Protection Association (NFPA) tracks an estimated 13,820 home structure fires per year involving clothes dryers, causing 7 civilian deaths, 344 civilian injuries, and $233 million in direct property damage (2014-2018 average). The single leading factor is failure to clean, accounting for 32 percent of these fires. Dust, fiber, and lint were the first item ignited in 27 percent of cases. Clean the lint screen after each load and have the vent path inspected or cleaned when needed."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can maintenance prevent every appliance failure?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No, and the article includes a section on this honestly. Maintenance reduces the rate of preventable failures (dirty coils, clogged vents, biofilm in pumps, hard-water scale), but it does not prevent control board failures, manufacturer defects, normal wear-out of moving parts, or compressor failure on a refrigerator that has reached the end of its expected service life. Maintenance is a probability shift, not insurance. The strongest case for maintenance is on dryers (fire risk reduction) and refrigerators (compressor longevity, per PNNL's coil-cleaning guidance). The case for washer and dishwasher maintenance is real but more modest."
+          "text": "No, and nothing we read claims it can. A December 2026 report by Consumer Reports and the Appliance Standards Awareness Project says that for most types of appliance, breakage rates for those bought within the last five years were 10 percent or below in 2025. Some machines break while they are still nearly new. In our view, upkeep lowers a few avoidable risks, lint in the dryer above all, and it cannot rule out a repair."
         }
       }
     ]
@@ -346,15 +323,15 @@
   </script>
   <meta property="og:site_name" content="Universal Appliances Repair" />
   <meta property="og:title" content="The Real Cost of Skipping Appliance Maintenance (2026)" />
-  <meta property="og:description" content="What missed appliance maintenance can affect, by appliance type. NFPA dryer-fire data, PNNL condenser-coil guidance, and practical diagnostic guidance." />
+  <meta property="og:description" content="What skipped appliance maintenance costs, where it has been measured: NFPA fire figures for dryers and cooking, plus the upkeep GE and Bosch recommend." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://fixappliancesfast.com/articles/article-maintenance-skip-cost-statistics.html" />
   <meta property="og:image" content="https://fixappliancesfast.com/images/real/business/completed-maintenance-refrigerator-jennair-fullerton.jpg" />
   <meta property="article:published_time" content="2026-05-23T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-24T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-26T00:00:00+00:00" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Real Cost of Skipping Appliance Maintenance (2026)" />
-  <meta name="twitter:description" content="What missed appliance maintenance can affect, by appliance type. NFPA dryer-fire data, PNNL condenser-coil guidance, and practical diagnostic guidance." />
+  <meta name="twitter:description" content="What skipped appliance maintenance costs, where it has been measured: NFPA fire figures for dryers and cooking, plus the upkeep GE and Bosch recommend." />
   <meta name="twitter:image" content="https://fixappliancesfast.com/images/real/business/completed-maintenance-refrigerator-jennair-fullerton.jpg" />
   <link rel="preload" as="image" href="../images/real/business/completed-maintenance-refrigerator-jennair-fullerton.webp" fetchpriority="high" type="image/webp" imagesrcset="../images/real/business/completed-maintenance-refrigerator-jennair-fullerton-480w.webp 480w, ../images/real/business/completed-maintenance-refrigerator-jennair-fullerton.webp 1200w" imagesizes="100vw">
 </head>
@@ -535,9 +512,9 @@
       <div style="max-width:760px;margin:0 auto;">
         <div class="article-meta" style="margin-bottom:16px;">
           <span class="meta-tag">Data &amp; Statistics</span>
-          <span style="font-size:12px;color:#fff;">Published May 23, 2026 by <a href="../pages/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">the Universal Appliances Repair Team</a></span>
+          <span style="font-size:12px;color:#fff;">Originally published May 23, 2026 &middot; Updated December 2026 by <a href="../pages/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">the Universal Appliances Repair Team</a></span>
         </div>
-        <h1 style="font-size:36px;font-weight:800;letter-spacing:-0.8px;color:#fff;line-height:1.15;">The Real Cost of Skipping Appliance Maintenance: Repair Statistics by Type (2026)</h1>
+        <h1 style="font-size:36px;font-weight:800;letter-spacing:-0.8px;color:#fff;line-height:1.15;">The Real Cost of Skipping Appliance Maintenance: What the Evidence Shows (2026)</h1>
       </div>
     </div>
   </div>
@@ -549,239 +526,125 @@
       <span style="color:#111;">Cost of Skipping Appliance Maintenance</span>
     </div>
 
-    <p class="article-intro">"Appliance maintenance saves you money" is a claim worth testing. This guide focuses on what NFPA tracks for dryer fires, what Pacific Northwest National Laboratory documents for refrigerator coil cleaning, and where the evidence is strong enough to support practical maintenance guidance.</p>
+    <p class="article-intro"><strong>Short answer:</strong> We found no published dollar figure for the breakdowns that skipped upkeep causes. What has been counted is fire. The National Fire Protection Association estimates 13,820 home fires a year involving dryers, about a third of them caused by a failure to clean (2014 to 2018).</p>
 
     <div class="article-body">
 
-      <p>This is the third article in our statistics cluster, following our <a href="article-appliance-failure-rates-by-year.html">appliance reliability and lifespan guide</a> and <a href="article-appliance-lifespan-data-2026.html">lifespan data by brand tier</a>. Where the first article explains what appliance age can and cannot tell you about a repair decision, this one measures what happens when basic upkeep gets skipped, and what the published evidence says it actually costs.</p>
+      <h2 id="dryer-fires" class="chart-title">Dryer Fires: What the Count Shows</h2>
+
+      <div class="fact-chart">
+        <table class="fact-table">
+          <thead>
+            <tr><th scope="col">U.S. home dryer fires, yearly average</th><th scope="col">2014 to 2018</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Home fires involving a dryer</th><td>13,820</td></tr>
+            <tr><th scope="row">Civilian deaths</th><td>7</td></tr>
+            <tr><th scope="row">Civilian injuries</th><td>344</td></tr>
+            <tr><th scope="row">Direct property damage</th><td>$233 million</td></tr>
+            <tr><th scope="row">Share caused by a failure to clean</th><td>32%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-source-note">Source: National Fire Protection Association, "Home Dryer Fires" (June 2020), the report its website linked when we checked in December 2026. The figures are estimates and count only fires reported to local fire departments.</p>
+
+      <p>The association says the failure to clean "appears to be mainly lint build-up, as 27 percent of dryer fires started when dust, fiber or lint ignited." Cleaning is not the whole story. The same report puts mechanical failures or malfunctions behind 27% of dryer fires and electrical ones behind 16%.</p>
+
+      <p>An older federal study points the same way. Looking at 2008 to 2010, the U.S. Fire Administration found that failure to clean was the leading factor, in 34 percent of clothes dryer fires in residential buildings.</p>
 
       <nav class="article-toc" aria-label="In this guide">
         <p class="article-toc__label">In this guide</p>
         <ol>
-          <li><a href="#headline-stats">The three headline numbers</a></li>
-          <li><a href="#preventable-causes">Preventable-cause breakdown by appliance</a></li>
-          <li><a href="#cost-comparison">Cost comparison: maintenance vs major repair</a></li>
-          <li><a href="#per-appliance">Per-appliance maintenance reality check</a></li>
-          <li><a href="#cant-prevent">What maintenance can't prevent</a></li>
+          <li><a href="#dryer-fires">Dryer fires: what the count shows</a></li>
+          <li><a href="#dryer-care">Dryer upkeep worth doing</a></li>
+          <li><a href="#other-fires">Cooking and washer fires</a></li>
+          <li><a href="#breakdowns">Everyday breakdowns: what the makers advise</a></li>
+          <li><a href="#repair-costs">Household repair prices have risen</a></li>
           <li><a href="#faq">Frequently asked questions</a></li>
           <li><a href="#references">References</a></li>
         </ol>
       </nav>
 
-      <h2 id="headline-stats">The Three Headline Numbers</h2>
+      <h2 id="dryer-care">Dryer Upkeep Worth Doing</h2>
 
-      <p>Three statistics from named, public sources frame this article. Every other claim below traces back to one of them or to a published cost benchmark.</p>
+      <p><strong>Smell gas?</strong> Leave right away. Don't touch the dryer, light anything or flip a switch, and call your gas company or 911 from outside. <strong>If the dryer smells of burning</strong>, stop using it. If you see smoke or flames, get out and call 911.</p>
 
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-num">32%</div>
-          <div class="stat-label">of U.S. clothes-dryer fires are caused by failure to clean, the single leading factor.</div>
-          <div class="stat-source">NFPA, 2014-2018</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">31%</div>
-          <div class="stat-label">of refrigerators with icemakers have a problem by year 5 (n=71,534).</div>
-          <div class="stat-source">Consumer Reports, 2026</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">49%</div>
-          <div class="stat-label">of refrigerators bought since 2015 experienced a problem within the first five years (n=71,534).</div>
-          <div class="stat-source">Consumer Reports, 2026</div>
-        </div>
-      </div>
+      <p>Unplug the dryer before you clean behind it or work on the vent. The steps below come from the U.S. Fire Administration unless another source is named. One caution is our own: don't pull a gas dryer away from the wall yourself, because that can strain the gas line. Have a professional do any duct work that means moving it.</p>
 
-      <p>The NFPA dryer-fire statistic is the most consequential single number in residential appliance safety: <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-fires-involving-clothes-dryers-and-washing-machines" target="_blank" rel="noopener">NFPA's home-dryer-fires report</a> estimates 13,820 home structure fires per year from clothes dryers, with 7 civilian deaths, 344 civilian injuries, and $233 million in direct property damage. The Consumer Reports icemaker-problem rate is the most consequential single number for how often a refrigerator's moving parts, not just its sealed system, actually fail. That same survey of 71,534 refrigerators is the most defensible "how often do appliances actually need service" benchmark for a single appliance category.</p>
-
-      <h2 id="preventable-causes">Preventable-Cause Breakdown by Appliance</h2>
-
-      <p>The data on "what percentage of failures are preventable" is uneven across appliance categories. Dryer fires are the best-documented case, with NFPA tracking specific failure factors. For other appliances, the data is published as broad failure incidence (Consumer Reports member surveys, Yale Appliance service-call rates) rather than preventability percentages. The table below pairs each appliance with the strongest preventability evidence currently published.</p>
-
-      <div class="cause-table-wrap">
-        <table class="cause-table" id="preventable-cause-dataset">
-          <caption>Preventability evidence by appliance category, sourced from NFPA, Consumer Reports, and Yale Appliance</caption>
-          <thead>
-            <tr>
-              <th>Appliance</th>
-              <th>Preventability evidence</th>
-              <th>Source</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Dryer</td>
-              <td>32% of dryer fires caused by failure to clean; 27% of first-ignited items were dust, fiber, or lint</td>
-              <td>NFPA, 2014-2018</td>
-            </tr>
-            <tr>
-              <td>Refrigerator</td>
-              <td>31% of refrigerators with icemakers have a problem by year 5; 49% of all refrigerators bought since 2015 have had any problem.</td>
-              <td>Consumer Reports (n=71,534)</td>
-            </tr>
-            <tr>
-              <td>Washer</td>
-              <td>No federal preventability percentage published. Most catastrophic failure mode is a burst rubber fill hose, addressable by 5-year hose replacement.</td>
-              <td>Industry consensus</td>
-            </tr>
-            <tr>
-              <td>Dishwasher</td>
-              <td>No federal preventability percentage published. Yale Appliance flags that many dishwasher service calls trace to installation, not product failure.</td>
-              <td>Yale Appliance, 2026</td>
-            </tr>
-            <tr>
-              <td>Range / oven</td>
-              <td>Few maintenance-driven failures published. Mechanical simplicity (cast-iron burners, sealed gas valves) limits preventability scope.</td>
-              <td>No published source found</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="table-source-note">Where percentages are not published by a primary source, we cite the closest defensible evidence rather than estimating. This is consistent with the cluster's binding rule that every numeric claim is attributable.</p>
-
-      <div class="callout-blue">
-        <strong>How to read this table:</strong> The dryer-fire row is the strongest case for preventive maintenance anywhere in residential appliances. The refrigerator row is the strongest case for protecting an expensive component, though no published savings percentage supports it. The washer and dishwasher rows are honest acknowledgments that the published data is thinner, the case for maintaining them is real but less quantified.
-      </div>
-
-      <h2 id="cost-comparison">Cost Comparison: Maintenance vs Major Repair</h2>
-
-      <p>There is no reliable national average that can price a particular repair. The diagnosis, model, parts availability, and labor access determine the quote. For a local decision, compare the written repair estimate with a current replacement-and-installation quote for a comparable model.</p>
-
-      <p>Routine maintenance still has practical value where the evidence supports it. Clean the lint screen after every dryer load, address restricted dryer ventilation, and follow the owner's manual for accessible condenser coils, filters, seals, and visible wear. For current Orange County pricing on a diagnosed repair, see our <a href="../pages/appliance-repair-cost-orange-county.html">repair cost guide</a>. Our $99 diagnostic fee is applied toward the repair if you proceed. For Los Angeles County homes and rentals, see <a href="article-maintenance-skip-cost-los-angeles-county.html">what skipping appliance maintenance costs in LA County</a>.</p>
-
-      <h2 id="per-appliance">Per-Appliance Maintenance Reality Check</h2>
-
-      <h3>Dryers: the strongest case for maintenance</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">🌤️</span>
-        <div>
-          <div class="appliance-stat-name">Clothes Dryer</div>
-          <div class="appliance-stat-life">Single most preventable serious appliance risk in U.S. homes.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-task">Task: annual vent cleaning</span>
-            <span class="stat-chip chip-source">Source: NFPA 2014-2018 analysis</span>
-          </div>
-        </div>
-      </div>
-
-      <p>The case for dryer-vent maintenance is one of the clearest documented safety cases for a household appliance. NFPA's 2014-2018 analysis estimates 13,820 home structure fires per year involving clothes dryers, with failure to clean identified in 32% of those fires. Dust, fiber, and lint were the first item ignited in 27% of cases. Clean the lint screen after every load and arrange inspection or cleaning of the vent path when lint buildup, restricted airflow, or the appliance manual indicates it is needed.</p>
-
-      <p>Cleaning the lint trap after every load is the homeowner's job. Cleaning the duct between the dryer and the exterior wall, and the exterior vent itself, is the annual professional task. Households doing laundry daily, or with long duct runs with multiple elbows, should clean more frequently. Our <a href="../articles/article-dryer-repair-cost-orange-county.html">dryer repair cost guide</a> covers what specific dryer failures actually cost in Orange County.</p>
-
-      <h3>Refrigerators: the strongest case for compressor longevity</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">❄️</span>
-        <div>
-          <div class="appliance-stat-name">Refrigerator</div>
-          <div class="appliance-stat-life">No quantified savings figure; a compressor protected from unnecessary wear is the real payoff.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-task">Task: clean coils every 6-12 months</span>
-            <span class="stat-chip chip-source">Source: PNNL; Consumer Reports</span>
-          </div>
-        </div>
-      </div>
-
-      <p>Pacific Northwest National Laboratory's Building America Solution Center is direct about the mechanism, even without a specific dollar figure: dirty condenser coils make the compressor work harder than it needs to, and cleaning them regularly improves a refrigerator's efficiency, performance, and lifespan. The mechanism is unambiguous, a compressor working against a hotter sealed system runs longer and wears out faster, and sealed-system failures are the most expensive thing that goes wrong on a refrigerator. Consumer Reports' 2026 reliability survey of 71,534 refrigerators found that 49% had had a problem by year 5, with icemaker and dispenser issues leading the failure types.</p>
-
-      <p>Cleaning condenser coils is a 15-minute task with a coil brush and a vacuum. PNNL recommends doing it every 6 to 12 months. For a premium built-in like a <a href="../pages/sub-zero-appliance-repair-orange-county.html">Sub-Zero refrigerator</a>, where compressor replacement runs $1,000+ and unit replacement runs $8,000+, this is the highest-ROI maintenance task in the kitchen. Our <a href="article-fridge-maintenance.html">refrigerator maintenance guide</a> covers the full annual routine.</p>
-
-      <h3>Washers: modest preventability, one critical failure mode</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">🫧</span>
-        <div>
-          <div class="appliance-stat-name">Washing Machine</div>
-          <div class="appliance-stat-life">No federal preventability statistic published. Honest case is narrower than the cliché.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-task">Task: replace fill hoses every 5 yr</span>
-            <span class="stat-chip chip-saving">$20-60 prevents catastrophic flood</span>
-            <span class="stat-chip chip-source">Source: industry consensus</span>
-          </div>
-        </div>
-      </div>
-
-      <p>No federal agency publishes a "% of washer failures attributable to preventable causes" statistic. The strongest single recommendation is the one with the highest catastrophic-failure prevention value: replace rubber fill hoses every five years. A burst hose flooding the laundry room is the single most expensive way a washing machine fails, and the only failure mode where the cause is unambiguous (rubber aging predictably). The hoses themselves cost $20-$60 from a hardware store.</p>
-
-      <p>Beyond hose replacement, the honest case for washer maintenance is monthly tub-clean cycles to limit biofilm in front-loaders and avoiding overloads. None of these steps has the same documented safety link as dryer-vent maintenance, so a diagnosis is still needed when a pump, motor, or other component fails.</p>
-
-      <h3>Dishwashers: preventability case is thin</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">🍽️</span>
-        <div>
-          <div class="appliance-stat-name">Dishwasher</div>
-          <div class="appliance-stat-life">Yale Appliance: many service calls trace to installation, not maintenance gaps.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-task">Task: quarterly descaling</span>
-            <span class="stat-chip chip-saving">$5-15 in product; extends heating-element life</span>
-            <span class="stat-chip chip-source">Source: Yale Appliance, manufacturer guides</span>
-          </div>
-        </div>
-      </div>
-
-      <p>Yale Appliance's 2026 service-call analysis flags that many dishwasher service calls trace to poor installation rather than maintenance gaps, water-supply pressure issues, drain-line configuration problems, leveling. Among preventable-by-the-owner failures, hard-water scale buildup on the heating element is the most-cited mechanism, addressable by quarterly descaling cycles ($5-$15 in product cost). Our <a href="article-dishwasher-maintenance-fullerton.html">dishwasher maintenance guide</a> covers the descaling routine for Orange County water hardness, which averages 10-15 grains across most cities.</p>
-
-      <h2 id="cant-prevent">What Maintenance Can't Prevent</h2>
-
-      <p>This section is the honesty test for the article. Maintenance is a probability shift, not insurance. The following failures are essentially independent of maintenance and will happen regardless of how diligent you are:</p>
-
-      <ul>
-        <li><strong>Control board failures.</strong> Electronic boards fail at rates uncorrelated with cleaning or upkeep. Their failure rate rises with age, consistent with the service-life context covered in our <a href="article-appliance-failure-rates-by-year.html">reliability and lifespan guide</a>, and is the dominant late-life failure mode for dishwashers and microwaves.</li>
-        <li><strong>Manufacturer defects.</strong> Year-1 failures are almost always factory defects (the "infant mortality" phase of the bathtub curve). No amount of homeowner maintenance addresses these, that's what the warranty is for.</li>
-        <li><strong>Compressor failure at end of expected life.</strong> An aging refrigerator will lose its compressor eventually, even with twice-yearly coil cleaning. Maintenance shifts the expected failure year, but doesn't make the appliance immortal.</li>
-        <li><strong>Door boot seal failure on front-load washers.</strong> Some degradation is mechanical and unavoidable; tub-clean cycles slow biofilm but don't prevent rubber aging.</li>
+      <ul class="care-list">
+        <li><strong>Lint filter.</strong> Clean it before and after each load, and never run the dryer without it.</li>
+        <li><strong>Behind the dryer.</strong> Clean where lint builds up, as far as you can reach without moving a gas dryer.</li>
+        <li><strong>Vent duct.</strong> Check that it is not damaged, crushed or restricted. Replace foil or plastic duct with rigid, smooth metal duct.</li>
+        <li><strong>Outside vent.</strong> Make sure the cover opens when the dryer is running.</li>
+        <li><strong>Whole duct.</strong> GE Appliances recommends cleaning the ductwork completely at least once a year.</li>
+        <li><strong>Gas dryers.</strong> Have a professional inspect a gas dryer once a year, "to ensure that the gas line and connection are intact and free of leaks."</li>
       </ul>
 
-      <p>The corollary: maintenance is most defensible on dryers (fire prevention) and refrigerators (energy efficiency and compressor longevity). On washers and dishwashers, the case is real but more modest. On microwaves, garbage disposals, and ranges, the case is thinner still, these appliances either fail or they don't, and maintenance does little to shift the probability.</p>
+      <p>Lint is not only a fire risk. GE warns that white plastic vent pipe can collapse and restrict the airflow, so that lint builds up inside the dryer, and "this build-up could cause the heaters to fail prematurely." If a dryer still dries slowly with a clean filter and a clear vent, it needs a diagnosis. Our <a href="article-dryer-repair-cost-orange-county.html">dryer repair cost guide</a> covers the repairs that follow.</p>
 
-      <p>For the decision framework when an appliance does fail, repair vs replace, see our <a href="article-repair-replace.html">repair or replace guide</a>. For service area coverage, we serve all of Orange County including <a href="../pages/appliance-repair-irvine-ca.html">Irvine</a>, <a href="../pages/appliance-repair-anaheim-ca.html">Anaheim</a>, <a href="../pages/appliance-repair-santa-ana-ca.html">Santa Ana</a>, and <a href="../pages/appliance-repair-huntington-beach-ca.html">Huntington Beach</a>.</p>
+      <h2 id="other-fires">Cooking and Washer Fires: Cleaning Plays a Smaller Part</h2>
+
+      <p>The same association counts cooking fires. For 2017 to 2021 it estimates 158,400 home cooking fires a year, and it calls unattended cooking "by far the leading factor." Failure to clean was a factor in 9% of them, about 13,500 fires a year, with an average of 93 injuries and no deaths. Most of those, about 12,500, were confined fires, the kind the report says "did not spread beyond the pan, oven, or other container in which the fire started." The report doesn't say what had gone uncleaned.</p>
+
+      <p>Washing machines are different again. In the association's 2017 report, covering 2010 to 2014, mechanical failures or malfunctions were involved in 44% of home washing machine fires and electrical ones in 42%. Failure to clean was a factor in 3%.</p>
+
+      <h2 id="breakdowns">Everyday Breakdowns: What the Makers Advise</h2>
+
+      <p>Fires get counted. In the sources listed below, we found no figure for how many refrigerator, washer or dishwasher breakdowns come from skipped upkeep, or what they cost. What the makers do publish is care advice. Where your owner's manual says something different, follow the manual.</p>
+
+      <h3>Refrigerator</h3>
+      <p>GE Appliances says that when condenser coils get dirty, "the sealed system does not operate as efficiently as possible." Check your manual before you go looking for them, though. GE says most refrigerators made since 2001 have coils placed where they don't need cleaning, while compact and smaller top-freezer models still do. Coils that need cleaning need it more often with pets that shed or in a dusty spot such as a garage. Unplug the refrigerator before you clean them. With a built-in, our advice is to leave it where it is and switch off its breaker instead. Our <a href="article-fridge-maintenance.html">refrigerator maintenance guide</a> has the rest of the routine.</p>
+
+      <h3>Washing machine</h3>
+      <p>GE recommends replacing the water fill hoses every 5 years. Unplug the washer and shut off both water valves before you undo a hose. For front-load washers, GE recommends cleaning the tub once a month, which it says "will help with mold, mildew, or other odors." That advice is about smell. It makes no claim about breakdowns.</p>
+
+      <h3>Dishwasher</h3>
+      <p>Bosch puts the risk plainly. Food, grease, detergent and water minerals collect on the filter and the interior walls, and "if you let the food build up, it can seriously damage the dishwasher's filter and pump." Switch off the dishwasher's breaker before you reach in. Bosch recommends cleaning the filter every few months, and using a descaler a few times a year to remove hard water deposits and limescale. Our <a href="article-dishwasher-maintenance-fullerton.html">dishwasher maintenance guide</a> walks through the steps.</p>
+
+      <h2 id="repair-costs">Household Repair Prices Have Risen</h2>
+
+      <p>A December 2026 report by Consumer Reports and the Appliance Standards Awareness Project looked at the federal price index for household repairs, a broad category that includes appliance repair. After inflation, it nearly doubled from 1998 to 2023. Prices for major appliances fell by about 55% from 1998 to 2025.</p>
+
+      <p>An index can't price your repair. That takes a diagnosis of your own machine. Our service call is a flat $99, applied toward the repair if you go ahead, and you get a quote before any repair starts. If you're weighing a repair against a new machine, see our <a href="article-repair-replace.html">repair or replace guide</a> and our <a href="article-appliance-lifespan-data-2026.html">appliance life expectancy chart</a>.</p>
+
+      <div class="inline-cta">
+        <h3>Need an Appliance Looked At?</h3>
+        <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or send a request. We repair major kitchen and laundry appliances in Orange County and parts of Los Angeles and Riverside Counties, with same-day service. $99 service call, applied toward the repair if you go ahead. You get a quote before any repair.</p>
+        <a href="../pages/contact.html">Request a Repair</a>
+      </div>
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
       <div class="faq-section">
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">Is appliance maintenance actually worth the cost?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">For dryers and refrigerators, maintenance has documented safety or performance value. NFPA reports failure to clean as the leading factor in 32 percent of home clothes-dryer fires in its 2014-2018 analysis. Cleaning refrigerator condenser coils every 6 to 12 months, per Pacific Northwest National Laboratory's Building America Solution Center, improves efficiency, performance, and lifespan for applicable accessible-coil models. For washers and dishwashers, the documented case is weaker; follow the appliance manual and address visible wear or leaks promptly.</div>
+          <button class="faq-q" aria-expanded="false">What are the signs of a clogged dryer vent?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The U.S. Fire Administration's 2012 report on dryer fires names two: heavy clothes such as jeans or towels taking a long time to dry, and clothes feeling hotter than usual at the end of the cycle. It says a clogged dryer vent is then the likely problem. Have the duct checked and cleared before you keep using the dryer.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">How much does it cost to repair a major appliance in 2026?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">Repair cost depends on the diagnosis, model, parts availability, and labor access. In Orange County, our $99 flat diagnostic fee is applied toward the repair if you proceed, and a final quote is provided before work begins.</div>
+          <button class="faq-q" aria-expanded="false">Are gas dryers involved in more fires than electric dryers?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Not out of proportion to their numbers. In the National Fire Protection Association figures for 2014 to 2018, 78 percent of the dryers involved in home fires were electric and 22 percent were gas. The report calls that generally consistent with usage: it cites the American Housing Survey, which found that 79 percent of household dryers in 2017 were electric and 21 percent were gas.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">Does cleaning refrigerator coils really matter?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">Yes. Pacific Northwest National Laboratory's Building America Solution Center, part of the U.S. Department of Energy, says cleaning a refrigerator's coils regularly improves its efficiency, performance, and lifespan, and recommends cleaning the condenser coils every 6 to 12 months. The mechanism is straightforward: a compressor that has to run longer to maintain temperature wears out faster, and an overworked sealed system is the most expensive failure on a refrigerator.</div>
+          <button class="faq-q" aria-expanded="false">Can maintenance prevent every breakdown?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">No, and nothing we read claims it can. A December 2026 report by Consumer Reports and the Appliance Standards Awareness Project says that for most types of appliance, breakage rates for those bought within the last five years were 10 percent or below in 2025. Some machines break while they are still nearly new. In our view, upkeep lowers a few avoidable risks, lint in the dryer above all, and it cannot rule out a repair.</div>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">What is the single most preventable appliance failure?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">Clothes-dryer fires from lint buildup, by a wide margin. The U.S. National Fire Protection Association (NFPA) tracks an estimated 13,820 home structure fires per year involving clothes dryers, causing 7 civilian deaths, 344 civilian injuries, and $233 million in direct property damage (2014-2018 average). The single leading factor is failure to clean, accounting for 32 percent of these fires. Dust, fiber, and lint were the first item ignited in 27 percent of cases. Clean the lint screen after each load and have the vent path inspected or cleaned when needed.</div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">Can maintenance prevent every appliance failure?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">No, and the article includes a section on this honestly. Maintenance reduces the rate of preventable failures (dirty coils, clogged vents, biofilm in pumps, hard-water scale), but it does not prevent control board failures, manufacturer defects, normal wear-out of moving parts, or compressor failure on a refrigerator that has reached the end of its expected service life. Maintenance is a probability shift, not insurance. The strongest case for maintenance is on dryers (fire risk reduction) and refrigerators (compressor longevity, per PNNL's coil-cleaning guidance). The case for washer and dishwasher maintenance is real but more modest.</div>
-        </div>
-
-      </div>
-
-      <div class="inline-cta">
-        <h3>Need a diagnostic before something gets worse?</h3>
-        <p>Our technicians can spot a maintenance gap before it becomes a major repair. $99 diagnostic fee, applied toward the repair if you proceed. Final quote provided before any work begins. Serving all of Orange County.</p>
-        <a href="../pages/contact.html">Request a Diagnostic</a>
       </div>
 
       <div id="references" class="references-block">
         <h3>References</h3>
         <ol>
-          <li><strong>National Fire Protection Association (NFPA).</strong> "Home Fires Involving Clothes Dryers and Washing Machines" (Marty Ahrens, June 2020; 2014-2018 NFIRS data). Primary source for dryer-fire statistics including the 32% failure-to-clean leading factor. <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-fires-involving-clothes-dryers-and-washing-machines" target="_blank" rel="noopener">nfpa.org</a>.</li>
-          <li><strong>U.S. Fire Administration / FEMA.</strong> "Clothes Dryer Fires in Residential Buildings" (2008-2010 NFIRS data; updated 2018-2020 reporting). Confirms the failure-to-clean leading factor and the dust/fiber/lint first-ignited share. <a href="https://www.usfa.fema.gov/downloads/pdf/statistics/v13i7.pdf" target="_blank" rel="noopener">usfa.fema.gov</a>.</li>
-          <li><strong>Pacific Northwest National Laboratory (PNNL), Building America Solution Center.</strong> "Clean Refrigerator Condenser Coils" (updated 4 August 2025). Primary source for the coil-cleaning mechanism and the 6-12 month cleaning interval. <a href="https://basc.pnnl.gov/diy-guides/clean-refrigerator-condenser-coils" target="_blank" rel="noopener">basc.pnnl.gov</a>.</li>
-          <li><strong>Consumer Reports.</strong> Most and Least Reliable Refrigerator Brands (2026 update; n=71,534 refrigerators bought 2015-2025). Source for the 31% icemaker problem rate at year 5 and the 49% all-cause problem rate at year 5. <a href="https://www.consumerreports.org/appliances/refrigerators/most-and-least-reliable-refrigerator-brands-a8271265835/" target="_blank" rel="noopener">consumerreports.org</a> (brand-level scores paywalled).</li>
-          <li><strong>Yale Appliance Annual Reliability Report 2026.</strong> Service-call data across 33,190 first-year calls. Source for the dishwasher installation-vs-product-failure observation and brand-tier service rate context. <a href="https://blog.yaleappliance.com/the-least-serviced-most-reliable-appliance-brands" target="_blank" rel="noopener">Yale Appliance Blog</a>.</li>
-          <li><strong>U.S. Department of Energy.</strong> Energy Conservation Standards for Refrigerators, Refrigerator-Freezers and Freezers, Direct Final Rule, <a href="https://www.govinfo.gov/content/pkg/FR-2024-01-17/pdf/2023-28978.pdf" target="_blank" rel="noopener">89 FR 3026 (17 January 2024)</a>. Source for the expected-service-life figures behind the wear-out vs preventable-failure framing.</li>
+          <li><strong>National Fire Protection Association.</strong> <a href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/US-Fire-Problem/osdryer.pdf" target="_blank" rel="noopener">Home Dryer Fires</a> (Marty Ahrens, June 2020; yearly averages for 2014 to 2018), linked from <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-fires-involving-clothes-dryers-and-washing-machines" target="_blank" rel="noopener">NFPA's dryer and washing machine fires page</a>.</li>
+          <li><strong>National Fire Protection Association.</strong> <a href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/US-Fire-Problem/Fire-causes/oscooking.pdf" target="_blank" rel="noopener">Home Cooking Fires</a> and its <a href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/US-Fire-Problem/Fire-causes/osCookingTables.pdf" target="_blank" rel="noopener">supporting tables</a> (Shelby Hall and Tucker McGree, September 2023; yearly averages for 2017 to 2021).</li>
+          <li><strong>National Fire Protection Association.</strong> <a href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/US-Fire-Problem/Fire-causes/oswashersdryers.pdf" target="_blank" rel="noopener">Home Fires Involving Clothes Dryers and Washing Machines</a> (Richard Campbell, March 2017; yearly averages for 2010 to 2014).</li>
+          <li><strong>U.S. Fire Administration.</strong> <a href="https://www.usfa.fema.gov/downloads/pdf/statistics/v13i7.pdf" target="_blank" rel="noopener">Clothes Dryer Fires in Residential Buildings (2008-2010)</a>, Topical Fire Report Series, volume 13, issue 7 (August 2012).</li>
+          <li><strong>U.S. Fire Administration.</strong> <a href="https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf" target="_blank" rel="noopener">Clothes Dryer Fire Safety</a> (flyer).</li>
+          <li><strong>GE Appliances</strong> support pages: <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=18058" target="_blank" rel="noopener">Dryer: Taking Too Long to Dry Clothes</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=21185" target="_blank" rel="noopener">Refrigerator: Not Cooling Enough</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=16266" target="_blank" rel="noopener">Refrigerator: Cleaning Condenser Coils</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=22658" target="_blank" rel="noopener">Washer: Inlet Fill Hoses</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=16533" target="_blank" rel="noopener">Front Load Washer: Cleaning the Tub</a>.</li>
+          <li><strong>Bosch.</strong> <a href="https://www.bosch-home.com/us/owner-support/dishwashers/cleaning-maintenance" target="_blank" rel="noopener">Dishwasher cleaning and maintenance</a>.</li>
+          <li><strong>Consumer Reports and Appliance Standards Awareness Project.</strong> <a href="https://appliance-standards.org/sites/default/files/ASAP-CR-Appliances-Report.pdf" target="_blank" rel="noopener">Historical Trends in Appliance Reliability and Service Lifetime</a> (December 2026).</li>
         </ol>
       </div>
 
@@ -800,20 +663,20 @@
               <source srcset="../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch-480w.webp 480w, ../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.webp 1024w" type="image/webp" sizes="(max-width:768px) 100vw, 240px">
               <img src="../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.jpg" alt="Graphite LG front-load washer and dryer side by side in a Foothill Ranch laundry room during a maintenance visit" width="1024" height="768" loading="lazy" style="object-position:center 60%;">
             </picture>
-            <div class="related-card-body"><div class="related-card-cat">Data &amp; Statistics</div><div class="related-card-title">How Long Do Appliances Actually Last? 2026 Lifespan Data by Brand</div></div>
+            <div class="related-card-body"><div class="related-card-cat">Data &amp; Statistics</div><div class="related-card-title">How Long Do Appliances Last? 2026 Life Expectancy Chart</div></div>
           </a>
           <a href="article-fridge-maintenance.html" class="related-card">
             <img src="../images/real/business/technician-working-builtin-refrigerator.jpg" alt="Refrigerator Maintenance" width="743" height="1000" loading="lazy">
             <div class="related-card-body"><div class="related-card-cat">Maintenance</div><div class="related-card-title">7 Refrigerator Maintenance Tips</div></div>
           </a>
         </div>
-        <div style="margin-top:20px;padding-top:16px;border-top:1px solid #eee;">
-          <div style="font-size:11px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">Service Areas</div>
-          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;">
-            <li><a href="../pages/appliance-repair-irvine-ca.html" style="font-size:13px;font-weight:600;color:#aa3210;text-decoration:none;">Appliance Repair in Irvine, CA</a></li>
-            <li><a href="../pages/appliance-repair-anaheim-ca.html" style="font-size:13px;font-weight:600;color:#aa3210;text-decoration:none;">Appliance Repair in Anaheim, CA</a></li>
-            <li><a href="../pages/appliance-repair-santa-ana-ca.html" style="font-size:13px;font-weight:600;color:#aa3210;text-decoration:none;">Appliance Repair in Santa Ana, CA</a></li>
-            <li><a href="../pages/appliance-repair-huntington-beach-ca.html" style="font-size:13px;font-weight:600;color:#aa3210;text-decoration:none;">Appliance Repair in Huntington Beach, CA</a></li>
+        <div class="area-links">
+          <div class="area-links__label">Service Areas</div>
+          <ul>
+            <li><a class="area-link" href="../pages/appliance-repair-irvine-ca.html">Appliance Repair in Irvine, CA</a></li>
+            <li><a class="area-link" href="../pages/appliance-repair-anaheim-ca.html">Appliance Repair in Anaheim, CA</a></li>
+            <li><a class="area-link" href="../pages/appliance-repair-santa-ana-ca.html">Appliance Repair in Santa Ana, CA</a></li>
+            <li><a class="area-link" href="../pages/appliance-repair-huntington-beach-ca.html">Appliance Repair in Huntington Beach, CA</a></li>
           </ul>
         </div>
       </div>
