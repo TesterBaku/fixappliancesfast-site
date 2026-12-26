@@ -12,7 +12,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Appliance Reliability and Lifespan Guide (2026)</title>
-  <meta name="description" content="Practical appliance reliability and lifespan guidance for refrigerators, washers, dryers, dishwashers, ovens, and more, with sourced service-life context." />
+  <meta name="description" content="We found no reliable year-by-year appliance failure rate. Here is what is: first-year service rates, DOE average service life and repair signs by appliance." />
   <link rel="canonical" href="https://fixappliancesfast.com/articles/article-appliance-failure-rates-by-year.html" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
@@ -79,30 +79,59 @@
     .footer-contact-line { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #b3b3b3; margin-bottom: 10px; }
     .footer-bottom { max-width: 1000px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid #1a1a1a; font-size: 11px; color: #999999; }
 
-    /* BATHTUB CURVE VISUAL */
-    .curve-visual { background: #fff; border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.07); padding: 28px 24px; margin: 28px 0; }
-    .curve-phases { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
-    .curve-phase { padding: 18px 16px; text-align: center; }
-    .curve-phase:first-child { background: #fff7ed; border-radius: 10px 0 0 10px; }
-    .curve-phase:nth-child(2) { background: #f0fdf4; }
-    .curve-phase:last-child { background: #fef2f2; border-radius: 0 10px 10px 0; }
-    .curve-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
-    .curve-phase:first-child .curve-label { color: #aa3210; }
-    .curve-phase:nth-child(2) .curve-label { color: #166534; }
-    .curve-phase:last-child .curve-label { color: #991b1b; }
+    /* PHASES */
+    .curve-visual { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; margin: 24px 0; }
+    .article-body .curve-title { font-size: 14px; font-weight: 700; color: #111; line-height: 1.5; margin-bottom: 10px; }
+    .curve-svg { display: block; width: 100%; height: auto; max-height: 90px; margin-bottom: 12px; }
+    .curve-phases { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .curve-phase { background: #f1f5f9; border-radius: 10px; padding: 14px 16px; }
+    .curve-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #555; margin-bottom: 2px; }
     .curve-years { font-size: 18px; font-weight: 800; color: #111; margin-bottom: 4px; }
-    .curve-desc { font-size: 12px; color: #666; line-height: 1.5; }
+    .curve-desc { font-size: 14px; color: #444; line-height: 1.6; }
 
-    /* APPLIANCE SECTION CARDS */
-    .appliance-stat { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); padding: 20px 22px; margin: 20px 0; display: flex; gap: 16px; align-items: flex-start; }
-    .appliance-stat-icon { font-size: 28px; flex-shrink: 0; }
-    .appliance-stat-name { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 4px; }
-    .appliance-stat-life { font-size: 12px; color: #666; margin-bottom: 8px; }
-    .stat-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .stat-chip { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
-    .chip-spike { background: #fff7ed; color: #aa3210; }
-    .chip-safe { background: #f0fdf4; color: #166534; }
-    .chip-source { background: #f1f5f9; color: #475569; }
+    /* DATA ROWS: a real table on wide screens, stacked rows on phones */
+    .data-wrap { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; margin: 20px 0 12px; }
+    .data-rows { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .data-rows caption { text-align: left; font-size: 14px; font-weight: 700; color: #111; line-height: 1.5; padding: 14px 16px 12px; }
+    .data-rows th, .data-rows td { text-align: left; vertical-align: top; padding: 12px 16px; border-top: 1px solid #e2e8f0; line-height: 1.55; color: #444; font-weight: 400; }
+    .data-rows thead th { background: #f1f5f9; font-size: 12px; font-weight: 700; color: #444; line-height: 1.4; }
+    .data-rows tbody th { font-size: 15px; font-weight: 700; color: #111; white-space: nowrap; }
+    .data-rows .dr-none { color: #555; }
+    .data-rows .cap-src { display: none; font-size: 13px; font-weight: 400; color: #555; margin-top: 4px; }
+    .data-rows td span { white-space: nowrap; }
+    @media (max-width: 640px) {
+      .data-rows, .data-rows tbody, .data-rows tr, .data-rows tbody th, .data-rows td { display: block; }
+      .data-rows caption { display: block; }
+      .data-rows .cap-src { display: block; }
+      .data-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .data-rows tbody tr { padding: 12px 16px; border-top: 1px solid #e2e8f0; }
+      .data-rows tbody th, .data-rows td { padding: 0; border: 0; }
+      .data-rows tbody th { white-space: normal; margin-bottom: 4px; }
+      .data-rows td { margin-top: 2px; }
+      .data-rows td::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+    }
+
+    /* SIGNS: per-appliance check / single part / bigger job */
+    .article-body h3.appl { font-size: 18px; margin-top: 32px; }
+    .signs { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 12px; }
+    .signs > div { padding: 14px 16px; border-top: 1px solid #e2e8f0; }
+    .signs > div:first-child { border-top: 0; }
+    .signs dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #555; margin-bottom: 4px; }
+    .signs dd { font-size: 15px; color: #444; line-height: 1.7; margin: 0; }
+    .article-body .src { font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 8px; }
+    .article-body ol.steps { margin: 6px 0 0 20px; }
+    .article-body ol.steps li { margin-bottom: 6px; }
+    .article-body .inline-cta h2 { font-size: 20px; font-weight: 700; letter-spacing: 0; margin: 0 0 8px; color: #fff; }
+    .article-body .inline-cta p { font-size: 14px; color: #fff; line-height: 1.6; margin-bottom: 20px; }
+    .article-body .inline-cta > a { color: #aa3210; font-weight: 700; }
+    .article-body .inline-cta > a:hover { text-decoration: none; }
+
+    /* PREMIUM LINKS: 44px rows */
+    .article-body ul.premium-links { list-style: none; margin: 0; padding: 0; }
+    .article-body .premium-links li { margin: 0; border-top: 1px solid #eee; }
+    .article-body .premium-links li:first-child { border-top: 0; }
+    .article-body .premium-links a { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: #aa3210; text-decoration: none; }
+    .article-body .premium-links a:hover { text-decoration: underline; }
 
     /* TOC */
     .article-toc { background: #f7fafc; border: 1px solid rgba(232,76,30,0.18); border-radius: 12px; padding: 18px 22px; margin: 0 0 32px; }
@@ -126,9 +155,9 @@
 
     /* REFERENCES */
     .references-block { background: #f7fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 22px 24px; margin: 40px 0 20px; }
-    .references-block h3 { font-size: 13px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 14px; }
+    .article-body .references-block h2 { font-size: 13px; font-weight: 700; color: #555; text-transform: uppercase; letter-spacing: 0.07em; margin: 0 0 14px; }
     .references-block ol { padding-left: 18px; }
-    .references-block li { font-size: 12.5px; color: #555; line-height: 1.7; margin-bottom: 8px; }
+    .article-body .references-block li { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 10px; overflow-wrap: anywhere; }
     .references-block a { color: #aa3210; font-weight: 600; text-decoration: none; }
     .references-block a:hover { text-decoration: underline; }
 
@@ -163,9 +192,11 @@
       .nav-cta { display: none; }
       .nav-hamburger { display: flex; }
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-      .curve-phases { grid-template-columns: 1fr; }
-      .curve-phase:first-child { border-radius: 10px 10px 0 0; }
-      .curve-phase:last-child { border-radius: 0 0 10px 10px; }
+      .curve-phases { grid-template-columns: 1fr; gap: 8px; }
+      .article-wrap { padding-top: 24px; }
+      .breadcrumb { margin-bottom: 16px; }
+      .article-intro { font-size: 15px; line-height: 1.7; padding: 16px 18px; margin-bottom: 28px; }
+      .inline-cta { padding: 28px 20px; }
       .related-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { .nav-hamburger span { transition: none; } }
@@ -219,7 +250,7 @@
     "@type": "Article",
     "headline": "Appliance Reliability and Lifespan Guide: What Age Can and Cannot Tell You (2026)",
     "image": "https://fixappliancesfast.com/images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach.jpg",
-    "description": "Practical appliance reliability and lifespan guidance for refrigerators, washers, dryers, dishwashers, ovens, and more, with sourced service-life context.",
+    "description": "We found no reliable year-by-year appliance failure rate. Here is what is: first-year service rates, DOE average service life and repair signs by appliance.",
     "author": {
       "@type": "Organization",
       "name": "Universal Appliances Repair",
@@ -231,7 +262,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2026-05-21T00:00:00+00:00",
-    "dateModified": "2026-12-24T00:00:00+00:00"
+    "dateModified": "2026-12-26T00:00:00+00:00"
   }
   </script>
   <script type="application/ld+json">
@@ -289,26 +320,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What year do most appliances start breaking down?",
+        "name": "Does the brand matter more than the type of appliance?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There is no universal age percentage at which appliances start breaking down. Service-life figures describe a population, while an individual repair decision depends on the model, diagnosis, prior repairs, and parts availability."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Which household appliance has the highest failure rate?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No single appliance category has a universal highest failure rate. Product configuration, model, use, and the type of problem matter more than a broad ranking."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is a 10-year-old appliance worth repairing?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It depends on the diagnosis, repair history, warranty coverage, parts availability, and the written repair and replacement quotes. DOE service-life means describe a population, not the years remaining for one appliance or whether its current repair is worthwhile."
+          "text": "Both matter, and the type can outweigh the brand. In Yale Appliance's 2027 report, LG had the lowest first-year service rate of any brand it ranked, 4.41%. Yet LG's counter-depth refrigerators ran 8.95% while its front-load washers ran 1.92%. Yale adds its own caution: \"No ranking tells the whole story, ours included.\""
         }
       },
       {
@@ -316,23 +331,23 @@
         "name": "Do premium appliances like Sub-Zero or Miele have lower failure rates?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Premium appliances can have different repair considerations because of their design, parts, installation, and replacement options. A brand name alone cannot predict an individual failure, so ask for a diagnosis and a model-specific repair estimate."
+          "text": "We can't say that for premium brands as a group. Miele came in at 6.34% for the first year in Yale Appliance's 2027 report, below the 7.32% average. Yale counts Miele among the brands that sell mostly laundry, and says those post lower rates than luxury brands with harder categories. We don't have a Sub-Zero figure to quote, and we found no open source for later ages."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the bathtub curve in appliance reliability?",
+        "name": "Is a 10-year-old appliance worth repairing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The bathtub curve is a reliability engineering concept, but it does not supply a universal calendar for household appliances. Use it as a general reminder that product history and diagnosis matter, not as a year-by-year repair forecast."
+          "text": "Often, yes, when a single part has failed. The Department of Energy's average service life is above 10 years for all six appliance types it covers in the table on this page, so 10 years is not the end by age alone. Get the failed part named, then compare the repair quote with the price of a comparable new unit, installed."
         }
       },
       {
         "@type": "Question",
-        "name": "How can I tell if my appliance is entering the wear-out phase?",
+        "name": "My appliance failed in its first year. What should I do?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Use age as context alongside changes in performance, prior repairs, warranty coverage, and the diagnosis. A repeated-repair pattern can be useful to discuss with a technician, but no calendar rule can predict the next failure or decide whether to replace a particular appliance."
+          "text": "Check your warranty papers before you pay anyone. If the appliance is still covered, the maker's own service is the one to call, not an independent repair company like ours. Keep the receipt and the model and serial numbers handy when you call."
         }
       }
     ]
@@ -345,21 +360,21 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://fixappliancesfast.com/" },
       { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://fixappliancesfast.com/pages/blog.html" },
-      { "@type": "ListItem", "position": 3, "name": "Appliance Failure Rates by Year", "item": "https://fixappliancesfast.com/articles/article-appliance-failure-rates-by-year.html" }
+      { "@type": "ListItem", "position": 3, "name": "Appliance Reliability and Lifespan Guide", "item": "https://fixappliancesfast.com/articles/article-appliance-failure-rates-by-year.html" }
     ]
   }
   </script>
   <meta property="og:site_name" content="Universal Appliances Repair" />
   <meta property="og:title" content="Appliance Reliability and Lifespan Guide (2026)" />
-  <meta property="og:description" content="Practical appliance reliability and lifespan guidance for refrigerators, washers, dryers, dishwashers, ovens, and more, with sourced service-life context." />
+  <meta property="og:description" content="We found no reliable year-by-year appliance failure rate. Here is what is: first-year service rates, DOE average service life and repair signs by appliance." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://fixappliancesfast.com/articles/article-appliance-failure-rates-by-year.html" />
   <meta property="og:image" content="https://fixappliancesfast.com/images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach.jpg" />
   <meta property="article:published_time" content="2026-05-21T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-24T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-26T00:00:00+00:00" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Appliance Reliability and Lifespan Guide (2026)" />
-  <meta name="twitter:description" content="Practical appliance reliability and lifespan guidance for refrigerators, washers, dryers, dishwashers, ovens, and more, with sourced service-life context." />
+  <meta name="twitter:description" content="We found no reliable year-by-year appliance failure rate. Here is what is: first-year service rates, DOE average service life and repair signs by appliance." />
   <meta name="twitter:image" content="https://fixappliancesfast.com/images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach.jpg" />
   <link rel="preload" as="image" href="../images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach.webp" fetchpriority="high" type="image/webp" imagesrcset="../images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach-480w.webp 480w, ../images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach.webp 768w" imagesizes="100vw">
 </head>
@@ -540,7 +555,7 @@
       <div style="max-width:760px;margin:0 auto;">
         <div class="article-meta" style="margin-bottom:16px;">
           <span class="meta-tag">Data &amp; Statistics</span>
-          <span style="font-size:12px;color:#fff;">Published May 21, 2026 by <a href="../pages/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">the Universal Appliances Repair Team</a></span>
+          <span style="font-size:12px;color:#fff;">Originally published May 21, 2026 &middot; Updated December 2026 by <a href="../pages/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">the Universal Appliances Repair Team</a></span>
         </div>
         <h1 style="font-size:36px;font-weight:800;letter-spacing:-0.8px;color:#fff;line-height:1.15;">Appliance Reliability and Lifespan Guide: What Age Can and Cannot Tell You (2026)</h1>
       </div>
@@ -554,272 +569,265 @@
       <span style="color:#111;">Appliance Reliability and Lifespan Guide</span>
     </div>
 
-    <p class="article-intro">Your refrigerator is 9 years old and just stopped cooling. Your washer is 7 years old and throwing error codes. Age gives useful context, but it cannot predict whether a particular repair will hold. This guide separates sourced service-life information from the diagnosis details that should drive a repair decision.</p>
+    <p class="article-intro"><strong>Short answer:</strong> We found no reliable year-by-year failure rate for home appliances. What we could use: one retailer's first-year numbers (about 7 in 100 new appliances needed a service visit) and the U.S. Department of Energy's average service life, about 11 to 17 years depending on the appliance. Age gives you context. The failed part tells you whether a repair is worth it.</p>
 
     <div class="article-body">
 
-      <p>As an appliance repair company serving Orange County, we track what breaks, when it breaks, and how often. But we also rely on published industry data from Consumer Reports, the U.S. Department of Energy's appliance efficiency-standards rulemakings, and Yale Appliance's annual reliability reports to put individual repair calls into context. This article synthesizes that research into a single reference you can use when an appliance fails and you need to decide: repair or start planning for replacement?</p>
+      <h2 id="at-a-glance">What Is Published, at a Glance</h2>
+
+      <p>Two open sources are worth your time. They measure different things, so read them side by side. Don't blend them into one number.</p>
+
+      <div class="data-wrap">
+        <table class="data-rows">
+          <caption>Service in the first year, and average service life, by appliance<span class="cap-src">Year-one service: Yale Appliance, a New England retailer, units sold Nov 2025 to Oct 2026. Average life: U.S. Department of Energy.</span></caption>
+          <thead>
+            <tr>
+              <th scope="col">Appliance</th>
+              <th scope="col">Needed service in year one (Yale Appliance, units sold Nov 2025 to Oct 2026)</th>
+              <th scope="col">Average service life (U.S. Department of Energy, 2023 and 2024 rules)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Refrigerator</th>
+              <td data-label="Year-one service"><span>Counter-depth 12.77%,</span> <span>built-in 21.13%</span></td>
+              <td data-label="Average life">14.3 years (standard-size)</td>
+            </tr>
+            <tr>
+              <th scope="row">Washing machine</th>
+              <td data-label="Year-one service"><span>Front-load 3.60%,</span> <span>top-load 3.75%</span></td>
+              <td data-label="Average life">13.4 years</td>
+            </tr>
+            <tr>
+              <th scope="row">Dryer</th>
+              <td data-label="Year-one service">Full-size 4.02%</td>
+              <td data-label="Average life">14 years</td>
+            </tr>
+            <tr>
+              <th scope="row">Dishwasher</th>
+              <td data-label="Year-one service">7.15%</td>
+              <td data-label="Average life">15.2 years</td>
+            </tr>
+            <tr>
+              <th scope="row">Range or oven</th>
+              <td data-label="Year-one service"><span>Induction range 5.50%,</span> <span>gas range 7.52%,</span> <span>wall oven 9.54%,</span> <span>pro range 18.37%</span></td>
+              <td data-label="Average life"><span>Gas 14.5 years,</span> <span>electric 16.8 years</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Microwave oven</th>
+              <td data-label="Year-one service" class="dr-none">Not reported</td>
+              <td data-label="Average life">10.78 years</td>
+            </tr>
+            <tr>
+              <th scope="row">Garbage disposal</th>
+              <td data-label="Year-one service" class="dr-none">Not reported</td>
+              <td data-label="Average life" class="dr-none">No figure published</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <nav class="article-toc" aria-label="In this guide">
         <p class="article-toc__label">In this guide</p>
         <ol>
-          <li><a href="#bathtub-curve">The bathtub curve: how appliance failure actually works</a></li>
-          <li><a href="#service-life-context">What service-life data can tell you</a></li>
-          <li><a href="#per-appliance">Per-appliance breakdown</a></li>
-          <li><a href="#brand-tier">Brand and model considerations</a></li>
-          <li><a href="#reading-the-curve">Reading the curve: when to budget for replacement</a></li>
+          <li><a href="#how-to-read">How to read these numbers</a></li>
+          <li><a href="#bathtub-curve">How the risk changes with age</a></li>
+          <li><a href="#per-appliance">By appliance: what to check and what it points to</a></li>
+          <li><a href="#decide">Repair or replace: what matters more than age</a></li>
           <li><a href="#faq">Frequently asked questions</a></li>
-          <li><a href="#references">References</a></li>
+          <li><a href="#references">Sources</a></li>
         </ol>
       </nav>
 
-      <h2 id="bathtub-curve">The Bathtub Curve: How Appliance Failure Actually Works</h2>
+      <h2 id="how-to-read">How to Read These Numbers</h2>
 
-      <p>Reliability engineers use a model called the <strong>bathtub curve</strong> to describe product failure patterns over time. It is a useful concept, but it does not establish a calendar or repair probability for a particular household appliance.</p>
+      <ul class="plain-notes">
+        <li><strong>The Yale Appliance column</strong> is the share of the appliances Yale sold between November 1, 2025 and October 31, 2026 that needed a service visit in their first year. It is one retailer's own service records, from Massachusetts, southern New Hampshire and Rhode Island, for the brands it sells. Yale says it doesn't measure lifespan, and that results may differ elsewhere because of water quality and climate.</li>
+        <li><strong>The Department of Energy column</strong> is the average age at which units are retired, taken from the department's efficiency-standards rules. It is an average, not a deadline. The range figures draw partly on data from the manufacturers' trade group, and the microwave figure covers every kind of microwave oven.</li>
+        <li><strong>What neither one gives</strong> is the chance that a refrigerator, a washer or an oven breaks at age 5, 8 or 12. We looked for an open year-by-year table and found none we could stand behind, so this page doesn't print one.</li>
+      </ul>
+
+      <p>One pattern stands out in the Yale column. Laundry needs the least service in its first year. Built-in refrigerators and pro ranges need the most.</p>
+
+      <p>For the full life expectancy chart, brand notes and care steps, see <a href="article-appliance-lifespan-data-2026.html">How Long Do Appliances Last? 2026 Life Expectancy Chart</a>.</p>
+
+      <h2 id="bathtub-curve">How the Risk Changes With Age</h2>
+
+      <p>Reliability engineers draw failure risk over a product's life as a <strong>bathtub curve</strong>: high at the very start, low and flat through the middle, rising again as parts wear out. The U.S. National Institute of Standards and Technology describes it that way, and says most products spend most of their life on the flat part.</p>
 
       <div class="curve-visual">
-        <p style="font-size:12px;font-weight:700;letter-spacing:0.04em;color:#666;margin-bottom:16px;">The Three Phases of Appliance Reliability</p>
+        <p class="curve-title">The three phases of an appliance's life</p>
+        <svg class="curve-svg" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 8 C 30 8, 46 54, 96 56 L 196 56 C 250 54, 268 30, 296 8" fill="none" stroke="#444" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
         <div class="curve-phases">
           <div class="curve-phase">
-            <div class="curve-label">Phase 1: Infant Mortality</div>
-            <div class="curve-years">Year 1</div>
-            <div class="curve-desc">Factory defects may surface. Manufacturer warranty terms provide useful product-specific context.</div>
+            <div class="curve-label">Phase 1</div>
+            <div class="curve-years">Early</div>
+            <div class="curve-desc">Factory defects show up. Check the warranty before you pay for a repair.</div>
           </div>
           <div class="curve-phase">
-            <div class="curve-label">Phase 2: Useful Life</div>
-            <div class="curve-years">Years 2-8</div>
-            <div class="curve-desc">Use the appliance's history and diagnosis to distinguish an isolated repair from a broader pattern.</div>
+            <div class="curve-label">Phase 2</div>
+            <div class="curve-years">Middle</div>
+            <div class="curve-desc">The quiet stretch. Problems are less likely here than at either end.</div>
           </div>
           <div class="curve-phase">
-            <div class="curve-label">Phase 3: Wear-Out</div>
-            <div class="curve-years">Years 9+</div>
-            <div class="curve-desc">Repeated, different failures can justify a closer repair-or-replace review, but age alone does not decide it.</div>
+            <div class="curve-label">Phase 3</div>
+            <div class="curve-years">Late</div>
+            <div class="curve-desc">Parts wear, and the chance of a failure climbs.</div>
           </div>
         </div>
       </div>
 
-      <p>The curve is a general engineering concept, not a calendar for household appliances. A repair at any age calls for the same practical questions: what failed, whether the part is available, what has already been repaired, and how the written repair estimate compares with a current replacement-and-installation quote.</p>
+      <p>Two of our sources point the same way for appliances. Yale Appliance says problems "tend to show up early or near the end of an appliance's life, not in the middle." A 2011 Lawrence Berkeley National Laboratory paper on appliance lifetimes says the failure rate commonly increases as appliances age. Neither one says in which year a refrigerator or a washer moves from one phase to the next, so the chart has no year numbers.</p>
 
-      <p>Manufacturer warranties are calibrated to this curve. A standard 1-year parts-and-labor warranty covers infant mortality. Extended warranties of 5 or 10 years on specific components (compressors, motors) signal the maker's confidence in those parts through the useful life period. Sub-Zero's 12-year sealed-system warranty, for example, is a direct statement that the company expects those components to survive well into the wear-out phase.</p>
+      <p>A warranty tells you what the maker will cover, not how long the unit will last.</p>
 
-      <h2 id="service-life-context">What Service-Life Data Can Tell You</h2>
+      <h2 id="per-appliance">By Appliance: What to Check and What It Points To</h2>
 
-      <p>Published service-life data describes the age at which appliances in a population are retired. It does not measure the chance that a particular appliance will need a repair this year. Use age as context, then weigh the diagnosed part, prior repairs, availability of parts, and the written repair and replacement quotes.</p>
-
-      <div class="callout-blue">
-        <strong>Use age as context, not a prediction:</strong> A population average cannot tell you whether one appliance has a single repairable problem. Ask whether the diagnosis is isolated, whether there have been repeated failures, and whether parts remain available.
-      </div>
-
-      <h2 id="per-appliance">Per-Appliance Breakdown</h2>
-
-      <h3>Refrigerators</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">❄️</span>
-        <div>
-          <div class="appliance-stat-name">Refrigerator</div>
-          <div class="appliance-stat-life">DOE mean service life: 14.3 years. This is population context, not a repair forecast.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-safe">Service-life context</span>
-            <span class="stat-chip chip-spike">Diagnosis and repair history matter</span>
-            <span class="stat-chip chip-source">Source: Consumer Reports 2024</span>
-          </div>
-        </div>
-      </div>
-
-      <p>Refrigerator configuration changes the parts and systems involved in a diagnosis. Ice-and-water features, defrost components, fans, and sealed-system parts can each require a different repair path; the model number and diagnosed part matter more than a category-wide failure forecast.</p>
-
-      <p>Common refrigerator diagnoses involve the ice maker, defrost system, evaporator fan, or sealed system. A written estimate should identify the affected system and whether the required part is available before you compare repair with replacement.</p>
-
-      <p>For any refrigerator, compare the written repair estimate with a current replacement-and-installation quote for a comparable model. Warranty coverage, cabinet fit, and prior repairs can materially change the decision.</p>
-
-      <h3>Washing Machines</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">🫧</span>
-        <div>
-          <div class="appliance-stat-name">Washing Machine</div>
-          <div class="appliance-stat-life">DOE mean service life: 13.4 years. This is population context, not a repair forecast.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-safe">Service-life context</span>
-            <span class="stat-chip chip-spike">Diagnosis and repair history matter</span>
-            <span class="stat-chip chip-source">Source: Consumer Reports 2022, 2024</span>
-          </div>
-        </div>
-      </div>
-
-      <p>Washer design changes the parts involved in a diagnosis. Front-load and top-load machines can have different failure modes, including door seals, bearings, controls, lid switches, belts, and drain pumps. The diagnosed part and repair history matter more than a brand or design label alone.</p>
-
-      <p>For a bearing, pump, or control issue, ask for a diagnosis and written estimate, then compare that estimate with the current replacement-and-installation cost of a comparable washer. A population mean cannot determine the remaining life of one machine.</p>
-
-      <h3>Dryers</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">🌤️</span>
-        <div>
-          <div class="appliance-stat-name">Dryer (Gas and Electric)</div>
-          <div class="appliance-stat-life">DOE mean service life: 14 years. This is population context, not a repair forecast.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-safe">Service-life context</span>
-            <span class="stat-chip chip-spike">Diagnosis and repair history matter</span>
-            <span class="stat-chip chip-source">Source: Consumer Reports 2024; DOE 2024</span>
-          </div>
-        </div>
-      </div>
-
-      <p>Dryer diagnoses can involve heating elements, igniters, gas-valve coils, thermal fuses, belts, rollers, motors, or controls. The exact part and its availability matter more to a repair decision than an age-based probability.</p>
-
-      <p>A written diagnosis distinguishes an isolated part failure from a broader repair pattern. Compare the estimate for that specific work with a current replacement-and-installation quote before deciding.</p>
-
-      <h3>Dishwashers</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">🍽️</span>
-        <div>
-          <div class="appliance-stat-name">Dishwasher</div>
-          <div class="appliance-stat-life">DOE mean service life: 15.2 years. This is population context, not a repair forecast.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-safe">Service-life context</span>
-            <span class="stat-chip chip-spike">Diagnosis and repair history matter</span>
-            <span class="stat-chip chip-source">Source: Consumer Reports 2024; DOE 2024</span>
-          </div>
-        </div>
-      </div>
-
-      <p>DOE's service-life estimate is population context, not an annual repair-rate forecast. A dishwasher's repair decision depends on the diagnosed part, the unit's repair history, and the availability of the correct replacement part.</p>
-
-      <p>Common dishwasher diagnoses include drain pumps, inlet valves, controls, and spray arms. Compare the written repair estimate with the current replacement-and-installation cost of a comparable model, alongside warranty coverage, parts availability, and prior repairs.</p>
-
-      <h3>Gas and Electric Ranges / Ovens</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">🍳</span>
-        <div>
-          <div class="appliance-stat-name">Range / Oven</div>
-          <div class="appliance-stat-life">Average lifespan: 13-19 years (DOE: gas 14.5, electric 16.8, both AHAM-derived). Among the most durable major appliances.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-safe">Service-life context</span>
-            <span class="stat-chip chip-spike">Diagnosis and repair history matter</span>
-            <span class="stat-chip chip-source">Source: Consumer Reports 2024; DOE 2024 (AHAM-derived)</span>
-          </div>
-        </div>
-      </div>
-
-      <p>Ranges and ovens have relatively simple mechanical systems, but the diagnosis still matters more than an age-based probability. Igniters, bake elements, and controls have different repair paths and parts availability.</p>
-
-      <p>For a range or oven, the diagnosis can involve an igniter, element, control, sensor, or burner component. Compare the written repair estimate with a current replacement-and-installation quote for the exact model; cabinet fit, warranty coverage, and parts availability may matter as much as age.</p>
-
-      <h3>Over-the-Range Microwaves</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">⚡</span>
-        <div>
-          <div class="appliance-stat-name">Over-the-Range Microwave</div>
-          <div class="appliance-stat-life">DOE mean service life: 10.78 years. This is population context, not a repair forecast.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-safe">Service-life context</span>
-            <span class="stat-chip chip-spike">Diagnosis and repair history matter</span>
-            <span class="stat-chip chip-source">Source: Consumer Reports 2024; DOE 2023</span>
-          </div>
-        </div>
-      </div>
-
-      <p>Microwaves combine components such as the magnetron, control board, and door switches. A diagnosis should identify the failed part before you decide between repair and replacement.</p>
-
-      <p>Countertop, over-the-range, and built-in microwaves have different replacement and installation considerations. Ask for a diagnosis and written estimate, then compare it with the current cost of a comparable replacement and any installation work.</p>
-
-      <h3>Garbage Disposals</h3>
-
-      <div class="appliance-stat">
-        <span class="appliance-stat-icon">♻️</span>
-        <div>
-          <div class="appliance-stat-name">Garbage Disposal</div>
-          <div class="appliance-stat-life">Average lifespan: 10-12 years. InterNACHI Standard Estimated Life Expectancy Chart.</div>
-          <div class="stat-chips">
-            <span class="stat-chip chip-safe">Service-life context</span>
-            <span class="stat-chip chip-spike">Diagnosis and repair history matter</span>
-            <span class="stat-chip chip-source">Source: InterNACHI Standard Life Expectancy Chart. Treat as indicative only: it cites no study of its own and tracks the 2007 NAHB survey closely, and DOE publishes no service-life figure for disposals</span>
-          </div>
-        </div>
-      </div>
-
-      <p>Garbage disposals are among the simplest motor-driven appliances in a home, and their repair rates reflect that simplicity. InterNACHI's Standard Estimated Life Expectancy Chart places the average disposal lifespan at 10-12 years. That figure is weaker than the others on this page and we would rather say so than dress it up. The Department of Energy, which supplies every other service-life number here, does not regulate disposals and publishes nothing for them. InterNACHI's chart also cites no underlying study of its own, and its values track the 2007 NAHB survey closely enough that we treat it as the same lineage rather than independent confirmation. Most early-life failures are motor jams or reset-button trips rather than true mechanical failure. A humming disposal that won't spin is often a jammed flywheel, a 5-minute fix that does not require a technician.</p>
-
-      <p>Genuine motor failure or a cracked grinding chamber in a disposal under 8 years old often points toward replacement rather than repair. Replacement-and-installation cost varies by model and labor access; compare written repair and replacement quotes. Past year 10, replacement is often worth discussing.</p>
-
-      <h2 id="brand-tier">Brand and Model Considerations</h2>
-
-      <p>Reliability varies within a brand as much as it does between brands. Before approving a repair, identify the model number, the failed component, warranty coverage, and whether the replacement part is available. Premium appliances can justify a different repair decision because their parts, installation, and replacement options differ, but a brand label alone cannot predict an individual failure.</p>
-
-      <h2 id="reading-the-curve">Reading the Curve: When to Budget for Replacement</h2>
-
-      <p>The service-life context and per-appliance sections above can help frame a repair decision. Here is how to translate that context into an action:</p>
-
-      <div class="callout-green">
-        <strong>Isolated, repairable failure:</strong> compare the written repair estimate with the current replacement-and-installation cost of a comparable model, and confirm the required part is available.
-      </div>
+      <p>Age narrows the question. The symptom answers it. For each appliance below, you'll find what you can safely check and what the signs point to. A bigger job means the sealed cooling system, the tub bearings or a main control board. Prices depend on the brand and model, and our <a href="../pages/appliance-repair-cost-orange-county.html">pricing guide</a> has the ranges.</p>
 
       <div class="callout">
-        <strong>Quote close to half of replacement cost:</strong> use the 50% rule as a prompt to compare options, including warranty coverage, cabinet fit, and the appliance's repair history. It is a rule of thumb, not a guarantee.
+        <strong>Smell gas? Don't touch the appliance.</strong> Leave the house and call your gas company from outside (SoCalGas: <span style="white-space:nowrap">1-800-427-2200</span>), or 911.<br><strong>Otherwise:</strong> settings, doors and sounds can be checked with the power on. Before you clean, reach in or look at parts, unplug the appliance or switch off its breaker. Don't take panels off, and leave gas parts alone.
       </div>
 
-      <div class="callout" style="border-color:#fca5a5;background:#fef2f2;color:#7f1d1d;">
-        <strong>Repeated or unrelated repairs:</strong> review the repair history with the diagnosis. A pattern can be relevant, but it does not predict the next failure or require one outcome for every appliance.
+      <h3 class="appl">Refrigerator</h3>
+
+      <dl class="signs">
+        <div><dt>Check first</dt><dd>The temperature setting. Both doors closing fully, with the gaskets sealing. Nothing tall blocking the air vents inside. If your manual says the condenser coils need cleaning, unplug the refrigerator first; GE says most models built since 2001 don't need it.</dd></div>
+        <div><dt>Points to a single part</dt><dd>The freezer warms slowly while the fresh-food side warms faster: that fits a failed evaporator fan motor. The fans run but the compressor won't start, or you hear clicking: have the start relay checked before anyone blames the compressor.</dd></div>
+        <div><dt>Points to a bigger job</dt><dd>A compressor that tests bad, or lost refrigerant. By federal rule, only a technician with EPA Section 608 certification may service the refrigerant circuit. The other big job is the main control board: PartSelect calls electronic controls "complex and expensive" and says to rule out the fans, sensors and compressor first.</dd></div>
+      </dl>
+      <p class="src">Sources: GE Appliances, PartSelect, RepairClinic, U.S. EPA.</p>
+      <p>More: <a href="../pages/refrigerator-repair-orange-county.html">refrigerator repair</a> and <a href="article-refrigerator-repair-cost-orange-county.html">what refrigerator repairs cost</a>.</p>
+
+      <h3 class="appl">Washing Machine</h3>
+
+      <dl class="signs">
+        <div><dt>Check first</dt><dd>Wait a few minutes. GE says pauses of up to 3 minutes between cycles are normal on many models. Look for a kinked drain hose. If your front-loader has a small access door low on the front, unplug the washer and clean the pump filter the way your manual shows. Water will come out and may be hot, so let it cool and have towels and a shallow pan ready.</dd></div>
+        <div><dt>Points to a single part</dt><dd>It won't drain and the hose is clear: RepairClinic names the drain pump as the most likely cause. Small objects from pockets can jam it. If it sits full of water and only hums, stop running it and have the pump checked. It won't spin: a door lock, a worn clutch or a drive belt.</dd></div>
+        <div><dt>Points to a bigger job</dt><dd>Loud noise, worst in the spin cycle, points to the tub bearings. Reaching them can mean removing the inner tub, the basket or the transmission, and iFixit notes that pressing in new bearings is difficult.</dd></div>
+      </dl>
+      <p class="src">Sources: GE Appliances, RepairClinic, PartSelect, iFixit.</p>
+      <p>More: <a href="../pages/washer-repair-orange-county.html">washer repair</a> and <a href="article-washer-repair-cost-orange-county.html">what washer repairs cost</a>.</p>
+
+      <h3 class="appl">Dryer</h3>
+
+      <dl class="signs">
+        <div><dt>Check first</dt><dd>Clean the lint filter. Check the vent duct for a kink or a blockage, and see that the flap outside opens freely. GE recommends cleaning the whole duct at least once a year. Check the dryer's breaker too. Don't pull a gas dryer away from the wall, because that can strain the gas line.</dd></div>
+        <div><dt>Points to a single part</dt><dd>It tumbles but doesn't heat: the heating element on an electric dryer, the igniter or gas valve on a gas dryer, or a thermal fuse or high-limit thermostat on either. The fuse and the thermostat both guard against overheating, and PartSelect notes that a restricted vent trips the thermostat. Have the vent checked along with the part.</dd></div>
+        <div><dt>Leave to a technician</dt><dd>Anything on a gas dryer's burner or gas valve.</dd></div>
+      </dl>
+      <p class="src">Sources: GE Appliances, PartSelect.</p>
+      <p>More: <a href="../pages/dryer-repair-orange-county.html">dryer repair</a> and <a href="article-dryer-repair-cost-orange-county.html">what dryer repairs cost</a>.</p>
+
+      <h3 class="appl">Dishwasher</h3>
+
+      <dl class="signs">
+        <div><dt>Check first</dt><dd>A cup or two of clean water in the bottom is normal on many models. A tub that stays full is not. Clean the filters. Look under the sink for a kinked drain hose. Run the garbage disposal to clear the drain, and never put your hand in it. If you have an air gap by the faucet, lift its cap and clear it. Don't pour drain cleaner into a dishwasher.</dd></div>
+        <div><dt>Points to a single part</dt><dd>The filters and hose are clear and water still stands: the drain pump, its impeller or the check valve.</dd></div>
+        <div><dt>Points to a bigger job</dt><dd>The pump tests fine but gets no power. The control board may be the cause.</dd></div>
+      </dl>
+      <p class="src">Sources: GE Appliances, RepairClinic, PartSelect.</p>
+      <p>More: <a href="../pages/dishwasher-repair-orange-county.html">dishwasher repair</a> and <a href="article-dishwasher-not-draining-anaheim.html">a dishwasher that won't drain</a>.</p>
+
+      <h3 class="appl">Range or Oven</h3>
+
+      <dl class="signs">
+        <div><dt>Check first</dt><dd>The controls are set to Bake or Broil. The door latch is unlocked after a self-clean. Any knobs you took off for cleaning are back in the right places. On an electric oven, switch off the breaker, unplug the range, and look at the lower element for cracks or breaks.</dd></div>
+        <div><dt>Points to a single part</dt><dd>Gas oven: the igniter doesn't glow red, or it glows for more than 90 seconds without lighting the burner. Turn the oven off if it doesn't light. RepairClinic calls the igniter the most commonly defective part when an oven won't heat. Electric oven: a bake element with a crack, a blister or a hole.</dd></div>
+        <div><dt>Points to a bigger job</dt><dd>The igniter or element checks out and the oven still won't heat. The control board may be the cause.</dd></div>
+      </dl>
+      <p class="src">Sources: GE Appliances, RepairClinic, PartSelect.</p>
+      <p>More: <a href="../pages/oven-stove-repair-orange-county.html">oven and stove repair</a> and <a href="article-oven-not-heating-tustin.html">an oven that won't heat</a>.</p>
+
+      <h3 class="appl">Microwave Oven</h3>
+
+      <dl class="signs">
+        <div><dt>Check first</dt><dd>That the Timer function wasn't started by mistake, and that the door closes firmly.</dd></div>
+        <div><dt>Never open the cabinet</dt><dd>GE gives no do-it-yourself repair advice for microwaves, because a capacitor inside can hold a high-voltage charge even after the oven is unplugged. A microwave that runs but doesn't heat can have a failed door switch or magnetron, and both are a technician's job.</dd></div>
+        <div><dt>Stop using it</dt><dd>If the door is bent or warped, doesn't close firmly, or the oven keeps running with the door open. That is the FDA's advice.</dd></div>
+      </dl>
+      <p class="src">Sources: GE Appliances, PartSelect, U.S. FDA.</p>
+      <p>We repair microwaves, but a new countertop model often costs less than the repair. Built-in and over-the-range units are more often worth fixing.</p>
+
+      <h3 class="appl">Garbage Disposal</h3>
+
+      <p>We found no current, measured figure for disposals. The Department of Energy doesn't cover them and Yale doesn't report them. The useful sign is the sound.</p>
+
+      <dl class="signs">
+        <div><dt>It hums but won't turn</dt><dd>That points to a jam. These are InSinkErator's steps for most of its disposals. Its EZ Connect, Builder Series and ES units differ, so check your manual. Cutting the power first is our addition:
+          <ol class="steps">
+            <li>Switch the disposal off. Then unplug it under the sink, or switch off its breaker.</li>
+            <li>Never put your hand inside, even with the power off.</li>
+            <li>From below, fit the small wrench that came with the disposal, or a 1/4-inch Allen wrench, into the hole in the center of the bottom. Work it back and forth until it turns freely in full circles.</li>
+            <li>Shine a flashlight down the drain. Lift out anything you see with tongs or pliers.</li>
+            <li>Press the red reset button on the bottom. If it won't stay in, wait ten minutes and try again.</li>
+            <li>Restore the power. Turn on the water, then the disposal.</li>
+          </ol>
+          Other makes differ too.</dd></div>
+        <div><dt>Points to replacement</dt><dd>A failed motor. iFixit's guide says the whole disposal then has to be replaced. If yours still only hums once it turns freely, have the motor checked.</dd></div>
+      </dl>
+      <p class="src">Sources: InSinkErator, iFixit.</p>
+      <p>More: <a href="../pages/garbage-disposal-repair-orange-county.html">garbage disposal repair</a>.</p>
+
+      <div class="inline-cta">
+        <h2>Need a Diagnosis Before You Decide?</h2>
+        <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or send a request. We repair refrigerators, washers, dryers, dishwashers, ovens, microwaves and garbage disposals across Orange County and parts of Los Angeles and Riverside Counties, with same-day service. $99 service call, applied toward the repair if you go ahead. We name the failed part and give you the price before any work starts.</p>
+        <a href="../pages/contact.html">Request a Repair</a>
       </div>
 
-      <p>For a fuller framework, see our <a href="article-repair-replace.html">appliance repair vs. replace decision guide</a>. For any appliance, compare the written repair estimate with a current replacement-and-installation quote for a comparable model.</p>
+      <h2 id="decide">Repair or Replace: What Matters More Than Age</h2>
+
+      <p>Three questions do more work than the appliance's birthday.</p>
+
+      <ul class="plain-notes">
+        <li><strong>What failed?</strong> A single part is one decision. A sealed system, a set of bearings or a control board is another.</li>
+        <li><strong>Is this the first repair?</strong> One failure is one failure. Several different ones close together are a reason to slow down and compare.</li>
+        <li><strong>How does the quote compare with a new one, installed?</strong> A common rule of thumb says to think hard about replacing once the repair passes half that price. It is a rule of thumb, not a law.</li>
+      </ul>
+
+      <p>Our <a href="article-repair-replace.html">repair or replace guide</a> walks through the math.</p>
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
       <div class="faq-section">
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">What year do most appliances start breaking down?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">There is no universal age percentage at which appliances start breaking down. Service-life figures describe a population, while an individual repair decision depends on the model, diagnosis, prior repairs, and parts availability.</div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">Which household appliance has the highest failure rate?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">No single appliance category has a universal highest failure rate. Product configuration, model, use, and the type of problem matter more than a broad ranking.</div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">Is a 10-year-old appliance worth repairing?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">It depends on the diagnosis, repair history, warranty coverage, parts availability, and the written repair and replacement quotes. DOE service-life means describe a population, not the years remaining for one appliance or whether its current repair is worthwhile.</div>
+          <button class="faq-q" aria-expanded="false">Does the brand matter more than the type of appliance?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Both matter, and the type can outweigh the brand. In Yale Appliance's 2027 report, LG had the lowest first-year service rate of any brand it ranked, 4.41%. Yet LG's counter-depth refrigerators ran 8.95% while its front-load washers ran 1.92%. Yale adds its own caution: "No ranking tells the whole story, ours included."</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">Do premium appliances like Sub-Zero or Miele have lower failure rates?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">Premium appliances can have different repair considerations because of their design, parts, installation, and replacement options. A brand name alone cannot predict an individual failure, so ask for a diagnosis and a model-specific repair estimate.</div>
+          <div class="faq-a">We can't say that for premium brands as a group. Miele came in at 6.34% for the first year in Yale Appliance's 2027 report, below the 7.32% average. Yale counts Miele among the brands that sell mostly laundry, and says those post lower rates than luxury brands with harder categories. We don't have a Sub-Zero figure to quote, and we found no open source for later ages.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">What is the bathtub curve in appliance reliability?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">The bathtub curve is a reliability engineering concept, but it does not supply a universal calendar for household appliances. Use it as a general reminder that product history and diagnosis matter, not as a year-by-year repair forecast.</div>
+          <button class="faq-q" aria-expanded="false">Is a 10-year-old appliance worth repairing?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Often, yes, when a single part has failed. The Department of Energy's average service life is above 10 years for all six appliance types it covers in the table on this page, so 10 years is not the end by age alone. Get the failed part named, then compare the repair quote with the price of a comparable new unit, installed.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">How can I tell if my appliance is entering the wear-out phase?<span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">Use age as context alongside changes in performance, prior repairs, warranty coverage, and the diagnosis. A repeated-repair pattern can be useful to discuss with a technician, but no calendar rule can predict the next failure or decide whether to replace a particular appliance.</div>
+          <button class="faq-q" aria-expanded="false">My appliance failed in its first year. What should I do?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Check your warranty papers before you pay anyone. If the appliance is still covered, the maker's own service is the one to call, not an independent repair company like ours. Keep the receipt and the model and serial numbers handy when you call.</div>
         </div>
 
-      </div>
-
-      <div class="inline-cta">
-        <h3>Need a diagnosis before you decide?</h3>
-        <p>Our technicians will explain the diagnosis, the condition of the appliance, and the repair estimate so you can make an informed decision. $99 diagnostic fee applied toward the repair if you proceed. Serving all of Orange County.</p>
-        <a href="../pages/contact.html">Request a Diagnosis</a>
       </div>
 
       <div id="references" class="references-block">
-        <h3>References</h3>
+        <h2>Sources</h2>
         <ol>
-          <li><strong>Consumer Reports appliance reliability coverage.</strong> Member-survey reliability reporting by product and brand. It provides useful context for specific products but does not supply the annual repair-probability table previously shown here. Available at <a href="https://www.consumerreports.org/appliances/" target="_blank" rel="noopener">consumerreports.org/appliances</a>.</li>
-          <li><strong>U.S. Department of Energy.</strong> Appliance and Equipment Standards Program, residential efficiency-standards rulemakings, 2023-2024. Primary source for expected service life by appliance type: <strong>refrigerators and freezers</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2024-01-17/pdf/2023-28978.pdf" target="_blank" rel="noopener">89 FR 3026 (17 January 2024)</a>; <strong>clothes washers</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2024-03-15/pdf/2024-04736.pdf" target="_blank" rel="noopener">89 FR 19026 (15 March 2024)</a>; <strong>clothes dryers</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2024-03-12/pdf/2024-04765.pdf" target="_blank" rel="noopener">89 FR 18164 (12 March 2024)</a>; <strong>dishwashers</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2024-04-24/pdf/2024-08212.pdf" target="_blank" rel="noopener">89 FR 31398 (24 April 2024)</a>; <strong>conventional cooking products</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2024-02-14/pdf/2024-02008.pdf" target="_blank" rel="noopener">89 FR 11434 (14 February 2024)</a>; <strong>microwave ovens</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2023-06-20/pdf/2023-12958.pdf" target="_blank" rel="noopener">88 FR 39912 (20 June 2023)</a>. Available at <a href="https://www.energy.gov/eere/buildings/appliance-and-equipment-standards-program" target="_blank" rel="noopener">energy.gov/eere/buildings/appliance-and-equipment-standards-program</a>.</li>
-          <li><strong>InterNACHI Standard Estimated Life Expectancy Chart for Homes.</strong> International Association of Certified Home Inspectors. Industry reference for expected component lifespan including garbage disposals and microwaves. Available at <a href="https://www.nachi.org/life-expectancy.htm" target="_blank" rel="noopener">nachi.org/life-expectancy</a>.</li>
-          <li><strong>Yale Appliance annual reliability reporting.</strong> Retailer service data that can be useful for model-specific context; it is not a universal appliance failure-rate dataset. Available at <a href="https://blog.yaleappliance.com/the-least-serviced-most-reliable-appliance-brands" target="_blank" rel="noopener">Yale Appliance Blog</a>.</li>
-          <li><strong>J.D. Power Appliance Satisfaction Study (most recent available).</strong> Consumer-reported reliability and satisfaction rankings by brand. Referenced for brand-tier context. Available at <a href="https://www.jdpower.com/business/u-s-appliance-satisfaction-study/" target="_blank" rel="noopener">jdpower.com/business/u-s-appliance-satisfaction-study</a>.</li>
-          <li><strong>Sub-Zero Group.</strong> Sub-Zero warranty terms (a full five-year sealed-system warranty covering parts and labor, followed by a limited twelve-year sealed-system warranty covering parts). Referenced as manufacturer proxy for expected component reliability. <a href="https://www.subzero-wolf.com/warranty" target="_blank" rel="noopener">subzero-wolf.com/warranty</a>.</li>
+          <li><strong>Yale Appliance.</strong> <a href="https://blog.yaleappliance.com/the-least-serviced-most-reliable-appliance-brands" target="_blank" rel="noopener">The Most Reliable Appliance Brands for 2027</a>, published November 27, 2026, updated December 16, 2026. First-year service rates from the retailer's own service records in Massachusetts, southern New Hampshire and Rhode Island, for appliances sold November 1, 2025 to October 31, 2026.</li>
+          <li><strong>U.S. Department of Energy.</strong> Appliance and Equipment Standards Program, residential efficiency-standards rules, 2023 and 2024. Source of the average service life figures: <strong>refrigerators and freezers</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2024-01-17/pdf/2023-28978.pdf" target="_blank" rel="noopener">89 FR 3026 (17 January 2024)</a>; <strong>clothes washers</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2024-03-15/pdf/2024-04736.pdf" target="_blank" rel="noopener">89 FR 19026 (15 March 2024)</a>; <strong>clothes dryers</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2024-03-12/pdf/2024-04765.pdf" target="_blank" rel="noopener">89 FR 18164 (12 March 2024)</a>; <strong>dishwashers</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2024-04-24/pdf/2024-08212.pdf" target="_blank" rel="noopener">89 FR 31398 (24 April 2024)</a>; <strong>conventional cooking products</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2024-02-14/pdf/2024-02008.pdf" target="_blank" rel="noopener">89 FR 11434 (14 February 2024)</a>; <strong>microwave ovens</strong>, <a href="https://www.govinfo.gov/content/pkg/FR-2023-06-20/pdf/2023-12958.pdf" target="_blank" rel="noopener">88 FR 39912 (20 June 2023)</a>. Program page: <a href="https://www.energy.gov/eere/buildings/appliance-and-equipment-standards-program" target="_blank" rel="noopener">energy.gov</a>.</li>
+          <li><strong>National Institute of Standards and Technology.</strong> <a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm" target="_blank" rel="noopener">Engineering Statistics Handbook, section 8.1.2.4, "Bathtub" curve</a>.</li>
+          <li><strong>Lawrence Berkeley National Laboratory.</strong> Lutz and others, <a href="https://www.osti.gov/servlets/purl/1182737" target="_blank" rel="noopener">Using National Survey Data to Estimate Lifetimes of Residential Appliances</a>, October 2011. Used here only for the point that failure rates rise with age; its lifetime figures are older than the Department of Energy's and are not quoted.</li>
+          <li><strong>GE Appliances support.</strong> <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=21185" target="_blank" rel="noopener">Refrigerator not cooling enough</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=23080" target="_blank" rel="noopener">top-load washer will not drain</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=23081" target="_blank" rel="noopener">front-load washer will not drain</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=18058" target="_blank" rel="noopener">dryer taking too long to dry</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=16240" target="_blank" rel="noopener">dishwasher not draining</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=38007" target="_blank" rel="noopener">gas oven does not heat</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=16242" target="_blank" rel="noopener">electric oven doesn't heat</a>; <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=110" target="_blank" rel="noopener">microwave runs but does not heat</a>.</li>
+          <li><strong>PartSelect repair guides.</strong> <a href="https://www.partselect.com/Repair/Refrigerator/" target="_blank" rel="noopener">Refrigerator</a>, <a href="https://www.partselect.com/Repair/Washer/" target="_blank" rel="noopener">washer</a>, <a href="https://www.partselect.com/Repair/Dryer/" target="_blank" rel="noopener">dryer</a>, <a href="https://www.partselect.com/Repair/Dishwasher/" target="_blank" rel="noopener">dishwasher</a>, <a href="https://www.partselect.com/Repair/Range-Stove-Oven/" target="_blank" rel="noopener">range and oven</a> and <a href="https://www.partselect.com/Repair/Microwave/" target="_blank" rel="noopener">microwave</a> symptom pages.</li>
+          <li><strong>RepairClinic repair help.</strong> <a href="https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling" target="_blank" rel="noopener">Refrigerator not cooling</a>; <a href="https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Washing-Machine/41---/Washer-Won-T-Drain" target="_blank" rel="noopener">washer won't drain</a>; <a href="https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Dishwasher/26---/Dishwasher-Not-Draining" target="_blank" rel="noopener">dishwasher not draining</a>; <a href="https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Range-Stove-Oven/11---/Oven-Not-Heating" target="_blank" rel="noopener">oven not heating</a>.</li>
+          <li><strong>iFixit troubleshooting.</strong> <a href="https://www.ifixit.com/Troubleshooting/Kenmore_110_Series_Washing_Machine/Makes+Unusual+Noises/446473" target="_blank" rel="noopener">Washing machine makes unusual noises</a>; <a href="https://www.ifixit.com/Troubleshooting/Garbage_Disposal/Will+Not+Turn+On/491104" target="_blank" rel="noopener">garbage disposal won't turn on</a>.</li>
+          <li><strong>InSinkErator.</strong> <a href="https://www.insinkerator.com/en-us/support/fixing-a-jammed-garbage-disposal" target="_blank" rel="noopener">Fixing a Jammed Garbage Disposal</a>.</li>
+          <li><strong>U.S. Environmental Protection Agency.</strong> <a href="https://www.epa.gov/section608/section-608-technician-certification-requirements" target="_blank" rel="noopener">Section 608 Technician Certification Requirements</a>.</li>
+          <li><strong>U.S. Food and Drug Administration.</strong> <a href="https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens" target="_blank" rel="noopener">Microwave Ovens</a>.</li>
+          <li><strong>SoCalGas.</strong> <a href="https://www.socalgas.com/stay-safe/emergency-information/natural-gas-leaks" target="_blank" rel="noopener">Natural gas leaks</a>.</li>
         </ol>
       </div>
 
@@ -831,7 +839,7 @@
               <source srcset="../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch-480w.webp 480w, ../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.webp 1024w" type="image/webp" sizes="(max-width:768px) 100vw, 240px">
               <img src="../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.jpg" alt="Graphite LG front-load washer and dryer side by side in a Foothill Ranch laundry room during a maintenance visit" width="1024" height="768" loading="lazy" style="object-position:center 60%;">
             </picture>
-            <div class="related-card-body"><div class="related-card-cat">Data &amp; Statistics</div><div class="related-card-title">How Long Do Appliances Actually Last? 2026 Lifespan Data by Brand</div></div>
+            <div class="related-card-body"><div class="related-card-cat">Data &amp; Statistics</div><div class="related-card-title">How Long Do Appliances Last? 2026 Life Expectancy Chart</div></div>
           </a>
           <a href="article-repair-replace.html" class="related-card">
             <picture>
@@ -847,12 +855,12 @@
         </div>
         <div style="margin-top:20px;padding-top:16px;border-top:1px solid #eee;">
           <div style="font-size:11px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">Premium Appliance Repair</div>
-          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;">
-            <li><a href="../pages/sub-zero-appliance-repair-orange-county.html" style="font-size:13px;font-weight:600;color:#aa3210;text-decoration:none;">Sub-Zero Appliance Repair in Orange County</a></li>
-            <li><a href="../pages/wolf-appliance-repair-orange-county.html" style="font-size:13px;font-weight:600;color:#aa3210;text-decoration:none;">Wolf Appliance Repair in Orange County</a></li>
-            <li><a href="../pages/miele-appliance-repair-orange-county.html" style="font-size:13px;font-weight:600;color:#aa3210;text-decoration:none;">Miele Appliance Repair in Orange County</a></li>
-            <li><a href="../pages/viking-appliance-repair-orange-county.html" style="font-size:13px;font-weight:600;color:#aa3210;text-decoration:none;">Viking Appliance Repair in Orange County</a></li>
-            <li><a href="../pages/thermador-appliance-repair-orange-county.html" style="font-size:13px;font-weight:600;color:#aa3210;text-decoration:none;">Thermador Appliance Repair in Orange County</a></li>
+          <ul class="premium-links">
+            <li><a href="../pages/sub-zero-appliance-repair-orange-county.html" class="premium-link">Sub-Zero Appliance Repair in Orange County</a></li>
+            <li><a href="../pages/wolf-appliance-repair-orange-county.html" class="premium-link">Wolf Appliance Repair in Orange County</a></li>
+            <li><a href="../pages/miele-appliance-repair-orange-county.html" class="premium-link">Miele Appliance Repair in Orange County</a></li>
+            <li><a href="../pages/viking-appliance-repair-orange-county.html" class="premium-link">Viking Appliance Repair in Orange County</a></li>
+            <li><a href="../pages/thermador-appliance-repair-orange-county.html" class="premium-link">Thermador Appliance Repair in Orange County</a></li>
           </ul>
         </div>
       </div>
