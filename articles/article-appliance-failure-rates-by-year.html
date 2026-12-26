@@ -39,7 +39,7 @@
     .article-hero-img { width: 100%; height: 460px; object-fit: cover; display: block; }
     .article-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.50) 35%, rgba(0,0,0,0.82) 100%); }
     .article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
-    .article-intro { font-size: 17px; color: #444; line-height: 1.85; margin-bottom: 40px; background: #fff7f4; border: 1px solid rgba(232,76,30,0.18); border-radius: 12px; padding: 20px 22px; }
+    .article-intro { font-size: 17px; color: #444; line-height: 1.85; margin-bottom: 40px; background: #eef2f6; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px 22px; }
     .article-body h2 { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 44px 0 14px; }
     .article-body h3 { font-size: 16px; font-weight: 700; color: #111; margin: 28px 0 10px; }
     .article-body p { font-size: 15px; color: #444; line-height: 1.85; margin-bottom: 18px; }
@@ -131,7 +131,7 @@
     .article-body .premium-links a:hover { text-decoration: underline; }
 
     /* TOC */
-    .article-toc { background: #f7fafc; border: 1px solid rgba(232,76,30,0.18); border-radius: 12px; padding: 18px 22px; margin: 0 0 32px; }
+    .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px; margin: 0 0 32px; }
     .article-toc__label { font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
     .article-toc ol { margin: 0; padding-left: 18px; }
     .article-toc li { margin: 6px 0; font-size: 14px; color: #444; line-height: 1.5; }
@@ -190,6 +190,7 @@
       .nav-hamburger { display: flex; }
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
       .article-wrap { padding-top: 24px; }
+      .article-hero-img { height: 340px; }
       .breadcrumb { margin-bottom: 16px; }
       .article-intro { font-size: 15px; line-height: 1.7; padding: 16px 18px; margin-bottom: 28px; }
       .inline-cta { padding: 28px 20px; }
@@ -549,7 +550,7 @@
       <span style="color:#111;">Appliance Reliability and Lifespan Guide</span>
     </div>
 
-    <p class="article-intro"><strong>Short answer:</strong> Age gives you context, but the part that failed tells you whether a repair is worth it. The average appliance lasts about 11 to 17 years, by U.S. Department of Energy figures. We found no reliable year-by-year failure rate, so be careful with any page that shows one.</p>
+    <p class="article-intro"><strong>Short answer:</strong> Age gives you context, but the part that failed tells you whether a repair is worth it. The average appliance lasts about 11 to 18 years, by U.S. Department of Energy figures. We found no reliable year-by-year failure rate, so be careful with any page that shows one.</p>
 
     <div class="article-body">
 
@@ -570,6 +571,10 @@
               <td data-label="Average life">14.3 years (standard-size)</td>
             </tr>
             <tr>
+              <th scope="row">Freezer</th>
+              <td data-label="Average life">18.4 years (standard-size)</td>
+            </tr>
+            <tr>
               <th scope="row">Washing machine</th>
               <td data-label="Average life">13.4 years</td>
             </tr>
@@ -587,7 +592,7 @@
             </tr>
             <tr>
               <th scope="row">Microwave oven</th>
-              <td data-label="Average life">10.78 years</td>
+              <td data-label="Average life">10.8 years</td>
             </tr>
           </tbody>
         </table>
@@ -630,6 +635,12 @@
 
       <p>For each appliance below, you'll find what you can safely check and what the signs point to. A bigger job means the sealed cooling system, the tub bearings or a main control board. Prices depend on the brand and model, and our <a href="../pages/appliance-repair-cost-orange-county.html">pricing guide</a> has the ranges.</p>
 
+      <div class="callout">
+        <strong>Smell gas? Leave right away.</strong> Don't touch the appliance, light anything or flip a switch. Call your gas company from outside (SoCalGas: <span style="white-space:nowrap">1-800-427-2200</span>), or 911.
+      </div>
+
+      <p><strong>Before you check anything:</strong> settings, doors and sounds can be checked with the power on. Before you clean, reach in or look at parts, unplug the appliance or switch off its breaker. Don't take panels off, and leave gas parts alone.</p>
+
       <nav class="appl-jump" aria-label="Jump to your appliance">
         <ul>
           <li><a href="#refrigerator">Refrigerator</a></li>
@@ -642,15 +653,11 @@
         </ul>
       </nav>
 
-      <div class="callout">
-        <strong>Smell gas? Don't touch the appliance.</strong> Leave the house and call your gas company from outside (SoCalGas: <span style="white-space:nowrap">1-800-427-2200</span>), or 911.<br><strong>Otherwise:</strong> settings, doors and sounds can be checked with the power on. Before you clean, reach in or look at parts, unplug the appliance or switch off its breaker. Don't take panels off, and leave gas parts alone.
-      </div>
-
       <h3 class="appl" id="refrigerator">Refrigerator</h3>
 
       <dl class="signs">
         <div><dt>Check first</dt><dd>The temperature setting. Both doors closing fully, with the gaskets sealing. Nothing tall blocking the air vents inside. If the food is warming, move it to a cooler. If your manual says the condenser coils need cleaning, unplug the refrigerator first; GE says most models built since 2001 don't need it, though compact and smaller top-freezer models still do.</dd></div>
-        <div><dt>Points to a single part</dt><dd>The refrigerator is warming, or it clicks and the compressor doesn't start. Several smaller parts can cause that, so have it tested before anyone blames the compressor.</dd></div>
+        <div><dt>Needs a test</dt><dd>The refrigerator is warming, or it clicks and the compressor doesn't start. The cause can be a small part or the sealed system, so have it tested before anyone blames the compressor.</dd></div>
         <div><dt>Points to a bigger job</dt><dd>A compressor that tests bad, or lost refrigerant. Sealed-system work is a job for a qualified technician, and for many refrigerants federal rules require EPA Section 608 certification. The other big job is the main control board.</dd></div>
       </dl>
       <p class="src">Sources: GE Appliances, U.S. EPA.</p>
@@ -671,7 +678,7 @@
       <dl class="signs">
         <div><dt>Check first</dt><dd>Clean the lint filter. Check the vent duct for a kink or a blockage, and see that the flap outside opens freely. GE recommends cleaning the whole duct at least once a year. Check the dryer's breaker too. Don't pull a gas dryer away from the wall, because that can strain the gas line.</dd></div>
         <div><dt>Points to a single part</dt><dd>It tumbles but doesn't heat: the heating element on an electric dryer, the igniter or gas valve on a gas dryer, or a thermal fuse on either. A restricted vent can cause overheating and make those parts fail early, so have the vent checked along with the part.</dd></div>
-        <div><dt>Leave to a technician</dt><dd>Anything on a gas dryer's burner or gas valve.</dd></div>
+        <div><dt>Stop using it</dt><dd>If it smells of burning or gets much hotter than usual. If you see smoke or flames, get out and call 911. Leave a gas dryer's burner and gas valve to a technician.</dd></div>
       </dl>
       <p class="src">Source: GE Appliances.</p>
       <p>More: <a href="../pages/dryer-repair-orange-county.html">dryer repair</a> and <a href="article-dryer-repair-cost-orange-county.html">what dryer repairs cost</a>.</p>
@@ -679,7 +686,7 @@
       <h3 class="appl" id="dishwasher">Dishwasher</h3>
 
       <dl class="signs">
-        <div><dt>Check first</dt><dd>Some models keep a little clean water in the bottom, so check your manual. A tub that stays full is not normal. Clean the filters. Look under the sink for a kinked drain hose. Run the garbage disposal to clear the drain, and never put your hand in it. If you have an air gap by the faucet, lift its cap and clear it. Don't pour drain cleaner into a dishwasher.</dd></div>
+        <div><dt>Check first</dt><dd>Some models keep a little clean water in the bottom, so check your manual. A tub that stays full is not normal. Switch off its breaker, then clean the filters. Look under the sink for a kinked drain hose. Run the garbage disposal to clear the drain, and never put your hand in it. If you have an air gap by the faucet, lift its cap and clear it. Don't pour drain cleaner into a dishwasher.</dd></div>
         <div><dt>Points to a single part</dt><dd>The filters and hose are clear and water still stands: the drain pump, its impeller or the check valve.</dd></div>
         <div><dt>Points to a bigger job</dt><dd>A technician finds that the pump works but gets no power. The control board may be the cause.</dd></div>
       </dl>
@@ -690,7 +697,7 @@
 
       <dl class="signs">
         <div><dt>Check first</dt><dd>The controls are set to Bake or Broil. The door latch is unlocked after a self-clean. Any knobs you took off for cleaning are back in the right places. On an electric oven, let it cool, switch off the breaker, and look at the lower element for cracks or breaks.</dd></div>
-        <div><dt>Points to a single part</dt><dd>Gas oven: the igniter doesn't glow red, or it glows for more than 90 seconds without lighting the burner. Turn the oven off if it doesn't light. Electric oven: a bake element that is cracked or broken.</dd></div>
+        <div><dt>Points to a single part</dt><dd>Gas oven: the igniter doesn't glow red, or it glows for more than 90 seconds without lighting the burner. Turn the oven off if it doesn't light. If you smell gas, leave and call from outside. Electric oven: a bake element that is cracked or broken.</dd></div>
         <div><dt>Points to a bigger job</dt><dd>A technician finds that the igniter or element is fine and the oven still won't heat. The control board may be the cause.</dd></div>
       </dl>
       <p class="src">Source: GE Appliances.</p>
