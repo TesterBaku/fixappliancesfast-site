@@ -2157,6 +2157,12 @@ test('mobile contrast gate can actually fail', async ({ page }) => {
   expect(caught.some(r => /footer-bottom/.test(r.label))).toBe(true);
 });
 
+// Luxury hubs that show three general reviews; the others show none.
+const WITH_REVIEWS = new Set([
+  'luxury-appliance-repair-los-angeles-ca',
+  'luxury-appliance-repair-beverly-hills-ca',
+]);
+
 const PREMIUM_HUBS = [
   'luxury-appliance-repair-los-angeles-ca',
   'luxury-appliance-repair-beverly-hills-ca',
@@ -2306,9 +2312,14 @@ for (const slug of PREMIUM_HUBS) {
 
     // Parse and walk the JSON-LD rather than substring-matching it: a minified
     // `"@type":"Review"` (no space) evades a .toContain on the spaced form.
-    test('no testimonials and no aggregateRating (pool cannot supply luxury quotes)', async ({ page }) => {
+    test('review cards, Review schema and aggregateRating come together, or not at all', async ({ page }) => {
       expect(await page.locator('.testimonial-card, .t-card').count()).toBe(0);
-      expect(await page.locator('figure.v2-review, .v2-reviews, section[aria-labelledby="reviews-title"]').count()).toBe(0);
+      const cards = await page.locator('figure.v2-review').allInnerTexts();
+      const hasReviews = WITH_REVIEWS.has(slug);
+      expect(cards.length).toBe(hasReviews ? 3 : 0);
+      await expect(page.locator('section[aria-labelledby="reviews-title"]')).toHaveCount(hasReviews ? 1 : 0);
+      // These pages are outside Orange County, so a card carries no Orange County label.
+      for (const c of cards) expect(c).not.toMatch(/Orange\s+County/);
       const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
       expect(blocks.length).toBeGreaterThan(0);
       const types = [];
@@ -2321,8 +2332,8 @@ for (const slug of PREMIUM_HUBS) {
         Object.values(n).forEach(v => { if (v && typeof v === 'object') walk(v); });
       };
       for (const b of blocks) walk(JSON.parse(b));
-      expect(types).not.toContain('Review');
-      expect(sawAggregate).toBe(false);
+      expect(types.filter((x) => x === 'Review').length).toBe(cards.length);
+      expect(sawAggregate).toBe(hasReviews);
     });
 
     // Scoped to the breadcrumb strip. An unscoped a[href="service-areas.html"]

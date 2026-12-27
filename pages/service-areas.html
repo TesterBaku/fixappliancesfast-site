@@ -49,7 +49,12 @@
     @media (max-width: 768px) {
       .leaflet-bar a.leaflet-control-zoom-in, .leaflet-bar a.leaflet-control-zoom-out { min-height: 44px; min-width: 44px; display: flex; align-items: center; justify-content: center; }   /* `.leaflet-bar a...` beats vendor `.leaflet-bar a { display: block }` (0,2,0); a bare class selector lost to it. */
       #service-map { height: 280px; }
+      .v2 .v2-hero-photo { aspect-ratio: 16 / 9; }
+      .v2 .v2-hero-photo img { object-position: 50% 90%; }
+      .v2 .v2-region-jump { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 16px; }
+      .v2 .v2-region-jump a { padding: 0 11px; font-size: 14px; }
     }
+    .v2 .v2-city--info { border-color: var(--line); background: #fff; color: var(--ink); font-weight: 600; }
   </style>
 
   <!-- Schemas -->
@@ -125,47 +130,47 @@
       {
         "@type": "Question",
         "name": "What cities in Orange County do you serve?",
-        "acceptedAnswer": { "@type": "Answer", "text": "We serve 25+ Orange County cities including Anaheim, Santa Ana, Irvine, Huntington Beach, Garden Grove, Fullerton, Orange, Costa Mesa, Newport Beach, Laguna Beach, Mission Viejo, Lake Forest, Yorba Linda, Brea, Laguna Niguel, Tustin, Westminster, Fountain Valley, Buena Park, Cypress, Placentia, La Habra, Seal Beach, San Clemente, Dana Point, Aliso Viejo, Rancho Santa Margarita, San Juan Capistrano, Los Alamitos, and Stanton." }
+        "acceptedAnswer": { "@type": "Answer", "text": "We serve 25+ Orange County cities, from La Habra and Brea in the north to San Clemente and Dana Point in the south. They are all listed on this page by region." }
       },
       {
         "@type": "Question",
         "name": "Do you offer same-day appliance repair throughout Orange County?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Same-day service is available across most of Orange County when you call before noon. We dispatch from Stanton and route technicians to reach you quickly, whether you're in Fullerton, Irvine, or San Clemente." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Same-day service is available across most of Orange County when you call before noon. We dispatch from Stanton." }
       },
       {
         "@type": "Question",
         "name": "Do you charge extra for travel?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No extra travel charges. We charge the same flat $99 diagnostic fee in every city we serve. The fee is applied toward the repair if you choose to proceed." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It is the same flat $99 diagnostic fee in every city we serve, applied toward the repair if you go ahead." }
       },
       {
         "@type": "Question",
         "name": "Do you service appliances in gated communities and HOA neighborhoods?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our technicians regularly work in gated communities throughout Orange County, including Coto de Caza, Dove Canyon, and guard-gated areas in Newport Beach and Laguna Beach. Just mention it at booking and we'll coordinate entry." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. When you request the repair, tell us about the gate and how the technician gets in." }
       },
       {
         "@type": "Question",
         "name": "What appliances do you repair across Orange County?",
-        "acceptedAnswer": { "@type": "Answer", "text": "We repair refrigerators, washers, dryers, dishwashers, ovens, stoves, ranges, microwaves, freezers, and garbage disposals. All major brands serviced: Whirlpool, GE, Samsung, LG, Sub-Zero, Bosch, Viking, KitchenAid, Maytag, Frigidaire, Kenmore, Thermador, Miele, and Dacor." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Refrigerators, freezers, wine coolers, washers, dryers, dishwashers, ovens, stoves, ranges, microwaves, and garbage disposals. Brands include Sub-Zero, Wolf, Viking, Thermador, Miele, Dacor, DCS, U-Line, Whirlpool, GE, Samsung, LG, Bosch, KitchenAid, Maytag, Frigidaire, Kenmore, Electrolux, and Speed Queen." }
       },
       {
         "@type": "Question",
         "name": "How quickly can you reach South Orange County cities like Mission Viejo or San Clemente?",
-        "acceptedAnswer": { "@type": "Answer", "text": "We serve South Orange County from our Stanton base. Same-day appointments in Mission Viejo, Lake Forest, San Clemente, and Dana Point are available most weekdays, with a two-hour arrival window and a call before the technician arrives. Call early for the best availability." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Same-day appointments in Mission Viejo, Lake Forest, San Clemente, and Dana Point are available most weekdays, with a two-hour arrival window and a call before the technician arrives." }
       },
       {
         "@type": "Question",
         "name": "Do you serve cities in Los Angeles County?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Orange County is our primary service area, and we also serve nearby Los Angeles County Gateway Cities: Pico Rivera, Whittier, Downey, Cerritos, La Mirada, Long Beach, Montebello, Santa Fe Springs, and Norwalk. Pico Rivera is about 16 miles from our Stanton base, closer than several Orange County cities we already cover, so same-day appointments are available most weekdays." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. In the Gateway Cities (Pico Rivera, Whittier, Downey, Cerritos, La Mirada, Long Beach, Montebello, Santa Fe Springs, and Norwalk) we repair all the brands we service. In Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach we service premium brands only." }
       },
       {
         "@type": "Question",
         "name": "Do you serve Riverside County?",
-        "acceptedAnswer": { "@type": "Answer", "text": "In part. Orange County is our primary service area. In Riverside County we serve the cities of Riverside, Corona, Norco and Eastvale and the Coachella Valley, including Palm Springs, Cathedral City, Rancho Mirage and Palm Desert. We also serve neighboring Chino and Chino Hills in San Bernardino County. Same-day visits are available in all of these areas." }
+        "acceptedAnswer": { "@type": "Answer", "text": "In part: Riverside, Corona, Norco, Eastvale, and the Coachella Valley, including Palm Springs, Cathedral City, Rancho Mirage, and Palm Desert. We also serve Chino and Chino Hills in San Bernardino County. Same-day visits are available in all of these areas." }
       },
       {
         "@type": "Question",
         "name": "Do you repair Sub-Zero, Viking, and Wolf appliances in Beverly Hills or Santa Monica?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes, through a separate premium service. In four Los Angeles County cities, Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach, we service premium brands only: Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. We have a technician based in Los Angeles, so same-day appointments are available when that schedule is open, and the diagnostic fee is a flat $99 credited toward the repair. Our general all-brand service in Los Angeles County covers the Gateway Cities listed above." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. In Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach we service Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. We have a technician based in Los Angeles and offer same-day service." }
       }
     ]
   }
@@ -443,7 +448,7 @@
       <div class="v2-hero-grid">
         <div>
           <h1 id="hero-title">Service Areas: Orange County<br/>and Nearby Counties</h1>
-          <p class="v2-hero-lead">From Anaheim to San Clemente, our licensed technicians cover 25+ cities across Orange County, plus parts of Los Angeles and Riverside Counties, along with Chino and Chino Hills. Same-day service, $99 diagnostic fee applied toward your repair, no hidden charges.</p>
+          <p class="v2-hero-lead">25+ Orange County cities, Chino Hills, and parts of LA and Riverside Counties. Same-day service; $99 diagnostic fee applied toward your repair.</p>
           <a href="testimonials.html" class="v2-rating" aria-label="5.0, 175 Google reviews, rated 5 out of 5">
             <span class="v2-stars" aria-hidden="true">★★★★★</span>
             <span>5.0 &middot; 175 Google reviews</span>
@@ -452,15 +457,14 @@
             <a href="tel:+19496295365" class="v2-btn"><svg class="v2-ico" aria-hidden="true"><use href="#v2-phone"/></svg>Call (949) 629-5365</a>
             <a href="contact.html" class="v2-btn v2-btn--ghost">Request a Repair</a>
           </div>
-          <p class="v2-hero-note">Two-hour arrival window. The technician calls before arriving.</p>
-          <p class="v2-facts-trust">25+ Cities Covered &middot; Same-Day Available &middot; Licensed &amp; Insured &middot; All Major Brands</p>
+          <p class="v2-facts-trust">Mon–Sat, 8am–7pm &middot; Two-hour arrival window, with a call first &middot; Licensed, bonded &amp; insured</p>
         </div>
         <figure class="v2-hero-photo">
           <picture>
             <source srcset="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach-480w.webp 480w, ../images/real/business/completed-repair-range-wolf-cooktop-newport-beach-800w.webp 800w" type="image/webp" sizes="(max-width:768px) 100vw, 700px">
-            <img src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf 6-burner professional gas range serviced in a Newport Beach kitchen with hex tile backsplash and red knobs" width="1600" height="1200" fetchpriority="high">
+            <img src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf eight-burner professional gas range serviced in a Newport Beach kitchen with hex tile backsplash and red knobs" width="1600" height="1200" fetchpriority="high">
           </picture>
-          <figcaption>Our job: Wolf range service, Newport Beach</figcaption>
+          <figcaption>Our job: Wolf range, Newport Beach</figcaption>
         </figure>
       </div>
     </div>
@@ -470,7 +474,7 @@
     <div class="v2-wrap">
       <div class="v2-head">
         <h2 id="cities-title">Cities We Serve</h2>
-        <p>Cities with an arrow open their own page. The others are served the same way: call us or use the booking form. Same-day visits are available in every city listed here whenever the schedule is still open.</p>
+        <p>Don't see your city? Call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> and ask. Cities with an arrow have their own page; for the others, call or <a href="contact.html">request a repair</a>.</p>
       </div>
 
       <nav class="region-jump v2-region-jump" aria-label="Jump to a region">
@@ -492,11 +496,11 @@
         <div>
           <ul class="v2-cities">
             <li><a href="appliance-repair-huntington-beach-ca.html" class="v2-city city-card primary-city"><div class="city-name">Huntington Beach</div></a></li>
+            <li><a href="appliance-repair-costa-mesa-ca.html" class="v2-city city-card primary-city"><div class="city-name">Costa Mesa</div></a></li>
             <li><a href="appliance-repair-newport-beach-ca.html" class="v2-city city-card primary-city"><div class="city-name">Newport Beach</div></a></li>
-            <li><a href="appliance-repair-laguna-beach-ca.html" class="v2-city city-card primary-city"><div class="city-name">Laguna Beach</div></a></li>
+            <li><a href="appliance-repair-fountain-valley-ca.html" class="v2-city city-card primary-city"><div class="city-name">Fountain Valley</div></a></li>
+            <li><a href="appliance-repair-westminster-ca.html" class="v2-city city-card primary-city"><div class="city-name">Westminster</div></a></li>
             <li><a href="appliance-repair-seal-beach-ca.html" class="v2-city city-card primary-city"><div class="city-name">Seal Beach</div></a></li>
-            <li><a href="appliance-repair-dana-point-ca.html" class="v2-city city-card primary-city"><div class="city-name">Dana Point</div></a></li>
-            <li><a href="appliance-repair-san-clemente-ca.html" class="v2-city city-card primary-city"><div class="city-name">San Clemente</div></a></li>
           </ul>
         </div>
       </li>
@@ -506,16 +510,10 @@
         </div>
         <div>
           <ul class="v2-cities">
-            <li><a href="appliance-repair-anaheim-ca.html" class="v2-city city-card primary-city"><div class="city-name">Anaheim</div></a></li>
-            <li><a href="appliance-repair-santa-ana-ca.html" class="v2-city city-card primary-city"><div class="city-name">Santa Ana</div></a></li>
             <li><a href="appliance-repair-irvine-ca.html" class="v2-city city-card primary-city"><div class="city-name">Irvine</div></a></li>
-            <li><a href="appliance-repair-garden-grove-ca.html" class="v2-city city-card primary-city"><div class="city-name">Garden Grove</div></a></li>
-            <li><a href="appliance-repair-orange-ca.html" class="v2-city city-card primary-city"><div class="city-name">Orange</div></a></li>
-            <li><a href="appliance-repair-costa-mesa-ca.html" class="v2-city city-card primary-city"><div class="city-name">Costa Mesa</div></a></li>
+            <li><a href="appliance-repair-santa-ana-ca.html" class="v2-city city-card primary-city"><div class="city-name">Santa Ana</div></a></li>
             <li><a href="appliance-repair-tustin-ca.html" class="v2-city city-card primary-city"><div class="city-name">Tustin</div></a></li>
-            <li><a href="appliance-repair-westminster-ca.html" class="v2-city city-card primary-city"><div class="city-name">Westminster</div></a></li>
-            <li><a href="appliance-repair-fountain-valley-ca.html" class="v2-city city-card primary-city"><div class="city-name">Fountain Valley</div></a></li>
-            <li><a href="appliance-repair-stanton-ca.html" class="v2-city city-card primary-city"><div class="city-name">Stanton</div></a></li>
+            <li><a href="appliance-repair-orange-ca.html" class="v2-city city-card primary-city"><div class="city-name">Orange</div></a></li>
           </ul>
         </div>
       </li>
@@ -525,14 +523,17 @@
         </div>
         <div>
           <ul class="v2-cities">
+            <li><a href="appliance-repair-anaheim-ca.html" class="v2-city city-card primary-city"><div class="city-name">Anaheim</div></a></li>
             <li><a href="appliance-repair-fullerton-ca.html" class="v2-city city-card primary-city"><div class="city-name">Fullerton</div></a></li>
-            <li><a href="appliance-repair-buena-park-ca.html" class="v2-city city-card primary-city"><div class="city-name">Buena Park</div></a></li>
-            <li><a href="appliance-repair-yorba-linda-ca.html" class="v2-city city-card primary-city"><div class="city-name">Yorba Linda</div></a></li>
             <li><a href="appliance-repair-brea-ca.html" class="v2-city city-card primary-city"><div class="city-name">Brea</div></a></li>
+            <li><a href="appliance-repair-buena-park-ca.html" class="v2-city city-card primary-city"><div class="city-name">Buena Park</div></a></li>
+            <li><a href="appliance-repair-garden-grove-ca.html" class="v2-city city-card primary-city"><div class="city-name">Garden Grove</div></a></li>
+            <li><a href="appliance-repair-yorba-linda-ca.html" class="v2-city city-card primary-city"><div class="city-name">Yorba Linda</div></a></li>
+            <li><a href="appliance-repair-cypress-ca.html" class="v2-city city-card primary-city"><div class="city-name">Cypress</div></a></li>
             <li><a href="appliance-repair-placentia-ca.html" class="v2-city city-card primary-city"><div class="city-name">Placentia</div></a></li>
             <li><a href="appliance-repair-la-habra-ca.html" class="v2-city city-card primary-city"><div class="city-name">La Habra</div></a></li>
-            <li><a href="appliance-repair-cypress-ca.html" class="v2-city city-card primary-city"><div class="city-name">Cypress</div></a></li>
             <li><a href="appliance-repair-los-alamitos-ca.html" class="v2-city city-card primary-city"><div class="city-name">Los Alamitos</div></a></li>
+            <li><a href="appliance-repair-stanton-ca.html" class="v2-city city-card primary-city"><div class="city-name">Stanton</div></a></li>
           </ul>
         </div>
       </li>
@@ -545,6 +546,9 @@
             <li><a href="appliance-repair-mission-viejo-ca.html" class="v2-city city-card primary-city"><div class="city-name">Mission Viejo</div></a></li>
             <li><a href="appliance-repair-lake-forest-ca.html" class="v2-city city-card primary-city"><div class="city-name">Lake Forest</div></a></li>
             <li><a href="appliance-repair-laguna-niguel-ca.html" class="v2-city city-card primary-city"><div class="city-name">Laguna Niguel</div></a></li>
+            <li><a href="appliance-repair-laguna-beach-ca.html" class="v2-city city-card primary-city"><div class="city-name">Laguna Beach</div></a></li>
+            <li><a href="appliance-repair-dana-point-ca.html" class="v2-city city-card primary-city"><div class="city-name">Dana Point</div></a></li>
+            <li><a href="appliance-repair-san-clemente-ca.html" class="v2-city city-card primary-city"><div class="city-name">San Clemente</div></a></li>
             <li><a href="appliance-repair-aliso-viejo-ca.html" class="v2-city city-card primary-city"><div class="city-name">Aliso Viejo</div></a></li>
             <li><a href="appliance-repair-rancho-santa-margarita-ca.html" class="v2-city city-card primary-city"><div class="city-name">Rancho Santa Margarita</div></a></li>
             <li><a href="appliance-repair-san-juan-capistrano-ca.html" class="v2-city city-card primary-city"><div class="city-name">San Juan Capistrano</div></a></li>
@@ -553,11 +557,10 @@
       </li>
       <li class="v2-region">
         <div>
-          <p class="v2-region-label">Beyond Orange County</p>
-          <h3 class="region-title" id="region-la-county">Nearby Los Angeles County</h3>
+          <h3 class="region-title" id="region-la-county">LA County Gateway Cities: All Brands</h3>
         </div>
         <div>
-          <p class="v2-region-intro">Orange County is our primary service area. We also serve these nearby LA County Gateway Cities.</p>
+          <p class="v2-region-intro">In these Gateway Cities we repair every brand we service, not only premium ones.</p>
           <ul class="v2-cities">
             <li><a href="appliance-repair-pico-rivera-ca.html" class="v2-city city-card primary-city"><div class="city-name">Pico Rivera</div></a></li>
             <li><a href="appliance-repair-whittier-ca.html" class="v2-city city-card primary-city"><div class="city-name">Whittier</div></a></li>
@@ -576,7 +579,7 @@
           <h3 class="region-title" id="region-la-premium">Los Angeles County: Premium Brand Service</h3>
         </div>
         <div>
-          <p class="v2-region-intro">In these four cities we service premium brands only: Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. The diagnostic fee is a flat $99 credited toward the repair. <a href="luxury-appliance-repair-los-angeles-ca.html">Luxury appliance repair in Los Angeles &rarr;</a></p>
+          <p class="v2-region-intro">In these four cities we service premium brands only: Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. <a href="luxury-appliance-repair-los-angeles-ca.html">Luxury appliance repair in Los Angeles &rarr;</a></p>
           <ul class="v2-cities">
             <li><a href="luxury-appliance-repair-beverly-hills-ca.html" class="v2-city city-card primary-city"><div class="city-name">Beverly Hills</div><div class="city-tag">Premium brands only</div></a></li>
             <li><a href="luxury-appliance-repair-santa-monica-ca.html" class="v2-city city-card primary-city"><div class="city-name">Santa Monica</div><div class="city-tag">Premium brands only</div></a></li>
@@ -587,11 +590,10 @@
       </li>
       <li class="v2-region">
         <div>
-          <p class="v2-region-label">Beyond Orange County</p>
           <h3 class="region-title" id="region-chino">Nearby San Bernardino County</h3>
         </div>
         <div>
-          <p class="v2-region-intro">Orange County is our primary service area. We also cover neighboring Chino and Chino Hills in San Bernardino County, with same-day visits.</p>
+          <p class="v2-region-intro">We also cover neighboring Chino and Chino Hills in San Bernardino County, with same-day visits.</p>
           <ul class="v2-cities">
             <li><a href="appliance-repair-chino-hills-ca.html" class="v2-city city-card primary-city"><div class="city-name">Chino</div><div class="city-tag">On our Chino Hills page</div></a></li>
             <li><a href="appliance-repair-chino-hills-ca.html" class="v2-city city-card primary-city"><div class="city-name">Chino Hills</div></a></li>
@@ -600,7 +602,6 @@
       </li>
       <li class="v2-region">
         <div>
-          <p class="v2-region-label">Beyond Orange County</p>
           <h3 class="region-title" id="region-riverside">Riverside County</h3>
         </div>
         <div>
@@ -618,10 +619,8 @@
         </div>
       </li>
       </ul>
+      <p class="v2-fine">City not listed? Call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> and ask.</p>
 
-      <div class="v2-note ai-block">
-        <p>Your refrigerator, washer, dryer, dishwasher, oven, or stove stopped working. Universal Appliances Repair Group Inc. sends a licensed technician the same day you call, usually within a few hours of your morning call, across 25+ cities in Orange County, CA: Stanton, Irvine, Anaheim, Santa Ana, Huntington Beach, Costa Mesa, Fullerton, Garden Grove, Orange, Tustin, Lake Forest, Mission Viejo, Newport Beach, Laguna Beach, Brea, Yorba Linda, Westminster, Seal Beach, Dana Point, Laguna Niguel, Buena Park, Los Alamitos, Rancho Santa Margarita, Fountain Valley, San Clemente, Aliso Viejo, San Juan Capistrano, Cypress, Placentia, and La Habra. Call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> or <a href="contact.html">book online</a> at fixappliancesfast.com.</p>
-      </div>
     </div>
   </section>
 
@@ -654,47 +653,47 @@
 
         <div class="faq-item open">
           <button class="faq-q" aria-expanded="true">What cities in Orange County do you serve?<span class="icon">+</span></button>
-          <div class="faq-a">We serve 25+ Orange County cities including Anaheim, Santa Ana, Irvine, Huntington Beach, Garden Grove, Fullerton, Orange, Costa Mesa, Newport Beach, Laguna Beach, Mission Viejo, Lake Forest, Yorba Linda, Brea, Laguna Niguel, Tustin, Westminster, Fountain Valley, Buena Park, Cypress, Placentia, La Habra, Seal Beach, San Clemente, Dana Point, Aliso Viejo, Rancho Santa Margarita, San Juan Capistrano, Los Alamitos, and Stanton.</div>
+          <div class="faq-a">We serve 25+ Orange County cities, from La Habra and Brea in the north to San Clemente and Dana Point in the south. They are all listed on this page by region.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">Do you offer same-day appliance repair throughout Orange County?<span class="icon">+</span></button>
-          <div class="faq-a">Yes. Same-day service is available across most of Orange County when you call before noon. We dispatch from Stanton and route technicians to reach you quickly, whether you're in Fullerton, Irvine, or San Clemente.</div>
+          <div class="faq-a">Yes. Same-day service is available across most of Orange County when you call before noon. We dispatch from Stanton.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">Do you charge extra for travel?<span class="icon">+</span></button>
-          <div class="faq-a">No extra travel charges. We charge the same flat $99 diagnostic fee in every city we serve. The fee is applied toward the repair if you choose to proceed.</div>
+          <div class="faq-a">No. It is the same flat $99 diagnostic fee in every city we serve, applied toward the repair if you go ahead.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">Do you service appliances in gated communities and HOA neighborhoods?<span class="icon">+</span></button>
-          <div class="faq-a">Yes. Our technicians regularly work in gated communities throughout Orange County, including Coto de Caza, Dove Canyon, and guard-gated areas in Newport Beach and Laguna Beach. Just mention it at booking and we'll coordinate entry.</div>
+          <div class="faq-a">Yes. When you request the repair, tell us about the gate and how the technician gets in.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">What appliances do you repair across Orange County?<span class="icon">+</span></button>
-          <div class="faq-a">We repair refrigerators, washers, dryers, dishwashers, ovens, stoves, ranges, microwaves, freezers, and garbage disposals. All major brands serviced: Whirlpool, GE, Samsung, LG, Sub-Zero, Bosch, Viking, KitchenAid, Maytag, Frigidaire, Kenmore, Thermador, Miele, and Dacor.</div>
+          <div class="faq-a">Refrigerators, freezers, wine coolers, washers, dryers, dishwashers, ovens, stoves, ranges, microwaves, and garbage disposals. Brands include Sub-Zero, Wolf, Viking, Thermador, Miele, Dacor, DCS, U-Line, Whirlpool, GE, Samsung, LG, Bosch, KitchenAid, Maytag, Frigidaire, Kenmore, Electrolux, and Speed Queen.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">How quickly can you reach South Orange County cities like Mission Viejo or San Clemente?<span class="icon">+</span></button>
-          <div class="faq-a">We serve South Orange County from our Stanton base. Same-day appointments in Mission Viejo, Lake Forest, San Clemente, and Dana Point are available most weekdays, with a two-hour arrival window and a call before the technician arrives. Call early for the best availability.</div>
+          <div class="faq-a">Same-day appointments in Mission Viejo, Lake Forest, San Clemente, and Dana Point are available most weekdays, with a two-hour arrival window and a call before the technician arrives.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">Do you serve cities in Los Angeles County?<span class="icon">+</span></button>
-          <div class="faq-a">Yes. Orange County is our primary service area, and we also serve nearby Los Angeles County Gateway Cities: Pico Rivera, Whittier, Downey, Cerritos, La Mirada, Long Beach, Montebello, Santa Fe Springs, and Norwalk. Pico Rivera is about 16 miles from our Stanton base, closer than several Orange County cities we already cover, so same-day appointments are available most weekdays.</div>
+          <div class="faq-a">Yes. In the Gateway Cities (Pico Rivera, Whittier, Downey, Cerritos, La Mirada, Long Beach, Montebello, Santa Fe Springs, and Norwalk) we repair all the brands we service. In Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach we service premium brands only.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">Do you serve Riverside County?<span class="icon">+</span></button>
-          <div class="faq-a">In part. Orange County is our primary service area. In Riverside County we serve the cities of Riverside, Corona, Norco and Eastvale and the Coachella Valley, including Palm Springs, Cathedral City, Rancho Mirage and Palm Desert. We also serve neighboring Chino and Chino Hills in San Bernardino County. Same-day visits are available in all of these areas.</div>
+          <div class="faq-a">In part: Riverside, Corona, Norco, Eastvale, and the Coachella Valley, including Palm Springs, Cathedral City, Rancho Mirage, and Palm Desert. We also serve Chino and Chino Hills in San Bernardino County. Same-day visits are available in all of these areas.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">Do you repair Sub-Zero, Viking, and Wolf appliances in Beverly Hills or Santa Monica?<span class="icon">+</span></button>
-          <div class="faq-a">Yes, through a separate premium service. In four Los Angeles County cities, Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach, we service premium brands only: Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. We have a technician based in Los Angeles, so same-day appointments are available when that schedule is open, and the diagnostic fee is a flat $99 credited toward the repair. Our general all-brand service in Los Angeles County covers the Gateway Cities listed above.</div>
+          <div class="faq-a">Yes. In Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach we service Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. We have a technician based in Los Angeles and offer same-day service.</div>
         </div>
 
       </div>
@@ -774,6 +773,7 @@
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 13
     }).addTo(map);
+    if (L.Browser.mobile) map.dragging.disable(); // a one-finger swipe scrolls the page
 
     var icon = L.divIcon({ className: '', html: '<div style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;"><div style="background:#e84c1e;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.4)"></div></div>', iconSize: [44,44], iconAnchor: [22,22] });
 
@@ -819,6 +819,8 @@
       var marker = L.marker([lat, lng], { icon: icon, keyboard: false }).addTo(map);
       marker.bindPopup('<strong>' + name + '</strong><br><a href="' + href + '" style="display:inline-block;padding:15px 0;color:var(--brand-text);font-size:12px;">' + label + ' →</a>');
     });
+    map.options.zoomSnap = 0.25;
+    map.fitBounds(cities.map(function(c) { return [c[1], c[2]]; }), { padding: [14, 14] });
     window._mapLoaded = true;
     });
   </script>

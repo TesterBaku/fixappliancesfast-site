@@ -44,8 +44,8 @@ const CANDIDATES = {
     [['brands-title'], 'Brands'], [['reviews-title'], 'Reviews'], [['faq-title'], 'FAQ'], [['fix-title'], 'What we fix'],
   ],
   luxury: [
-    [['jobs-title'], 'Recent repairs'], [['pricing-title'], 'Pricing'], NEIGHBORHOODS,
-    [['brands-title'], 'Brands'], [['fix-title'], 'What we repair'], [['faq-title'], 'FAQ'],
+    [['jobs-title'], 'Recent repairs'], [['issues-title'], 'Common problems'], [['pricing-title'], 'Pricing'], NEIGHBORHOODS,
+    [['brands-title'], 'Brands'], [['faq-title'], 'FAQ'], [['fix-title'], 'What we repair'],
   ],
 };
 
