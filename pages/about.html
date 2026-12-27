@@ -139,6 +139,28 @@
   </script>
 
   <style>
+    .about-hero-actions { margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .page-hero p a, .about-who a:not([class]), .about-close p a, .about-jobs a { color: var(--brand-text); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .about-who { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; }
+    .about-who h2 { margin-bottom: 14px; }
+    .about-who p, .about-who li, .about-close p { font-size: 15px; line-height: 1.7; color: var(--text-dim); }
+    .about-who p + p { margin-top: 12px; }
+    .about-who ol { margin: 16px 0 0; padding-left: 20px; }
+    .about-who li + li { margin-top: 8px; }
+    .about-who img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 10px; }
+    .about-who figcaption { margin-top: 8px; font-size: 13px; color: var(--text-muted); }
+    .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 700px; margin: 0 auto; padding: 0; list-style: none; text-align: center; }
+    .about-stats strong { display: block; font-size: 26px; line-height: 1.2; color: var(--text-primary); }
+    .about-stats span { display: block; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+    .about-stats-band { padding-top: 28px; padding-bottom: 28px; }
+    .about-close .about-request { background: var(--brand-dark); }
+    .about-close .about-request:hover { background: var(--brand-deeper); }
+    .about-close .btn-dark { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
+    .about-jobs { margin-top: 16px; }
+    @media (max-width: 768px) {
+      .about-who { grid-template-columns: 1fr; gap: 20px; }
+      .about-who img { aspect-ratio: 4 / 3; object-position: 50% 15%; }
+    }
     .t-initial { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; background: #444444; margin: 16px auto 6px; }
     .about-reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
     @media (max-width: 900px) { .about-reviews-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -409,69 +431,49 @@
 
   <!-- PAGE HERO -->
   <div class="page-hero">
-    <h1>Reliable Appliance Repair<br/>Based in Orange County</h1>
-    <p>A family-owned business proudly serving our community with licensed, bonded, and insured services since day one.</p>
+    <h1>Reliable Appliance Repair Based in Orange County</h1>
+    <p>Universal Appliances Repair is a family-owned business in Stanton, serving Orange County and <a href="service-areas.html">parts of Los Angeles and Riverside Counties</a>. Licensed, bonded, and insured.</p>
+    <div class="about-hero-actions">
+      <a href="contact.html" class="btn-primary">Request a Repair</a>
+      <a href="services.html" class="btn-outline">Our Services</a>
+    </div>
   </div>
 
-  <!-- MISSION -->
-  <section class="section section-white" style="text-align:center;">
-    <div class="container">
-      <h2 class="h2-section">A Family-Owned<br/>Appliance Repair Company</h2>
-      <p style="font-size:13.5px;color:#666;margin-top:18px;line-height:1.85;max-width:640px;margin-left:auto;margin-right:auto;">
-        Universal Appliances Repair is a family-owned appliance repair service based in Stanton, serving Orange County plus <a href="service-areas.html" style="color:var(--brand-text);font-weight:600;text-decoration:underline;text-underline-offset:2px;">parts of Los Angeles and Riverside Counties</a>. Licensed technicians, same-day service, transparent pricing, and a <span class="nb">90-day</span> parts / <span class="nb">30-day</span> labor warranty on every repair.
-      </p>
-      <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a href="contact.html" class="btn-primary">Request a Repair</a>
-        <a href="services.html" class="btn-outline">Our Services</a>
+  <!-- WHO COMES -->
+  <section class="section section-white" aria-labelledby="who-title">
+    <div class="container about-who">
+      <figure>
+        <picture>
+          <source srcset="../images/real/business/technician-working-builtin-refrigerator-480w.webp 480w, ../images/real/business/technician-working-builtin-refrigerator.webp 743w" type="image/webp" sizes="(max-width:768px) 100vw, 400px">
+          <img src="../images/real/business/technician-working-builtin-refrigerator.jpg" alt="Appliance technician servicing a built-in refrigerator" width="743" height="1000" loading="lazy">
+        </picture>
+        <figcaption>One of our technicians at work on a built-in refrigerator</figcaption>
+      </figure>
+      <div>
+        <h2 class="h2-section" id="who-title">Who comes to your door</h2>
+        <p>One of our technicians comes to your home. For complex repairs, such as sealed-system work or premium refrigerator repairs, it is our lead technician, known to customers as AG.</p>
+        <p>Our Orange County team also covers Riverside, Corona, Norco, and Eastvale. We serve Chino and Chino Hills as well. Other technicians cover the Los Angeles area. Our Palm Springs technician lives there and does most repairs in that area.</p>
+        <h3 style="margin-top:24px;font-size:17px;">What happens on a visit</h3>
+        <ol>
+          <li>You call or request a repair online and tell us the appliance, brand, and symptom.</li>
+          <li>You get a two-hour arrival window, and the technician calls before arriving.</li>
+          <li>The technician diagnoses the fault for a flat $99 fee. If you approve the repair, the $99 goes toward the total. If you decline, you pay only the $99.</li>
+          <li>You get an itemized written quote before any work starts.</li>
+          <li>Parts have a <span class="nb">90-day</span> warranty, and labor has a <span class="nb">30-day</span> warranty. If the same issue returns within 30 days, we come back at no charge.</li>
+        </ol>
+        <p class="about-jobs">See <a href="recent-repairs.html">photos from recent repairs</a>.</p>
       </div>
     </div>
   </section>
 
   <!-- STATS -->
-  <section class="section section-gray">
+  <section class="section section-gray about-stats-band" aria-label="The business in numbers">
     <div class="container">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">9+</div>
-          <div class="stat-label">Years of Expertise</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">2,400+</div>
-          <div class="stat-label">Happy Clients Served</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">3,600+</div>
-          <div class="stat-label">Repairs Completed</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">Same<br/><span style="font-size:24px;">Day</span></div>
-          <div class="stat-label">Quick Response Available</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VALUES -->
-  <section class="section section-white">
-    <div class="container" style="text-align:center;">
-      <h2 class="h2-page">Why Our Customers Trust Us</h2>
-      <div class="features-grid" style="margin-top:36px;">
-        <div class="feature-card">
-          <div class="feature-icon" style="background:#fff7ed;">🏠</div>
-          <div class="feature-title">Family-Owned &amp; Operated</div>
-          <div class="feature-desc">We're a local, family-run business proud to serve our neighbors with personal care and integrity.</div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" style="background:#f0fdf4;">⚡</div>
-          <div class="feature-title">Same-Day Service</div>
-          <div class="feature-desc">When a technician is available, we offer same-day service to get your appliances back up and running fast.</div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" style="background:#eff6ff;">🛡️</div>
-          <div class="feature-title">Licensed, Bonded &amp; Insured</div>
-          <div class="feature-desc">Every repair is backed by our full licensing and insurance. The job is done right and safely, every time.</div>
-        </div>
-      </div>
+      <ul class="about-stats">
+        <li><strong>9+</strong><span>Years in Business</span></li>
+        <li><strong>2,400+</strong><span>Happy Clients Served</span></li>
+        <li><strong>3,600+</strong><span>Repairs Completed</span></li>
+      </ul>
     </div>
   </section>
 
@@ -480,7 +482,7 @@
   <section class="section section-white" style="text-align:center;">
     <div class="container">
       <h2 class="h2-standard">What Our Customers Say</h2>
-      <p style="font-size:13px;color:#666666;margin-top:10px;">5.0 ★★★★★ · 175 Google reviews</p>
+      <p style="font-size:13px;color:#666666;margin-top:10px;">5.0 <span style="color:#d97706;">★★★★★</span> · 175 Google reviews</p>
       <div class="about-reviews-grid">
         <div class="testimonial-card">
           <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
@@ -506,6 +508,18 @@
       </div>
       <div style="margin-top:28px;">
         <a href="testimonials.html" class="btn-dark">See All Reviews</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="section section-gray about-close" style="text-align:center;" aria-labelledby="close-title">
+    <div class="container">
+      <h2 class="h2-standard" id="close-title">Need a repair?</h2>
+      <p style="margin-top:10px;">Mon–Sat, 8am–7pm.</p>
+      <div class="about-hero-actions">
+        <a href="tel:+19496295365" class="btn-dark">Call (949) 629-5365</a>
+        <a href="contact.html" class="btn-dark about-request">Request a Repair</a>
       </div>
     </div>
   </section>
