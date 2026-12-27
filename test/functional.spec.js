@@ -2318,6 +2318,7 @@ for (const slug of PREMIUM_HUBS) {
       const hasReviews = WITH_REVIEWS.has(slug);
       expect(cards.length).toBe(hasReviews ? 3 : 0);
       await expect(page.locator('section[aria-labelledby="reviews-title"]')).toHaveCount(hasReviews ? 1 : 0);
+      await expect(page.locator('.v2-reviews')).toHaveCount(hasReviews ? 1 : 0);
       // These pages are outside Orange County, so a card carries no Orange County label.
       for (const c of cards) expect(c).not.toMatch(/Orange\s+County/);
       const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
