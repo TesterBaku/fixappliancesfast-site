@@ -2161,6 +2161,7 @@ test('mobile contrast gate can actually fail', async ({ page }) => {
 const WITH_REVIEWS = new Set([
   'luxury-appliance-repair-los-angeles-ca',
   'luxury-appliance-repair-beverly-hills-ca',
+  'luxury-appliance-repair-santa-monica-ca',
 ]);
 
 const PREMIUM_HUBS = [
@@ -2766,7 +2767,7 @@ test.describe('Testimonials page', () => {
 // ("Show all N repairs"), on phone and desktop alike. The video row (#newport-beach-real-job) is a separate
 // article, not a tile.
 test.describe('Newport Beach hub: Recent Repairs gallery (v2)', () => {
-  const NB_FRAGMENT = 'job-lg-washer-drain-pump-newport-beach';
+  const NB_FRAGMENT = 'job-range-wolf-burner-switch-newport-beach';
   for (const [label, vp] of [['phone', MOBILE], ['desktop', DESKTOP]]) {
     test(label + ': four tiles first, Show all N reveals the rest', async ({ page }) => {
       await page.setViewportSize(vp);
@@ -2780,7 +2781,7 @@ test.describe('Newport Beach hub: Recent Repairs gallery (v2)', () => {
       // :not(.v2-job--row) leaves out the video row, which is an article.v2-job but not a tile.
       const tiles = page.locator('article.v2-job:not(.v2-job--row)');
       const total = await tiles.count();
-      expect(total, 'job tiles in total (the video row is not a tile)').toBe(19);
+      expect(total, 'job tiles in total (the video row is not a tile)').toBe(17);
       expect(await more.locator('article.v2-job').count()).toBe(total - 4);
       expect(await v2VisibleTiles(tiles)).toBe(4);
       await expect(page.locator('#' + NB_FRAGMENT), 'the deep-linkable card sits behind the toggle').toBeHidden();
