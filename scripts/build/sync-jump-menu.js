@@ -30,8 +30,8 @@ const WANT = 6;
 const NEIGHBORHOODS = [['neighborhoods'], null];
 const CANDIDATES = {
   service: [
-    [['jobs-title'], 'Recent repairs'], [['cost-table', 'ranges-title'], 'Repair costs'], [['problems-title'], 'Problems we fix'],
-    [['brands-title'], 'Brands'], [['reviews-title'], 'Reviews'], [['faq-title'], 'FAQ'],
+    [['jobs-title'], 'Recent repairs'], [['cost-table', 'ranges-title'], 'Repair costs'], [['try-title'], 'Try this first'], [['problems-title'], 'Problems we fix'],
+    [['reviews-title'], 'Reviews'], [['faq-title'], 'FAQ'], [['brands-title'], 'Brands'],
     [['pricing-title'], 'Pricing'], [['replace-title'], 'Repair or replace'],
   ],
   brand: [
@@ -40,11 +40,11 @@ const CANDIDATES = {
     [['pricing-title'], 'Pricing'], NEIGHBORHOODS, [['process-title'], 'How it works'],
   ],
   city: [
-    [['jobs-title'], 'Recent repairs'], [['pricing-title'], 'Pricing'], NEIGHBORHOODS,
-    [['brands-title'], 'Brands'], [['reviews-title'], 'Reviews'], [['faq-title'], 'FAQ'], [['fix-title'], 'What we fix'],
+    [['jobs-title'], 'Recent repairs'], [['pricing-title'], 'Pricing'], [['checks-title'], 'Safe checks'], NEIGHBORHOODS,
+    [['reviews-title'], 'Reviews'], [['faq-title'], 'FAQ'], [['brands-title'], 'Brands'], [['fix-title'], 'What we fix'],
   ],
   luxury: [
-    [['jobs-title'], 'Recent repairs'], [['issues-title'], 'Common problems'], [['pricing-title'], 'Pricing'], NEIGHBORHOODS,
+    [['jobs-title'], 'Recent repairs'], [['issues-title'], 'Common problems'], [['checks-title'], 'Safe checks'], [['pricing-title'], 'Pricing'], NEIGHBORHOODS,
     [['brands-title'], 'Brands'], [['faq-title'], 'FAQ'], [['fix-title'], 'What we repair'],
   ],
 };
