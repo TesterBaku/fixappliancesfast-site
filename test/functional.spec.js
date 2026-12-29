@@ -2161,6 +2161,7 @@ test('mobile contrast gate can actually fail', async ({ page }) => {
 const WITH_REVIEWS = new Set([
   'luxury-appliance-repair-los-angeles-ca',
   'luxury-appliance-repair-beverly-hills-ca',
+  'luxury-appliance-repair-santa-monica-ca',
 ]);
 
 const PREMIUM_HUBS = [
@@ -2766,7 +2767,7 @@ test.describe('Testimonials page', () => {
 // ("Show all N repairs"), on phone and desktop alike. The video row (#newport-beach-real-job) is a separate
 // article, not a tile.
 test.describe('Newport Beach hub: Recent Repairs gallery (v2)', () => {
-  const NB_FRAGMENT = 'job-lg-washer-drain-pump-newport-beach';
+  const NB_FRAGMENT = 'job-range-wolf-burner-switch-newport-beach';
   for (const [label, vp] of [['phone', MOBILE], ['desktop', DESKTOP]]) {
     test(label + ': four tiles first, Show all N reveals the rest', async ({ page }) => {
       await page.setViewportSize(vp);
@@ -2780,7 +2781,7 @@ test.describe('Newport Beach hub: Recent Repairs gallery (v2)', () => {
       // :not(.v2-job--row) leaves out the video row, which is an article.v2-job but not a tile.
       const tiles = page.locator('article.v2-job:not(.v2-job--row)');
       const total = await tiles.count();
-      expect(total, 'job tiles in total (the video row is not a tile)').toBe(19);
+      expect(total, 'job tiles in total (the video row is not a tile)').toBe(18);
       expect(await more.locator('article.v2-job').count()).toBe(total - 4);
       expect(await v2VisibleTiles(tiles)).toBe(4);
       await expect(page.locator('#' + NB_FRAGMENT), 'the deep-linkable card sits behind the toggle').toBeHidden();
@@ -7831,7 +7832,7 @@ test.describe('Scrollable table cue (site.js)', () => {
 const CITY_LIST_PLACES = '#neighborhoods ul.v2-places';
 const CITY_LIST_PROBLEMS = 'section[aria-labelledby="issues-title"] ul.v2-checks';
 // Looser than site.js on purpose: any such list on a city page must be capped, whatever its section is called
-// (the Santa Monica and Manhattan Beach problem lists sit under "What Salt Air Does", salt-title).
+// (the Manhattan Beach list sits in salt-title, the Santa Monica list in checks-title).
 const CITY_LIST_CAPS = [['main ul.v2-places', 4], ['main ul.v2-checks', 6]];
 const CITY_LIST_PAGES = fs.readdirSync(path.join(__dirname, '..', 'pages'))
   .filter(name => /^([a-z-]+-)?appliance-repair-.*-ca\.html$/.test(name)).sort(); // city, luxury and brand-by-city pages
@@ -7975,9 +7976,9 @@ test.describe('City hubs: long lists collapse on phones', () => {
 
   test('375px: the beach-city lists introduced as "Signs worth a call" say "signs" on the button', async ({ page }) => {
     await page.setViewportSize(MOBILE);
-    for (const city of ['santa-monica', 'manhattan-beach']) {
+    for (const [city, section] of [['santa-monica', 'checks-title'], ['manhattan-beach', 'salt-title']]) {
       await page.goto(`/pages/luxury-appliance-repair-${city}-ca.html`);
-      const btn = page.locator('section[aria-labelledby="salt-title"] ul.v2-checks + button.v2-list-more');
+      const btn = page.locator(`section[aria-labelledby="${section}"] ul.v2-checks + button.v2-list-more`);
       await expect(btn).toHaveText('Show all 10 signs');
       await btn.click();
       await expect(btn).toHaveText('Show fewer signs');
