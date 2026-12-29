@@ -708,7 +708,8 @@
 
   function initCityLists() {
     var jump = null;
-    var PROBLEMS = 'section[aria-labelledby="issues-title"] ul.v2-checks, section[aria-labelledby="salt-title"] ul.v2-checks';
+    var SIGNS = 'section[aria-labelledby="salt-title"], section[aria-labelledby="checks-title"]';   // lists under "Signs worth a call:"
+    var PROBLEMS = 'section[aria-labelledby="issues-title"] ul.v2-checks, section[aria-labelledby="salt-title"] ul.v2-checks, section[aria-labelledby="checks-title"] ul.v2-checks';
     [['#neighborhoods ul.v2-places', 4, 'neighborhoods'], [PROBLEMS, 6, 'problems'],
       ['section[aria-labelledby="brands-title"] dl.v2-defs', 3, 'brand notes']].forEach(function (cfg) {
       var list = document.querySelector(cfg[0]), cap = cfg[1], noun = cfg[2];
@@ -718,7 +719,7 @@
       if (noun === 'neighborhoods') {
         var head = list.closest('section') && list.closest('section').querySelector('h2');
         if (!head || !/neighborhood/i.test(head.textContent)) noun = 'areas';
-      } else if (list.closest('section[aria-labelledby="salt-title"]')) noun = 'signs';   // under "Signs worth a call:"
+      } else if (list.closest(SIGNS)) noun = 'signs';
       if (!list.id) {
         var base = 'v2-list-' + cfg[2].replace(' ', '-'), id = base, n = 1;
         while (document.getElementById(id)) id = base + '-' + (++n);

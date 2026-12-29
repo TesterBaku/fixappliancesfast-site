@@ -7832,7 +7832,7 @@ test.describe('Scrollable table cue (site.js)', () => {
 const CITY_LIST_PLACES = '#neighborhoods ul.v2-places';
 const CITY_LIST_PROBLEMS = 'section[aria-labelledby="issues-title"] ul.v2-checks';
 // Looser than site.js on purpose: any such list on a city page must be capped, whatever its section is called
-// (the Santa Monica and Manhattan Beach problem lists sit under "What Salt Air Does", salt-title).
+// (the Manhattan Beach list sits in salt-title, the Santa Monica list in checks-title).
 const CITY_LIST_CAPS = [['main ul.v2-places', 4], ['main ul.v2-checks', 6]];
 const CITY_LIST_PAGES = fs.readdirSync(path.join(__dirname, '..', 'pages'))
   .filter(name => /^([a-z-]+-)?appliance-repair-.*-ca\.html$/.test(name)).sort(); // city, luxury and brand-by-city pages
@@ -7976,9 +7976,9 @@ test.describe('City hubs: long lists collapse on phones', () => {
 
   test('375px: the beach-city lists introduced as "Signs worth a call" say "signs" on the button', async ({ page }) => {
     await page.setViewportSize(MOBILE);
-    for (const city of ['santa-monica', 'manhattan-beach']) {
+    for (const [city, section] of [['santa-monica', 'checks-title'], ['manhattan-beach', 'salt-title']]) {
       await page.goto(`/pages/luxury-appliance-repair-${city}-ca.html`);
-      const btn = page.locator('section[aria-labelledby="salt-title"] ul.v2-checks + button.v2-list-more');
+      const btn = page.locator(`section[aria-labelledby="${section}"] ul.v2-checks + button.v2-list-more`);
       await expect(btn).toHaveText('Show all 10 signs');
       await btn.click();
       await expect(btn).toHaveText('Show fewer signs');
