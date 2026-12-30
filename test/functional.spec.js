@@ -1637,7 +1637,7 @@ test('city hubs: the migrated cities are discovered as v2', () => {
     'appliance-repair-costa-mesa-ca',
     'appliance-repair-placentia-ca', 'appliance-repair-westminster-ca', 'appliance-repair-laguna-niguel-ca',
     'appliance-repair-los-alamitos-ca',
-    'appliance-repair-palm-springs-ca', 'appliance-repair-long-beach-ca', 'appliance-repair-pico-rivera-ca',
+    'appliance-repair-palm-springs-ca', 'appliance-repair-palm-desert-ca', 'appliance-repair-long-beach-ca', 'appliance-repair-pico-rivera-ca',
     'appliance-repair-chino-hills-ca', 'appliance-repair-whittier-ca', 'appliance-repair-downey-ca',
     'appliance-repair-montebello-ca', 'appliance-repair-la-habra-ca', 'appliance-repair-cerritos-ca',
     'appliance-repair-la-mirada-ca', 'appliance-repair-brea-ca', 'appliance-repair-yorba-linda-ca', 'appliance-repair-seal-beach-ca',
@@ -4475,6 +4475,8 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     const slot = await page.locator('#rr-lightbox-more').boundingBox();
     expect(slot.height).toBeGreaterThanOrEqual(44);
     await page.keyboard.press('Escape');
+    // The first card without a link can sit past the gallery's first page.
+    while (await cards.nth(without).isHidden()) await page.locator('#rr-more-btn').click();
     await cards.nth(without).locator('button.card-zoom').scrollIntoViewIfNeeded();
     await cards.nth(without).locator('button.card-zoom').click();
     await expect(page.locator('#rr-lightbox-more a')).toHaveCount(0);
