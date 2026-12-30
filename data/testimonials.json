@@ -1,14 +1,14 @@
 {
   "_meta": {
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "sources": {
       "google": {
         "name": "Google Business Profile",
         "listingId": "0x8b077922f41c72e9:0x553def80f47c770e",
         "businessName": "Universal Appliances Repair Group INC",
-        "totalReviewsOnListing": 175,
-        "publishedCount": 175,
-        "capturedCount": 175,
+        "totalReviewsOnListing": 177,
+        "publishedCount": 177,
+        "capturedCount": 177,
         "ratingAverage": 5
       },
       "yelp": {
@@ -868,16 +868,16 @@
       "reviewPhoto": null
     },
     {
-      "id": "google-robert-clemmons-2026-01",
+      "id": "google-not-shown-16",
       "source": "google",
-      "name": "Robert Clemmons",
-      "location": "Orange County, CA",
-      "appliance": "dishwasher",
+      "name": "Not shown 16",
+      "location": null,
+      "appliance": null,
       "brand": null,
-      "rating": 5,
+      "rating": 4,
       "approxDate": "2026-01",
-      "body": "They saved Christmas entertaining by coming before Christmas (though it took a couple trips)! Thank you for a job well done!",
-      "bodyStatus": "complete",
+      "body": null,
+      "bodyStatus": "no-body",
       "reviewPhoto": null
     },
     {
@@ -2452,6 +2452,33 @@
       "bodyStatus": "complete",
       "bodyHasTypos": true,
       "reviewPhoto": "images/real/reviews/microwave-ge-tom-h.webp"
+    },
+    {
+      "id": "google-david-timberlake-2026-12",
+      "source": "google",
+      "name": "David Timberlake",
+      "location": "Orange County, CA",
+      "appliance": null,
+      "brand": null,
+      "rating": 5,
+      "approxDate": "2026-12",
+      "body": "Great work ! Really appreciated AG’s promptness and professionalism. I would definitely rehire him for other work.",
+      "bodyStatus": "complete",
+      "bodyHasTypos": true,
+      "reviewPhoto": null
+    },
+    {
+      "id": "google-not-shown-17",
+      "source": "google",
+      "name": "Not shown 17",
+      "location": null,
+      "appliance": null,
+      "brand": null,
+      "rating": 5,
+      "approxDate": "2026-12",
+      "body": null,
+      "bodyStatus": "no-body",
+      "reviewPhoto": null
     }
   ]
 }
