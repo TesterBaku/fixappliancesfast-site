@@ -42,6 +42,15 @@
   <style>
     @media (max-width: 480px) { .nav-cta { display: none; } }
     @media (min-width: 769px) { .v2 .v2-head > p + p { grid-column: 2; padding-top: 0; } }
+    .v2 .v2-checklist { max-width: 820px; }
+    .v2 .v2-checklist > h2 + p { margin-top: 12px; }
+    .v2 #safety-note { margin-top: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.45; }
+    .v2 #safety-note p + p { margin-top: 6px; }
+    .v2 .v2-checklist .v2-disc { margin-top: 0; border-bottom: 0; }
+    .v2 .v2-checklist #safety-note + .v2-disc { margin-top: 20px; }
+    .v2 .v2-checklist .v2-disc:last-of-type { border-bottom: 1px solid var(--line); }
+    .v2 .v2-checklist .v2-disc p + p { margin-top: 12px; }
+    .v2 .v2-checklist > .v2-disc + .v2-lead { margin-top: 20px; }
   </style>
 
   <!-- SCHEMA: Service -->
@@ -672,23 +681,56 @@
   </section>
 
   <section class="v2-sec" aria-labelledby="issues-title">
-    <div class="v2-wrap v2-split">
-      <div>
+    <div class="v2-wrap">
+      <div class="v2-checklist">
         <h2 id="issues-title"><span class="nb">Sub-Zero</span> trouble signs and first checks</h2>
-        <p>These checks come from Sub-Zero's own help pages, with our safety steps added. Read the <a href="#safety-note">safety note</a> first if you notice smoke, a burning smell, sparks, water near a plug or a tripped breaker.</p>
-        <p style="margin-top:12px;">Sub-Zero says a refrigerator above 48°F (set at 38) or a freezer above 10°F (set at 0) is unlikely to recover from cleaning. At that point, move the food somewhere cold and call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a>. Discard perishables that have sat warmer than 40°F for two hours or longer, or when you don't know how long.</p>
-      </div>
-      <div>
-        <dl class="v2-defs v2-defs--1">
-        <div><dt>Warm refrigerator or freezer</dt><dd>Check the settings (38°F and 0°F; 4 to 6 on dial units), that the door closes, that nothing blocks it and that the gasket is sound. Rule out Showroom Mode, Sabbath Mode or a compartment switched off, and give a fresh load of groceries time to chill. Allow 24 hours. Our guide to a <a href="../articles/article-sub-zero-not-cooling-orange-county.html">Sub-Zero that is not cooling</a> goes further.</dd></div>
-        <div><dt>"Service" or "Vacuum Condenser" light</dt><dd>If temperatures are high, call. If they are near normal, Sub-Zero says to clean the condenser, check the door and switch the unit's breaker off for 30 seconds. Its "Vacuum Condenser" page applies to older 600 Series units.<br><br>To clean, find the condenser first; if you are not sure where it is, leave the power on and call. Then switch the unit off at its breaker, put on gloves (the fins are sharp and bend easily) and vacuum in the direction of the fins with a soft brush, behind the flip-up grille on built-ins or the kickplate on undercounter units. No chemicals. Switch the breaker back on; if it trips, leave it off. If the message returns, the unit needs service.</dd></div>
-        <div><dt>No ice</dt><dd>Check that the ice maker is on, the freezer is at 5°F or colder, the water supply is open, the ice bin is seated and the shut-off arm is down. Replace an expired inline water filter, then wait 24 hours. Small or hollow cubes point to low water pressure, which is a plumber's job.</dd></div>
-        <div><dt>Water on the floor</dt><dd>Is the water close to anything electrical? Keep clear. Otherwise turn off the water supply and wipe up. Sub-Zero says more than a pint suggests the water valve or home plumbing. Look at the back wall and under the drawers for standing water or ice, clear the water, and clean the drain tube if you can reach it.</dd></div>
-        <div><dt>Door will not seal</dt><dd>Move anything blocking the door, seat shelves and drawers, check that the unit is level, and keep the gasket clean. A torn or rippled gasket needs replacing, and Sub-Zero recommends a service technician for that. A light pull alone is not a fault if temperatures and moisture are normal.</dd></div>
-        <div><dt>New noise</dt><dd>Sub-Zero counts humming, clicking, buzzing and fan sounds as normal, and gurgling or hissing usually is too. A loud, new or worsening noise is different: clean the condenser as above, then open and close doors one at a time to find a noisy evaporator fan. If it persists, call us.</dd></div>
-        </dl>
-        <p class="v2-panel" id="safety-note"><strong>Smoke or flames?</strong> Leave the house, then dial 911.<br><strong style="display:inline-block;margin-top:8px;">Smell of burning, or sparking?</strong> Don't use the unit. Turn its breaker off if that is safe. Should it carry on, or if you can't reach the breaker safely, leave and dial 911. Once it stops, keep that breaker off and phone us.<br><strong style="display:inline-block;margin-top:8px;">A breaker that trips on its own?</strong> Don't reset it; phone us.<br><strong style="display:inline-block;margin-top:8px;">A puddle by an outlet or cord?</strong> Keep out of the water and handle nothing in it or beside it. Use the breaker only from somewhere dry.<br><strong style="display:inline-block;margin-top:8px;">Food:</strong> keep it cold elsewhere until the unit is working.</p>
-        <p class="v2-lead" style="margin-top:20px;">Weighing an older unit? Read <a href="../articles/article-sub-zero-repair-vs-replace.html">Sub-Zero repair or replace</a>, or see <a href="sub-zero-appliance-repair-orange-county.html">Sub-Zero repair across Orange County</a> for models and repair types.</p>
+        <p class="v2-lead">These checks come from Sub-Zero's own help pages, with our safety steps added.</p>
+        <div class="v2-panel" id="safety-note">
+          <p><strong>Smoke or flames?</strong> Leave and call 911.</p>
+          <p><strong>Burning smell or sparks?</strong> Stop using the unit; switch off its breaker if safe. Can't, or it goes on? Leave and call 911. If it stops, leave it off and call.</p>
+          <p><strong>Breaker tripped by itself?</strong> Leave it off.</p>
+          <p><strong>Water near an outlet or cord?</strong> Stay out.</p>
+          <p><strong>Above 48°F fridge or 10°F freezer</strong> (set at 38 and 0)? Sub-Zero says it is unlikely to recover from cleaning: call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a>.</p>
+          <p><strong>Food:</strong> chill it elsewhere. Discard after 2 hours above 40°F, or if unsure.</p>
+        </div>
+        <details class="v2-disc">
+          <summary>Warm refrigerator or freezer</summary>
+          <div>
+            <p>Check the settings (38°F and 0°F; 4 to 6 on dial units), that the door closes, that nothing blocks it and that the gasket is sound. Rule out Showroom Mode, Sabbath Mode or a compartment switched off, and give a fresh load of groceries time to chill. Allow 24 hours. Our guide to a <a href="../articles/article-sub-zero-not-cooling-orange-county.html">Sub-Zero that is not cooling</a> goes further.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>"Service" or "Vacuum Condenser" light</summary>
+          <div>
+            <p>If temperatures are high, call. If they are near normal, Sub-Zero says to clean the condenser, check the door and switch the unit's breaker off for 30 seconds. Its "Vacuum Condenser" page applies to older 600 Series units.</p>
+            <p>To clean, find the condenser first; if you are not sure where it is, leave the power on and call. Then switch the unit off at its breaker, put on gloves (the fins are sharp and bend easily) and vacuum in the direction of the fins with a soft brush, behind the flip-up grille on built-ins or the kickplate on undercounter units. No chemicals. Switch the breaker back on; if it trips, leave it off. If the message returns, the unit needs service.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>No ice</summary>
+          <div>
+            <p>Check that the ice maker is on, the freezer is at 5°F or colder, the water supply is open, the ice bin is seated and the shut-off arm is down. Replace an expired inline water filter, then wait 24 hours. Small or hollow cubes point to low water pressure, which is a plumber's job.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>Water on the floor</summary>
+          <div>
+            <p>Is the water close to anything electrical? Keep clear. Otherwise turn off the water supply and wipe up. Sub-Zero says more than a pint suggests the water valve or home plumbing. Look at the back wall and under the drawers for standing water or ice, clear the water, and clean the drain tube if you can reach it.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>Door will not seal</summary>
+          <div>
+            <p>Move anything blocking the door, seat shelves and drawers, check that the unit is level, and keep the gasket clean. A torn or rippled gasket needs replacing, and Sub-Zero recommends a service technician for that. A light pull alone is not a fault if temperatures and moisture are normal.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>New noise</summary>
+          <div>
+            <p>Sub-Zero counts humming, clicking, buzzing and fan sounds as normal, and gurgling or hissing usually is too. A loud, new or worsening noise is different: clean the condenser as above, then open and close doors one at a time to find a noisy evaporator fan. If it persists, call us.</p>
+          </div>
+        </details>
+        <p class="v2-lead">Weighing an older unit? Read <a href="../articles/article-sub-zero-repair-vs-replace.html">Sub-Zero repair or replace</a>, or see <a href="sub-zero-appliance-repair-orange-county.html">Sub-Zero repair across Orange County</a> for models and repair types.</p>
       </div>
     </div>
   </section>
