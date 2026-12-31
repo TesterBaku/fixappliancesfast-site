@@ -163,10 +163,16 @@
     .tip-freq { display: inline-block; font-size: 10px; font-weight: 700; color: #aa3210; background: #fff7ed; padding: 3px 10px; border-radius: 20px; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { border-bottom: 1px solid #eee; padding: 22px 0; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-a { font-size: 14px; color: #555; line-height: 1.8; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -568,25 +574,27 @@
       <p>Universal Appliances Repair services all major dishwasher brands in Fullerton, including Bosch, KitchenAid, Whirlpool, GE, Samsung, LG, Frigidaire, Maytag, and <a href="../pages/miele-appliance-repair-orange-county.html">Miele</a>. Whether it's a routine repair or a more complex control board or pump issue, our technicians carry parts for the most common models and complete most repairs in a single visit. For same-day booking and a full overview of what we fix, see our <a href="../pages/appliance-repair-fullerton-ca.html">appliance repair service in Fullerton, CA</a>.</p>
 
       <h2>Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <h3 class="faq-q">How often should I clean my dishwasher filter?</h3>
-        <div class="faq-a">Once a month is a good baseline for most households. If you run your dishwasher daily or rarely pre-rinse dishes, clean it every 2–3 weeks. A clogged filter is the most common cause of dishes not getting clean and standing water after a cycle.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Why does my dishwasher smell bad?</h3>
-        <div class="faq-a">Dishwasher odors almost always come from food debris trapped in the filter, the door gasket folds, or the spray arm holes. With the dishwasher off at the breaker and any hot water cooled, clean all three, wearing thick gloves, watching for broken glass and never reaching in blind. Refit the parts, then restore power and run an empty hot cycle with a cup of white vinegar on the bottom rack. If the smell persists after cleaning, there may be a drain issue keeping dirty water inside the machine.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Is it okay to run my dishwasher every day?</h3>
-        <div class="faq-a">Yes, dishwashers are designed for daily use, and running full loads regularly is actually better than occasional partial loads. Frequent use keeps seals pliable and prevents food deposits from hardening in the filter and spray arms. Just make sure to clean the filter monthly to keep up with the increased use.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Why are my dishes not getting clean even though the dishwasher runs?</h3>
-        <div class="faq-a">The three most common causes are a clogged filter blocking water circulation, blocked spray arm holes preventing water from reaching all dishes, and using too little detergent or the wrong type. Check and clean both the filter and spray arms first, with the breaker off, wearing thick gloves, watching for broken glass and never reaching in blind. Refit both before you restore power. These fix the majority of poor-cleaning complaints without any parts needed.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">What are signs my dishwasher needs professional repair?</h3>
-        <div class="faq-a">Call a technician if you see: water not draining after a cycle (not fixed by cleaning the filter), visible leaks from the door or under the unit, error codes on the display, dishes still wet after a heated dry cycle, or the dishwasher stopping mid-cycle repeatedly. For a leak, switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and call.</div>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How often should I clean my dishwasher filter?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Once a month is a good baseline for most households. If you run your dishwasher daily or rarely pre-rinse dishes, clean it every 2–3 weeks. A clogged filter is the most common cause of dishes not getting clean and standing water after a cycle.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why does my dishwasher smell bad?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Dishwasher odors almost always come from food debris trapped in the filter, the door gasket folds, or the spray arm holes. With the dishwasher off at the breaker and any hot water cooled, clean all three, wearing thick gloves, watching for broken glass and never reaching in blind. Refit the parts, then restore power and run an empty hot cycle with a cup of white vinegar on the bottom rack. If the smell persists after cleaning, there may be a drain issue keeping dirty water inside the machine.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it okay to run my dishwasher every day?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes, dishwashers are designed for daily use, and running full loads regularly is actually better than occasional partial loads. Frequent use keeps seals pliable and prevents food deposits from hardening in the filter and spray arms. Just make sure to clean the filter monthly to keep up with the increased use.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why are my dishes not getting clean even though the dishwasher runs?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The three most common causes are a clogged filter blocking water circulation, blocked spray arm holes preventing water from reaching all dishes, and using too little detergent or the wrong type. Check and clean both the filter and spray arms first, with the breaker off, wearing thick gloves, watching for broken glass and never reaching in blind. Refit both before you restore power. These fix the majority of poor-cleaning complaints without any parts needed.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What are signs my dishwasher needs professional repair?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Call a technician if you see: water not draining after a cycle (not fixed by cleaning the filter), visible leaks from the door or under the unit, error codes on the display, dishes still wet after a heated dry cycle, or the dishwasher stopping mid-cycle repeatedly. For a leak, switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and call.</div>
+        </div>
       </div>
     </div>
 

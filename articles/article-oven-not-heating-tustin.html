@@ -84,9 +84,16 @@
     .cause-cost { display: inline-block; font-size: 13px; font-weight: 700; color: #15803d; background: #dcfce7; padding: 4px 12px; border-radius: 12px; line-height: 1.35; text-wrap: balance; }
     .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -229,14 +236,14 @@
     /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
        WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level
        variants; TOC lists, reference blocks, inline-CTA buttons and navs keep their own styles. */
-    :is(.article-body, .article-intro, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
+    :is(.article-body, .article-intro, .faq-a, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
-    :is(.article-body, .article-intro, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+    :is(.article-body, .article-intro, .faq-a, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
-    .cause-card p, .faq-item p, .callout-blue, .inline-cta p { font-size: 15px; }
-    .faq-item p { color: #444; }
+    .cause-card p, .faq-a, .callout-blue, .inline-cta p { font-size: 15px; }
+    .faq-a { color: #444; }
     .related-card-cat, .meta-tag, .article-toc__label, .cost-table th { font-size: 12px; }
     /* one column: every block ends at the same right edge */
     .hero-text { max-width: 760px; margin: 0 auto; }
@@ -720,29 +727,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Why did my oven stop heating but the stovetop still works?</h3>
-        <p>The stovetop burners and the oven use separate heating elements or igniters. If your stovetop works but the oven doesn't heat, the cause is most often the bake element (electric) or the oven igniter (gas), though a temperature sensor, gas valve, or control board can also be at fault. A technician can tell which one it is.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How do I know if my oven's bake element is bad?</h3>
-        <p>A failed element often shows a break, blister or burnt spot. It can also fail with nothing to see, which a technician confirms with a meter. Replacement is one of the more affordable oven repairs, typically $100–$200 including parts and labor. See the <a href="#checks">safe checks before you call</a> on this page.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does oven repair cost in Tustin, CA?</h3>
-        <p>Oven repair in Tustin and Orange County typically runs $100–$350 depending on the part. A bake element replacement is $100–$200, a gas igniter is $120–$220, and a temperature sensor is $100–$180. The one exception above that range is a control board, which runs $200–$400+. Our diagnostic fee is $99 and is applied toward your repair if you proceed.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it worth repairing an oven that's 8–10 years old?</h3>
-        <p>For most repairs under $250, yes. The U.S. Department of Energy puts range service life at about 14.5 years for gas and 16.8 years for electric, so an 8-to-10-year-old unit still has plenty of life. The exception is a control board failure: if the board costs $300+ and the oven is already showing other wear, replacing it may make more sense. A technician can give you an honest assessment after diagnosing the specific problem.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I still use the broil setting if my bake element is broken?</h3>
-        <p>No. Broil may still work, but don't use an oven with a failed element. Turn the oven off, leave it off and call us.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why did my oven stop heating but the stovetop still works?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The stovetop burners and the oven use separate heating elements or igniters. If your stovetop works but the oven doesn't heat, the cause is most often the bake element (electric) or the oven igniter (gas), though a temperature sensor, gas valve, or control board can also be at fault. A technician can tell which one it is.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I know if my oven's bake element is bad?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A failed element often shows a break, blister or burnt spot. It can also fail with nothing to see, which a technician confirms with a meter. Replacement is one of the more affordable oven repairs, typically $100–$200 including parts and labor. See the <a href="#checks">safe checks before you call</a> on this page.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does oven repair cost in Tustin, CA?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Oven repair in Tustin and Orange County typically runs $100–$350 depending on the part. A bake element replacement is $100–$200, a gas igniter is $120–$220, and a temperature sensor is $100–$180. The one exception above that range is a control board, which runs $200–$400+. Our diagnostic fee is $99 and is applied toward your repair if you proceed.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing an oven that's 8–10 years old?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">For most repairs under $250, yes. The U.S. Department of Energy puts range service life at about 14.5 years for gas and 16.8 years for electric, so an 8-to-10-year-old unit still has plenty of life. The exception is a control board failure: if the board costs $300+ and the oven is already showing other wear, replacing it may make more sense. A technician can give you an honest assessment after diagnosing the specific problem.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I still use the broil setting if my bake element is broken?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">No. Broil may still work, but don't use an oven with a failed element. Turn the oven off, leave it off and call us.</div>
+        </div>
       </div>
 
     </div>

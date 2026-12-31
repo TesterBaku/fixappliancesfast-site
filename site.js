@@ -266,9 +266,8 @@
     if (!items.length) return;
     items.forEach(function (item) {
       var btn = item.querySelector('.faq-q');
-      // Older articles ship a static, always-open FAQ list (<h3 class="faq-q">, no collapsed
-      // CSS). Only a real <button> is an accordion control; leave those lists untouched so
-      // they carry no false aria-expanded and no dead click handler.
+      // Only a real <button> is an accordion control. A non-button .faq-q is left untouched
+      // so it carries no false aria-expanded and no dead click handler.
       if (!btn || btn.tagName !== 'BUTTON') return;
       // Sync aria-expanded to the item's actual open/closed state at init, not just on
       // click: a page can ship an item pre-opened via class="faq-item open" (e.g. a hub's

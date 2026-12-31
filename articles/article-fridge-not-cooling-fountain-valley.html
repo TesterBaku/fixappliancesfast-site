@@ -81,9 +81,16 @@
     .cause-cost { display: inline-block; font-size: 13px; font-weight: 700; color: #15803d; background: #dcfce7; padding: 4px 12px; border-radius: 12px; line-height: 1.35; text-wrap: balance; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -711,29 +718,27 @@
       <h2 id="faq">Frequently Asked Questions</h2>
       <p><strong>Water near the plug or on the floor?</strong> Don't touch the refrigerator, plug or outlet; call us.</p>
 
-      <div class="faq-item">
-        <h3>Why is my fridge compressor running but not cooling?</h3>
-        <p>If you can hear the compressor running but the fridge isn't getting cold, the most common culprits are a frozen evaporator coil blocking airflow, a failed evaporator fan motor, or a refrigerant leak. A running compressor that can't cool often means the refrigerant circuit is compromised or the cold air isn't being circulated, both require a technician to diagnose and fix safely.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How do I know if my refrigerator compressor is failing?</h3>
-        <p>Signs of a failing compressor include the fridge not reaching temperature, the compressor running constantly without cycling off, clicking sounds when it tries to start, or the compressor being hot to the touch on the exterior. Compressor failure is one of the more expensive refrigerator repairs, $300–$600 or more, so it's worth having a technician assess whether repair or replacement makes more sense given the fridge's age.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How long does refrigerator repair take in Fountain Valley?</h3>
-        <p>Most repairs can be completed in a single visit of 1–2 hours. Common fixes like a faulty thermostat, door seal replacement, or evaporator fan motor are typically done same-day if the technician carries the part. Refrigerant recharges or compressor replacements may require a follow-up visit if a part needs to be ordered.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can dirty condenser coils really make a fridge stop cooling?</h3>
-        <p>Yes. Condenser coils release the heat your refrigerator pulls out of the food compartment. When they're coated in dust and debris, they can't dissipate heat efficiently, the compressor overworks, the interior temperature climbs, and food starts to warm. Cleaning the coils is one of the few refrigerator fixes homeowners can do themselves, and it costs nothing if you do it with a vacuum and coil brush with the fridge unplugged.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it worth repairing a refrigerator that's 10 years old?</h3>
-        <p>The general rule: if the repair cost is less than 50% of a comparable new unit's price, repair is usually the smarter choice. A 10-year-old fridge likely has 5–8 years of life left if well-maintained. Minor repairs like a fan motor or thermostat are almost always worth it. A compressor replacement on a very old fridge is trickier, get a technician's opinion on the overall condition first.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my fridge compressor running but not cooling?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">If you can hear the compressor running but the fridge isn't getting cold, the most common culprits are a frozen evaporator coil blocking airflow, a failed evaporator fan motor, or a refrigerant leak. A running compressor that can't cool often means the refrigerant circuit is compromised or the cold air isn't being circulated, both require a technician to diagnose and fix safely.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I know if my refrigerator compressor is failing?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Signs of a failing compressor include the fridge not reaching temperature, the compressor running constantly without cycling off, clicking sounds when it tries to start, or the compressor being hot to the touch on the exterior. Compressor failure is one of the more expensive refrigerator repairs, $300–$600 or more, so it's worth having a technician assess whether repair or replacement makes more sense given the fridge's age.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does refrigerator repair take in Fountain Valley?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most repairs can be completed in a single visit of 1–2 hours. Common fixes like a faulty thermostat, door seal replacement, or evaporator fan motor are typically done same-day if the technician carries the part. Refrigerant recharges or compressor replacements may require a follow-up visit if a part needs to be ordered.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can dirty condenser coils really make a fridge stop cooling?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. Condenser coils release the heat your refrigerator pulls out of the food compartment. When they're coated in dust and debris, they can't dissipate heat efficiently, the compressor overworks, the interior temperature climbs, and food starts to warm. Cleaning the coils is one of the few refrigerator fixes homeowners can do themselves, and it costs nothing if you do it with a vacuum and coil brush with the fridge unplugged.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a refrigerator that's 10 years old?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The general rule: if the repair cost is less than 50% of a comparable new unit's price, repair is usually the smarter choice. A 10-year-old fridge likely has 5–8 years of life left if well-maintained. Minor repairs like a fan motor or thermostat are almost always worth it. A compressor replacement on a very old fridge is trickier, get a technician's opinion on the overall condition first.</div>
+        </div>
       </div>
 
     </div>

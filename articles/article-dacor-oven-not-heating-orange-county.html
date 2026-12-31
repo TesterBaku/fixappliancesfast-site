@@ -78,9 +78,16 @@
     .price-pill { display: inline-block; font-size: 13px; white-space: nowrap; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
@@ -188,10 +195,10 @@
     /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
        WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level
        variants; TOC lists, reference blocks, inline-CTA buttons and navs keep their own styles. */
-    :is(.article-body, .article-intro, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
+    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
-    :is(.article-body, .article-intro, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     @media (max-width: 360px) { .price-pill { font-size: 12px; padding: 3px 6px; } .cost-table th, .cost-table td { padding-left: 6px; padding-right: 6px; } }
     /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
        Each body row is one compact grid: name left, headline price right, every other cell full width below
@@ -238,8 +245,8 @@
     .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
-    .cause-card p, .faq-item p, .callout, .callout-blue, .inline-cta p { font-size: 15px; }
-    .faq-item p { color: #444; }
+    .cause-card p, .faq-a, .callout, .callout-blue, .inline-cta p { font-size: 15px; }
+    .faq-a { color: #444; }
     .cause-num, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th { font-size: 12px; }
     /* one column: every block ends at the same right edge */
     .hero-text { max-width: 760px; margin: 0 auto; }
@@ -734,29 +741,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Why does my Dacor oven igniter glow but the gas won't light?</h3>
-        <p>This is the single most common gas-oven failure on Dacor ranges. The hot surface igniter has to draw enough current, typically 3.2 to 3.6 amps, to physically pull open the gas safety valve. As the silicon-carbide igniter ages, its resistance rises and its amp draw falls. Once it drops below roughly 3.0 amps it can still glow bright orange, but it is too weak to open the valve, so no gas is released and nothing lights. The fix is a new OEM-spec igniter matched to your Dacor model, since the round-style and flat-style igniters used across Dacor series are not interchangeable. Leave the oven off and call us. See the <a href="#diy-checks">safe checks before you call</a> on this page.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>My Dacor oven stopped heating right after a self-clean cycle. What happened?</h3>
-        <p>The self-clean heat commonly trips a thermal fuse or high-limit thermostat, or damages the bake element. Leave the oven off and call us; we check why. To avoid a repeat, use the steam GreenClean mode for routine cleaning. See the <a href="#diy-checks">safe checks before you call</a> on this page.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What does an F1 error mean on a Dacor oven, and can I fix it myself?</h3>
-        <p>F1 signals a fault in the oven element relay circuit, or a communication failure between the touchpad and the control board. It isn't a do-it-yourself repair. Write down the code, turn the oven off, leave it off and call us. See the <a href="#diy-checks">safe checks before you call</a> on this page.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it worth repairing a Dacor oven, or should I replace it?</h3>
-        <p>Dacor replacement cost varies by model, configuration, installation, and cabinet work. Compare the written repair estimate with a current replacement-and-installation quote for the exact model and opening. Our Dacor repair team in Orange County gives you a straight assessment before any parts are ordered.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does it cost to fix a Dacor oven that won't heat in Orange County?</h3>
-        <p>Our diagnostic fee is a flat $99, applied toward the repair if you proceed. Because Dacor is a premium brand, its parts run higher than mainstream residential brands. As rough ranges including parts and labor: a bake or broil element runs about $200 to $350; a gas hot-surface igniter about $240 to $480; an RTD temperature sensor about $150 to $300; and a relay or control board about $350 to $700, depending on whether the board can be reconditioned or must be replaced. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why does my Dacor oven igniter glow but the gas won't light?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">This is the single most common gas-oven failure on Dacor ranges. The hot surface igniter has to draw enough current, typically 3.2 to 3.6 amps, to physically pull open the gas safety valve. As the silicon-carbide igniter ages, its resistance rises and its amp draw falls. Once it drops below roughly 3.0 amps it can still glow bright orange, but it is too weak to open the valve, so no gas is released and nothing lights. The fix is a new OEM-spec igniter matched to your Dacor model, since the round-style and flat-style igniters used across Dacor series are not interchangeable. Leave the oven off and call us. See the <a href="#diy-checks">safe checks before you call</a> on this page.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">My Dacor oven stopped heating right after a self-clean cycle. What happened?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The self-clean heat commonly trips a thermal fuse or high-limit thermostat, or damages the bake element. Leave the oven off and call us; we check why. To avoid a repeat, use the steam GreenClean mode for routine cleaning. See the <a href="#diy-checks">safe checks before you call</a> on this page.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What does an F1 error mean on a Dacor oven, and can I fix it myself?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">F1 signals a fault in the oven element relay circuit, or a communication failure between the touchpad and the control board. It isn't a do-it-yourself repair. Write down the code, turn the oven off, leave it off and call us. See the <a href="#diy-checks">safe checks before you call</a> on this page.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a Dacor oven, or should I replace it?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Dacor replacement cost varies by model, configuration, installation, and cabinet work. Compare the written repair estimate with a current replacement-and-installation quote for the exact model and opening. Our Dacor repair team in Orange County gives you a straight assessment before any parts are ordered.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does it cost to fix a Dacor oven that won't heat in Orange County?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Our diagnostic fee is a flat $99, applied toward the repair if you proceed. Because Dacor is a premium brand, its parts run higher than mainstream residential brands. As rough ranges including parts and labor: a bake or broil element runs about $200 to $350; a gas hot-surface igniter about $240 to $480; an RTD temperature sensor about $150 to $300; and a relay or control board about $350 to $700, depending on whether the board can be reconditioned or must be replaced. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></div>
+        </div>
       </div>
 
     </div>

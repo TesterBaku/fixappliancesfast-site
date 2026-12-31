@@ -83,9 +83,16 @@
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
     .callout-red { background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #991b1b; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
@@ -799,34 +806,31 @@
       <h2 id="faq">Frequently Asked Questions</h2>
       <p><strong>Water near the plug or on the floor?</strong> Don't touch the refrigerator, plug or outlet; call us.</p>
 
-      <div class="faq-item">
-        <h3>What does the 22E error code mean on my Samsung refrigerator and how do I fix it?</h3>
-        <p>22E means the fridge evaporator fan is blocked or not spinning, almost always because ice has built up around the fan behind the rear interior panel. The fix is a full defrost. If water is near the plug or outlet, don't touch either one: stay out of the water, switch off the breaker only from a dry spot, and call us. Otherwise unplug the refrigerator, move the food to a cooler with ice, and leave the doors open for 24 to 48 hours so the ice melts. Meltwater caught in towels is expected. If it reaches the plug or outlet, stop: don't touch them, and call us. Before restoring power, check that the floor, plug and outlet are dry; if not, leave it off and call us. If 22E returns within days of plugging back in, the defrost system or the fan motor has failed and needs a technician. Fan motor replacement runs $200 to $400 in Orange County.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why does my Samsung fridge say OF OF and stop cooling?</h3>
-        <p>OF OF is not a fault. It is showroom demo mode, which disables cooling so the unit can sit lit up in a store. It usually gets switched on by accident. To exit on most models, press and hold the Energy Saver and Freezer buttons together for about 5 to 8 seconds until you hear a chime and normal temperatures reappear. On some models the pair is Power Freeze and Power Cool, so check your panel's labels.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>My Samsung refrigerator keeps flashing 39E and 40E and stopped making ice. What's wrong?</h3>
-        <p>39E points at the ice maker function and 40E at the ice room fan, so together they usually mean the ice maker or its fan has stopped. Start with a forced defrost or a 5-minute power-cycle to clear a one-time glitch. If the codes return, the ice maker module, the ice room fan motor, or a frosted-over sensor needs service. Ice maker assembly replacement runs $250 to $500 in Orange County. These codes are common on French-door models.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How do I reset a Samsung refrigerator error code?</h3>
-        <p>If you see smoke or flames, leave and call 911. If you smell burning or see sparks, switch off its breaker if that's safe, leave it off and call us. If the smell or sparks don't stop, or you can't switch off the breaker safely, get out and call 911. If water is on the floor or near the plug, don't reset it: switch off its breaker from a dry spot and call us. If a breaker tripped, leave it off and call us. Otherwise, you can reset it once. Unplug the refrigerator (or switch off its breaker) for 5 minutes, then restore power. This clears transient codes from a power blip or a one-time sensor read. For OF OF, exit demo mode instead by holding the Energy Saver and Freezer buttons. For ice codes you can also run a forced defrost from the panel. If a code reappears within minutes of restoring power, it is a real fault that a reset will not fix.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does it cost to repair a Samsung refrigerator in Orange County?</h3>
-        <p>Our diagnostic fee is $99 flat, credited toward the repair if you proceed. Common repairs: $200 to $400 for a fan motor (22E, 21E, 40E), $250 to $450 for a defrost system repair (5E), $250 to $500 for an ice maker assembly (39E, 40E, 14E), $150 to $350 for a water inlet valve, $300 to $600 for a main control board, and $500 to $1,200 for compressor or sealed-system work. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Which Samsung refrigerator error codes mean I need a technician?</h3>
-        <p>Any code that recurs after a defrost and power-cycle, plus anything tied to sealed-system or electronics failure. Specifically: 5E and the temperature-sensor codes (1E, 8E) when they persist; a main control board fault behind PC ER or 88 88; and any no-cooling situation pointing at the compressor. A 22E or 21E that returns right after a full defrost means the defrost heater or fan motor has failed. OF OF never needs a technician; it is just demo mode.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What does the 22E error code mean on my Samsung refrigerator and how do I fix it?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">22E means the fridge evaporator fan is blocked or not spinning, almost always because ice has built up around the fan behind the rear interior panel. The fix is a full defrost. If water is near the plug or outlet, don't touch either one: stay out of the water, switch off the breaker only from a dry spot, and call us. Otherwise unplug the refrigerator, move the food to a cooler with ice, and leave the doors open for 24 to 48 hours so the ice melts. Meltwater caught in towels is expected. If it reaches the plug or outlet, stop: don't touch them, and call us. Before restoring power, check that the floor, plug and outlet are dry; if not, leave it off and call us. If 22E returns within days of plugging back in, the defrost system or the fan motor has failed and needs a technician. Fan motor replacement runs $200 to $400 in Orange County.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why does my Samsung fridge say OF OF and stop cooling?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">OF OF is not a fault. It is showroom demo mode, which disables cooling so the unit can sit lit up in a store. It usually gets switched on by accident. To exit on most models, press and hold the Energy Saver and Freezer buttons together for about 5 to 8 seconds until you hear a chime and normal temperatures reappear. On some models the pair is Power Freeze and Power Cool, so check your panel's labels.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">My Samsung refrigerator keeps flashing 39E and 40E and stopped making ice. What's wrong?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">39E points at the ice maker function and 40E at the ice room fan, so together they usually mean the ice maker or its fan has stopped. Start with a forced defrost or a 5-minute power-cycle to clear a one-time glitch. If the codes return, the ice maker module, the ice room fan motor, or a frosted-over sensor needs service. Ice maker assembly replacement runs $250 to $500 in Orange County. These codes are common on French-door models.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I reset a Samsung refrigerator error code?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">If you see smoke or flames, leave and call 911. If you smell burning or see sparks, switch off its breaker if that's safe, leave it off and call us. If the smell or sparks don't stop, or you can't switch off the breaker safely, get out and call 911. If water is on the floor or near the plug, don't reset it: switch off its breaker from a dry spot and call us. If a breaker tripped, leave it off and call us. Otherwise, you can reset it once. Unplug the refrigerator (or switch off its breaker) for 5 minutes, then restore power. This clears transient codes from a power blip or a one-time sensor read. For OF OF, exit demo mode instead by holding the Energy Saver and Freezer buttons. For ice codes you can also run a forced defrost from the panel. If a code reappears within minutes of restoring power, it is a real fault that a reset will not fix.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does it cost to repair a Samsung refrigerator in Orange County?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Our diagnostic fee is $99 flat, credited toward the repair if you proceed. Common repairs: $200 to $400 for a fan motor (22E, 21E, 40E), $250 to $450 for a defrost system repair (5E), $250 to $500 for an ice maker assembly (39E, 40E, 14E), $150 to $350 for a water inlet valve, $300 to $600 for a main control board, and $500 to $1,200 for compressor or sealed-system work. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Which Samsung refrigerator error codes mean I need a technician?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Any code that recurs after a defrost and power-cycle, plus anything tied to sealed-system or electronics failure. Specifically: 5E and the temperature-sensor codes (1E, 8E) when they persist; a main control board fault behind PC ER or 88 88; and any no-cooling situation pointing at the compressor. A 22E or 21E that returns right after a full defrost means the defrost heater or fan motor has failed. OF OF never needs a technician; it is just demo mode.</div>
+        </div>
       </div>
 
     </div>

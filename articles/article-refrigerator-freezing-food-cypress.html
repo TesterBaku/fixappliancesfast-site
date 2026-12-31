@@ -181,7 +181,7 @@
     .tip-content p { font-size: 14px; color: #666; line-height: 1.75; margin: 0; }
     .tip-badge { display: inline-block; font-size: 10px; font-weight: 700; color: #aa3210; background: #fff7ed; padding: 3px 10px; border-radius: 20px; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
     @media (max-width: 600px) { .tip-card { display: block; padding: 20px; } .tip-num { float: left; width: 32px; height: 32px; border-radius: 8px; font-size: 15px; margin-right: 12px; } .tip-content h3 { min-height: 32px; display: flex; align-items: center; } .tip-content p { clear: both; font-size: 15px; } }
-    @media (max-width: 600px) { .article-body .faq-item p, .article-body .safety-box, .article-body .safety-box li, .article-body .callout-blue { font-size: 15px; } }
+    @media (max-width: 600px) { .article-body .faq-a, .article-body .safety-box, .article-body .safety-box li, .article-body .callout-blue { font-size: 15px; } }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
@@ -194,9 +194,16 @@
     .breadcrumb a:hover { color: #aa3210; }
     .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .meta-tag { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; }
-    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); padding: 22px 26px; margin-bottom: 14px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.75; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 32px; }
     .related-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); text-decoration: none; }
     .related-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
@@ -639,29 +646,27 @@
 
       <h2 id="faq">Frequently Asked Questions: Refrigerator Freezing Food</h2>
 
-      <div class="faq-item">
-        <h3>What temperature should my refrigerator be set to?</h3>
-        <p>Set the fresh-food compartment to about 37 degrees Fahrenheit, with the freezer at 0 degrees. Anything in the 33 to 40 degree range keeps food safe, but below 33 degrees your produce and drinks will start to freeze. If your refrigerator uses a numbered dial instead of an exact temperature, the middle setting is usually right; turning it to the coldest number is the most common reason a fridge freezes food.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why is only some of my food freezing, like lettuce and produce?</h3>
-        <p>Cold air enters the fresh-food compartment from vents near the back wall, usually up high, after passing through from the freezer. Anything sitting directly in that airflow, or pushed against the back panel, gets the coldest air first and freezes while the rest of the fridge stays fine. Leafy greens, tomatoes, eggs, and drinks are the usual casualties. Move them away from the back wall and the vents, and keep the crisper drawers from being packed against the panel.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I fix a refrigerator that keeps freezing food myself?</h3>
-        <p>Some causes are do-it-yourself. Set the temperature to 37 degrees and move food away from the vents. On a dry floor, unplug the fridge to clean a worn door gasket. But if the setting is correct and food still freezes, the cause is usually a failing thermistor, a stuck air damper, or a control board fault. Those need a technician to test and replace, because guessing at the part wastes money and the parts look fine from the outside.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What part usually causes a refrigerator to freeze food?</h3>
-        <p>When the temperature setting is correct and food still freezes, the two parts we replace most often are the thermistor (the temperature sensor that tells the control board how cold the fridge is) and the air damper (the flap that controls how much freezer air flows into the fresh-food side). A failing thermistor misreads the temperature and calls for more cooling than needed, and a damper stuck open floods the fridge with freezer-cold air. Both are common, and a technician confirms which one with a meter before replacing anything.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Should I repair or replace a refrigerator that freezes everything?</h3>
-        <p>Almost always repair. The parts behind a freezing fridge (thermistor, damper, control board, door gasket) are relatively minor, so the fix is usually well worth it on a unit under about 11 years old. Replacement only makes sense when the freezing comes alongside a failing compressor or the fridge is already near the end of its life. A technician can tell you which situation you are in before you spend anything on parts. See our full <a href="../pages/appliance-repair-cypress-ca.html">appliance repair in Cypress, CA</a> page for the services and neighborhoods we cover.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What temperature should my refrigerator be set to?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Set the fresh-food compartment to about 37 degrees Fahrenheit, with the freezer at 0 degrees. Anything in the 33 to 40 degree range keeps food safe, but below 33 degrees your produce and drinks will start to freeze. If your refrigerator uses a numbered dial instead of an exact temperature, the middle setting is usually right; turning it to the coldest number is the most common reason a fridge freezes food.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is only some of my food freezing, like lettuce and produce?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Cold air enters the fresh-food compartment from vents near the back wall, usually up high, after passing through from the freezer. Anything sitting directly in that airflow, or pushed against the back panel, gets the coldest air first and freezes while the rest of the fridge stays fine. Leafy greens, tomatoes, eggs, and drinks are the usual casualties. Move them away from the back wall and the vents, and keep the crisper drawers from being packed against the panel.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I fix a refrigerator that keeps freezing food myself?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Some causes are do-it-yourself. Set the temperature to 37 degrees and move food away from the vents. On a dry floor, unplug the fridge to clean a worn door gasket. But if the setting is correct and food still freezes, the cause is usually a failing thermistor, a stuck air damper, or a control board fault. Those need a technician to test and replace, because guessing at the part wastes money and the parts look fine from the outside.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What part usually causes a refrigerator to freeze food?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">When the temperature setting is correct and food still freezes, the two parts we replace most often are the thermistor (the temperature sensor that tells the control board how cold the fridge is) and the air damper (the flap that controls how much freezer air flows into the fresh-food side). A failing thermistor misreads the temperature and calls for more cooling than needed, and a damper stuck open floods the fridge with freezer-cold air. Both are common, and a technician confirms which one with a meter before replacing anything.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Should I repair or replace a refrigerator that freezes everything?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Almost always repair. The parts behind a freezing fridge (thermistor, damper, control board, door gasket) are relatively minor, so the fix is usually well worth it on a unit under about 11 years old. Replacement only makes sense when the freezing comes alongside a failing compressor or the fridge is already near the end of its life. A technician can tell you which situation you are in before you spend anything on parts. See our full <a href="../pages/appliance-repair-cypress-ca.html">appliance repair in Cypress, CA</a> page for the services and neighborhoods we cover.</div>
+        </div>
       </div>
 
     </div>

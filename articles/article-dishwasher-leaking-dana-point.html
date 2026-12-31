@@ -77,9 +77,16 @@
     .cause-cost { display: inline-block; font-size: 13px; font-weight: 700; color: #15803d; background: #dcfce7; padding: 4px 12px; border-radius: 12px; line-height: 1.35; text-wrap: balance; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -666,29 +673,27 @@
 
       <h2>Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Why is my dishwasher leaking from the bottom?</h3>
-        <p>Leaking from the bottom during a cycle usually points to the pump seal or pump assembly. Leaking from the bottom after the cycle ends is more likely a drain hose connection issue or a failed inlet valve that's seeping continuously. The door gasket, by contrast, leaks from the front of the door, not the bottom of the machine.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does it cost to fix a leaking dishwasher?</h3>
-        <p>Dishwasher leak repair in Dana Point and Orange County typically costs $80–$350 depending on the cause. A door gasket is $80–$160, an inlet valve is $120–$200, a drain hose repair is $80–$140, and a pump seal or pump assembly is $150–$350. A $99 diagnostic fee applies and is applied toward the repair if you proceed. See our <a href="../pages/dishwasher-repair-cost-orange-county.html">dishwasher repair cost in Orange County</a> guide for the full price range across every common repair.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I run my dishwasher if it's leaking?</h3>
-        <p>No. Switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. If the breaker has tripped, leave it off. Even a slow leak can cause water to soak into your subfloor and cabinet framing, damage that's expensive and sometimes invisible until mold develops. Hand-wash dishes until the leak is diagnosed and repaired.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is a leaking dishwasher worth fixing or should I replace it?</h3>
-        <p>For most leaks on a dishwasher under 10 years old, repair makes more sense than a $700–$1,200 replacement. The exception is a cracked tub, that's unrepairable. A technician can confirm during the diagnostic whether the tub is involved. Most leaks are mechanical (gasket, pump, hose, valve) and are straightforward repairs.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How long does dishwasher repair take in Dana Point?</h3>
-        <p>Most dishwasher leak repairs in Dana Point can be completed in a single visit of 1–2 hours. A common repair like a door gasket or inlet valve can often be finished on the first visit if the technician has the part. Pump assembly repairs may require a follow-up if a specific part needs to be ordered for your model.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my dishwasher leaking from the bottom?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Leaking from the bottom during a cycle usually points to the pump seal or pump assembly. Leaking from the bottom after the cycle ends is more likely a drain hose connection issue or a failed inlet valve that's seeping continuously. The door gasket, by contrast, leaks from the front of the door, not the bottom of the machine.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does it cost to fix a leaking dishwasher?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Dishwasher leak repair in Dana Point and Orange County typically costs $80–$350 depending on the cause. A door gasket is $80–$160, an inlet valve is $120–$200, a drain hose repair is $80–$140, and a pump seal or pump assembly is $150–$350. A $99 diagnostic fee applies and is applied toward the repair if you proceed. See our <a href="../pages/dishwasher-repair-cost-orange-county.html">dishwasher repair cost in Orange County</a> guide for the full price range across every common repair.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I run my dishwasher if it's leaking?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">No. Switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. If the breaker has tripped, leave it off. Even a slow leak can cause water to soak into your subfloor and cabinet framing, damage that's expensive and sometimes invisible until mold develops. Hand-wash dishes until the leak is diagnosed and repaired.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is a leaking dishwasher worth fixing or should I replace it?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">For most leaks on a dishwasher under 10 years old, repair makes more sense than a $700–$1,200 replacement. The exception is a cracked tub, that's unrepairable. A technician can confirm during the diagnostic whether the tub is involved. Most leaks are mechanical (gasket, pump, hose, valve) and are straightforward repairs.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does dishwasher repair take in Dana Point?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most dishwasher leak repairs in Dana Point can be completed in a single visit of 1–2 hours. A common repair like a door gasket or inlet valve can often be finished on the first visit if the technician has the part. Pump assembly repairs may require a follow-up if a specific part needs to be ordered for your model.</div>
+        </div>
       </div>
 
     </div>

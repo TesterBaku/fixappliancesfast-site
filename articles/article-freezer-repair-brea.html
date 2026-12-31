@@ -85,9 +85,16 @@
     .cost-table tr:last-child td { border-bottom: none; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .article-body p a { color: #aa3210; text-decoration: underline; text-underline-offset: 3px; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
@@ -645,29 +652,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Can a chest freezer go in the garage?</h3>
-        <p>It depends on the model. Garage-ready freezers are described by GE and Frigidaire as rated for roughly 0°F to 110°F room temperatures, while some standard freezers are rated only down to about 32°F. Check the manual for your model, leave about 3 inches of clearance on top and sides, and keep it away from ovens, radiators and other heat sources.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why is the outside of my freezer warm?</h3>
-        <p>Warm sides are normal. Chest and upright freezers both give off heat through the cabinet as they work. Worry about it only if the freezer is also not holding 0°F inside.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How do I defrost a chest freezer?</h3>
-        <p>Defrost when frost reaches about 1/4 to 1/2 inch. Unplug the freezer, move the food somewhere cold, and leave the lid open. If your model has a drain, use it with a pan or hose underneath, and empty the pan often. Never use an ice pick, knife or other sharp tool, because it can puncture the freezer. Dry the inside before plugging it back in.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How long does food last if my freezer stops working?</h3>
-        <p>A full freezer stays cold enough to keep food safe for about 48 hours with the door closed, and a half-full one for about 24 hours. Once it is running again, food that still has ice crystals or is at 40°F or below can be refrozen or cooked. Appearance and smell are not reliable, so check each package. Food that has been above 40°F for over 2 hours should be thrown out.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does freezer repair cost in Brea?</h3>
-        <p>Typical totals run $140-$240 for a door gasket, $150-$280 for a thermostat or sensor, $160-$320 for a defrost heater or defrost thermostat, $220-$420 for a control board, and $320-$650+ for sealed-system work. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can a chest freezer go in the garage?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">It depends on the model. Garage-ready freezers are described by GE and Frigidaire as rated for roughly 0°F to 110°F room temperatures, while some standard freezers are rated only down to about 32°F. Check the manual for your model, leave about 3 inches of clearance on top and sides, and keep it away from ovens, radiators and other heat sources.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is the outside of my freezer warm?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Warm sides are normal. Chest and upright freezers both give off heat through the cabinet as they work. Worry about it only if the freezer is also not holding 0°F inside.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I defrost a chest freezer?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Defrost when frost reaches about 1/4 to 1/2 inch. Unplug the freezer, move the food somewhere cold, and leave the lid open. If your model has a drain, use it with a pan or hose underneath, and empty the pan often. Never use an ice pick, knife or other sharp tool, because it can puncture the freezer. Dry the inside before plugging it back in.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does food last if my freezer stops working?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A full freezer stays cold enough to keep food safe for about 48 hours with the door closed, and a half-full one for about 24 hours. Once it is running again, food that still has ice crystals or is at 40°F or below can be refrozen or cooked. Appearance and smell are not reliable, so check each package. Food that has been above 40°F for over 2 hours should be thrown out.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does freezer repair cost in Brea?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Typical totals run $140-$240 for a door gasket, $150-$280 for a thermostat or sensor, $160-$320 for a defrost heater or defrost thermostat, $220-$420 for a control board, and $320-$650+ for sealed-system work. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</div>
+        </div>
       </div>
 
     </div>

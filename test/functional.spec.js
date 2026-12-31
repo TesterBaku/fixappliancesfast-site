@@ -7599,27 +7599,9 @@ const FAQ_STATIC_URLS = collectPageUrls(path.join(__dirname, '..'), path.join(__
   .filter(u => fs.readFileSync(path.join(__dirname, '..', u), 'utf8').match(/<(?:h[2-6]|div) class="faq-q"/))
   .sort();
 
-test('static .faq-q lists carry no aria-expanded and every answer is visible', async ({ page }) => {
-  expect(FAQ_STATIC_URLS.length).toBeGreaterThan(0);
-  const offenders = [];
-  for (const url of FAQ_STATIC_URLS) {
-    await page.goto(url);
-    const bad = await page.evaluate(() => {
-      const out = [];
-      document.querySelectorAll('.faq-q').forEach((q, i) => {
-        if (q.hasAttribute('aria-expanded')) out.push(`.faq-q ${i} has aria-expanded`);
-      });
-      document.querySelectorAll('.faq-a').forEach((a, i) => {
-        const r = a.getBoundingClientRect();
-        if (getComputedStyle(a).display === 'none' || r.height === 0) out.push(`.faq-a ${i} not visible`);
-      });
-      return out;
-    });
-    if (bad.length) offenders.push({ url, bad: bad.slice(0, 3) });
-  }
-  expect(offenders, JSON.stringify(offenders, null, 1)).toEqual([]);
+test('no page ships a static .faq-q list', () => {
+  expect(FAQ_STATIC_URLS).toEqual([]);
 });
-
 
 test('phone menu: outside tap closes it without following the link underneath', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });

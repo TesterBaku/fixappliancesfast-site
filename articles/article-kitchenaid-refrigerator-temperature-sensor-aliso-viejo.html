@@ -176,7 +176,7 @@
     .tip-content h3 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 8px; }
     .tip-content p { font-size: 14px; color: #666; line-height: 1.75; margin: 0; }
     @media (max-width: 600px) { .tip-card { display: block; padding: 20px; } .tip-num { float: left; width: 32px; height: 32px; border-radius: 8px; font-size: 15px; margin-right: 12px; } .tip-content h3 { min-height: 32px; display: flex; align-items: center; } .tip-content p { clear: both; font-size: 15px; } }
-    @media (max-width: 600px) { .article-body .faq-item p, .article-body .safety-box, .article-body .safety-box li, .article-body .callout-blue { font-size: 15px; } }
+    @media (max-width: 600px) { .article-body .faq-a, .article-body .safety-box, .article-body .safety-box li, .article-body .callout-blue { font-size: 15px; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -187,9 +187,16 @@
     .breadcrumb a:hover { color: #aa3210; }
     .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .meta-tag { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; }
-    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); padding: 22px 26px; margin-bottom: 14px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.75; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 32px; }
     .related-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); text-decoration: none; }
     .related-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
@@ -586,29 +593,27 @@
 
       <h2 id="faq">Frequently Asked Questions: KitchenAid Refrigerator Temperature Sensor and Control Board Issues</h2>
 
-      <div class="faq-item">
-        <h3>Is a 'high voltage temperature sensor' a real KitchenAid refrigerator part?</h3>
-        <p>No. No manufacturer or major parts retailer, including PartSelect, RepairClinic, or Amazon, lists a part called a 'high voltage temperature sensor.' What actually exists are two separate real parts with similar-sounding names: the thermistor, which is the low-voltage sensor that measures temperature, and the High Voltage Board, which is the control board that reads the sensor signal and switches the compressor, fans, and defrost heater. Hearing both terms in the same visit and remembering them as one part is an easy mix-up.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What's the difference between the thermistor and the High Voltage Board?</h3>
-        <p>The thermistor is the actual temperature sensor. A KitchenAid built-in typically has two to four of them, covering the fresh food section, the freezer, and often the evaporator or defrost coil, and each one is a small low-voltage part that reports temperature back to the control. The High Voltage Board is a different component entirely. It is sold under that exact name, Whirlpool part W10890094, listed as fitting KitchenAid among other Whirlpool-family brands, and its job is reading every sensor and switching the compressor, the fan motors, and the defrost heater on and off. One part measures temperature. The other acts on what it measures.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What does it mean if my KitchenAid built-in shows an Over Temperature alarm?</h3>
-        <p>KitchenAid's own documentation says this alarm triggers when the refrigerator section stays above 48°F, or the freezer stays above 15°F, for 1.5 hours straight. The manufacturer's recommended first step is a power reset at the breaker, not a specific part diagnosis. If the alarm returns after the reset, KitchenAid's guidance is to schedule service so a technician can find the actual cause, which could be a sensor, the control board, a door seal, or something in the sealed cooling system. Move milk, meat and leftovers to a cooler with ice if the refrigerator is above 40°F, keep the doors closed, and throw out perishable food that has been above 40°F for over 2 hours, or if you can't tell how long.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What does a flashing 'F' code mean on a KitchenAid built-in refrigerator?</h3>
-        <p>KitchenAid does not publish what a flashing F code means on its built-in refrigerators. Its documented guidance is the same two steps as the Over Temperature alarm: reset power at the breaker, and if the code returns, schedule service. Because the manufacturer does not disclose a cause, we will not guess at one either. A technician needs to test the unit directly to find which part actually triggered it.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does it cost to fix a KitchenAid built-in refrigerator that's not cooling in Orange County?</h3>
-        <p>Our company diagnostic fee is a flat $99 in Orange County, credited toward the repair if you move forward. From there, cost depends on which part actually failed. A thermistor replacement is a smaller job, while a full control board replacement runs $200 to $430 on typical Orange County jobs, including here in Aliso Viejo. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is a 'high voltage temperature sensor' a real KitchenAid refrigerator part?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">No. No manufacturer or major parts retailer, including PartSelect, RepairClinic, or Amazon, lists a part called a 'high voltage temperature sensor.' What actually exists are two separate real parts with similar-sounding names: the thermistor, which is the low-voltage sensor that measures temperature, and the High Voltage Board, which is the control board that reads the sensor signal and switches the compressor, fans, and defrost heater. Hearing both terms in the same visit and remembering them as one part is an easy mix-up.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What's the difference between the thermistor and the High Voltage Board?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The thermistor is the actual temperature sensor. A KitchenAid built-in typically has two to four of them, covering the fresh food section, the freezer, and often the evaporator or defrost coil, and each one is a small low-voltage part that reports temperature back to the control. The High Voltage Board is a different component entirely. It is sold under that exact name, Whirlpool part W10890094, listed as fitting KitchenAid among other Whirlpool-family brands, and its job is reading every sensor and switching the compressor, the fan motors, and the defrost heater on and off. One part measures temperature. The other acts on what it measures.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What does it mean if my KitchenAid built-in shows an Over Temperature alarm?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">KitchenAid's own documentation says this alarm triggers when the refrigerator section stays above 48°F, or the freezer stays above 15°F, for 1.5 hours straight. The manufacturer's recommended first step is a power reset at the breaker, not a specific part diagnosis. If the alarm returns after the reset, KitchenAid's guidance is to schedule service so a technician can find the actual cause, which could be a sensor, the control board, a door seal, or something in the sealed cooling system. Move milk, meat and leftovers to a cooler with ice if the refrigerator is above 40°F, keep the doors closed, and throw out perishable food that has been above 40°F for over 2 hours, or if you can't tell how long.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What does a flashing 'F' code mean on a KitchenAid built-in refrigerator?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">KitchenAid does not publish what a flashing F code means on its built-in refrigerators. Its documented guidance is the same two steps as the Over Temperature alarm: reset power at the breaker, and if the code returns, schedule service. Because the manufacturer does not disclose a cause, we will not guess at one either. A technician needs to test the unit directly to find which part actually triggered it.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does it cost to fix a KitchenAid built-in refrigerator that's not cooling in Orange County?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Our company diagnostic fee is a flat $99 in Orange County, credited toward the repair if you move forward. From there, cost depends on which part actually failed. A thermistor replacement is a smaller job, while a full control board replacement runs $200 to $430 on typical Orange County jobs, including here in Aliso Viejo. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</div>
+        </div>
       </div>
 
     </div>

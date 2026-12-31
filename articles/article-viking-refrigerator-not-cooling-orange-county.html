@@ -79,9 +79,16 @@
     .price-pill { display: inline-block; font-size: 13px; white-space: nowrap; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
@@ -727,29 +734,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Why is my Viking refrigerator not cooling but the freezer still works?</h3>
-        <p>This is almost always an airflow problem, not the compressor. The most common cause is a failed evaporator fan motor that no longer pushes cold freezer air up into the fresh-food section, so the freezer stays cold on its own while the refrigerator above it slowly warms. The second most common cause is a failing defrost system that lets frost build up on the evaporator coil and physically blocks that same airflow. A technician tells them apart by checking behind the rear panel inside the freezer: an iced-over fan blade points to a defrost problem, while a clear blade that will not spin points to a dead fan motor. A stuck air damper between the compartments can cause the same symptom on some models.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How do I clean the condenser coils on a Viking refrigerator?</h3>
-        <p>On built-in Viking columns and side-by-sides, the condenser coils usually sit behind the lower kick-plate grille, though some column configurations put them on top of the cabinet near the compressor, so check your owner's manual for the exact location. On a dry floor, cut power first (freestanding: unplug; built-in: switch off its breaker, and don't pull it out), then remove the grille or access panel, and vacuum the coils thoroughly, then run a coil brush between the fins to loosen packed-in dust. Be careful not to bend the fins while you work; they are sharp, and the compressor can be hot. Reassemble the panel, restore power the same way and give the unit up to 24 hours to fully recover its temperature. Viking recommends cleaning the coils at least twice a year, and more often in homes with pets or heavy dust.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does it cost to fix a Viking refrigerator that isn't cooling?</h3>
-        <p>Our diagnostic fee is a flat $99, applied toward the repair if you proceed. Because Viking is a premium built-in brand, its parts run higher than mainstream residential brands. As rough ranges including parts and labor: an evaporator fan motor runs about $200 to $400; a condenser fan motor about $200 to $400; a defrost heater or thermostat about $100 to $250; a start relay about $50 to $200; a control board about $400 to $650; and a full compressor or sealed-system repair about $1,200 to $1,800. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How long should it take for my Viking to cool back down after a fix or reset?</h3>
-        <p>Give it about 30 minutes for airflow to fully resume after a repair or coil cleaning, and a full 24 hours for the entire cabinet to stabilize back at temperature. A soft reset can clear a control glitch on its own. If you see smoke or flames, leave and call 911. If you smell burning or see sparks or scorching, switch off its breaker if that's safe, leave it off and call us. If the smell or sparks don't stop, or you can't switch off the breaker safely, get out and call 911. If a breaker tripped, or water is on the floor or near the plug, don't touch or reset it; call us. Otherwise cut power for 60 seconds (freestanding: unplug; built-in: switch off its breaker, and don't pull it out) and restore it the same way, or on models that support it, hold the temperature buttons for about 5 seconds. If the refrigerator is still warm after 24 hours, or you hear repeated clicking near the compressor with no start, that points to a real component failure and it is time to call a technician.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>My Viking is 12 to 15 years old and needs a repair. Is it worth fixing or should I replace it?</h3>
-        <p>A repair can be practical when the rest of a built-in refrigerator is in good condition. Use the 50% rule as a rule of thumb: compare the written repair estimate with a current replacement-and-installation quote for a comparable model. Cabinet fit, structural condition, age, and repeat failures can change the decision.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my Viking refrigerator not cooling but the freezer still works?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">This is almost always an airflow problem, not the compressor. The most common cause is a failed evaporator fan motor that no longer pushes cold freezer air up into the fresh-food section, so the freezer stays cold on its own while the refrigerator above it slowly warms. The second most common cause is a failing defrost system that lets frost build up on the evaporator coil and physically blocks that same airflow. A technician tells them apart by checking behind the rear panel inside the freezer: an iced-over fan blade points to a defrost problem, while a clear blade that will not spin points to a dead fan motor. A stuck air damper between the compartments can cause the same symptom on some models.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I clean the condenser coils on a Viking refrigerator?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">On built-in Viking columns and side-by-sides, the condenser coils usually sit behind the lower kick-plate grille, though some column configurations put them on top of the cabinet near the compressor, so check your owner's manual for the exact location. On a dry floor, cut power first (freestanding: unplug; built-in: switch off its breaker, and don't pull it out), then remove the grille or access panel, and vacuum the coils thoroughly, then run a coil brush between the fins to loosen packed-in dust. Be careful not to bend the fins while you work; they are sharp, and the compressor can be hot. Reassemble the panel, restore power the same way and give the unit up to 24 hours to fully recover its temperature. Viking recommends cleaning the coils at least twice a year, and more often in homes with pets or heavy dust.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does it cost to fix a Viking refrigerator that isn't cooling?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Our diagnostic fee is a flat $99, applied toward the repair if you proceed. Because Viking is a premium built-in brand, its parts run higher than mainstream residential brands. As rough ranges including parts and labor: an evaporator fan motor runs about $200 to $400; a condenser fan motor about $200 to $400; a defrost heater or thermostat about $100 to $250; a start relay about $50 to $200; a control board about $400 to $650; and a full compressor or sealed-system repair about $1,200 to $1,800. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long should it take for my Viking to cool back down after a fix or reset?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Give it about 30 minutes for airflow to fully resume after a repair or coil cleaning, and a full 24 hours for the entire cabinet to stabilize back at temperature. A soft reset can clear a control glitch on its own. If you see smoke or flames, leave and call 911. If you smell burning or see sparks or scorching, switch off its breaker if that's safe, leave it off and call us. If the smell or sparks don't stop, or you can't switch off the breaker safely, get out and call 911. If a breaker tripped, or water is on the floor or near the plug, don't touch or reset it; call us. Otherwise cut power for 60 seconds (freestanding: unplug; built-in: switch off its breaker, and don't pull it out) and restore it the same way, or on models that support it, hold the temperature buttons for about 5 seconds. If the refrigerator is still warm after 24 hours, or you hear repeated clicking near the compressor with no start, that points to a real component failure and it is time to call a technician.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">My Viking is 12 to 15 years old and needs a repair. Is it worth fixing or should I replace it?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A repair can be practical when the rest of a built-in refrigerator is in good condition. Use the 50% rule as a rule of thumb: compare the written repair estimate with a current replacement-and-installation quote for a comparable model. Cabinet fit, structural condition, age, and repeat failures can change the decision.</div>
+        </div>
       </div>
 
     </div>

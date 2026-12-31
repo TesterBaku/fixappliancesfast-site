@@ -72,9 +72,16 @@
     .cost-table td { padding: 12px 14px; color: #444; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
     .callout { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #334155; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -237,8 +244,8 @@
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
     .article-toc { padding: 12px 18px; }
-    .tip-content p, .tip-card p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
-    .tip-content p, .tip-card p, .faq-item p, .faq-a { color: #444; }
+    .tip-content p, .tip-card p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
+    .tip-content p, .tip-card p, .faq-a { color: #444; }
     .tip-badge, .tip-cost, .related-card-cat, .meta-tag, .article-toc__label, .dryer-compare-label { font-size: 12px; }
     .tip-card .tip-content h3, .inline-cta h2, .inline-cta h3 { margin-top: 0; }
     .article-body li > ul { margin: 8px 0 0 18px; }
@@ -738,29 +745,27 @@
 
       <h2 id="faq">FAQ</h2>
 
-      <div class="faq-item">
-        <h3>What is the most common Whirlpool dryer problem?</h3>
-        <p>No heat, very long dry times, blown thermal fuses, and noisy support rollers are the most common complaints. In practice, that usually means a failed heating part or an airflow restriction rather than a catastrophic machine failure.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does Whirlpool dryer repair cost in Los Alamitos, CA?</h3>
-        <p>Most repairs fall between $140 and $420. Thermal fuse and thermostat jobs sit at the lower end; motor or control board repairs run higher. The $99 diagnostic fee is credited toward the repair when you proceed.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it worth repairing an older Whirlpool dryer?</h3>
-        <p>Usually yes if the dryer is under 11 years old and the problem is limited to one repair such as a heating element, fuse, rollers, or idler pulley. Whirlpool dryers age well when the vent has been maintained and the drum components have not been neglected for too long.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why is my Whirlpool dryer running but not drying?</h3>
-        <p>The most common reasons are a blocked vent, failed heating element, blown thermal fuse, or gas ignition problem. Turning without drying does not narrow it down to one part, but it does tell you where to start.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can same-day Whirlpool dryer repair near me fix most issues?</h3>
-        <p>Yes. Common Whirlpool parts are widely stocked, such as thermal fuses, heating elements, thermostats, rollers, and belts, so most heating, airflow-related, and drum support repairs are completed in one visit. A less common control board or motor fault may need a follow-up if the part has to be ordered.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What is the most common Whirlpool dryer problem?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">No heat, very long dry times, blown thermal fuses, and noisy support rollers are the most common complaints. In practice, that usually means a failed heating part or an airflow restriction rather than a catastrophic machine failure.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does Whirlpool dryer repair cost in Los Alamitos, CA?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most repairs fall between $140 and $420. Thermal fuse and thermostat jobs sit at the lower end; motor or control board repairs run higher. The $99 diagnostic fee is credited toward the repair when you proceed.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing an older Whirlpool dryer?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Usually yes if the dryer is under 11 years old and the problem is limited to one repair such as a heating element, fuse, rollers, or idler pulley. Whirlpool dryers age well when the vent has been maintained and the drum components have not been neglected for too long.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my Whirlpool dryer running but not drying?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The most common reasons are a blocked vent, failed heating element, blown thermal fuse, or gas ignition problem. Turning without drying does not narrow it down to one part, but it does tell you where to start.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can same-day Whirlpool dryer repair near me fix most issues?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. Common Whirlpool parts are widely stocked, such as thermal fuses, heating elements, thermostats, rollers, and belts, so most heating, airflow-related, and drum support repairs are completed in one visit. A less common control board or motor fault may need a follow-up if the part has to be ordered.</div>
+        </div>
       </div>
 
       <div class="inline-cta">

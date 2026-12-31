@@ -162,10 +162,16 @@
     .label-pro { background: #fee2e2; color: #991b1b; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { border-bottom: 1px solid #eee; padding: 22px 0; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-a { font-size: 14px; color: #555; line-height: 1.8; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -558,25 +564,27 @@
       <p>Universal Appliances Repair services all major washer brands serving Huntington Beach homeowners, including Samsung, LG, Whirlpool, Maytag, GE, Bosch, Kenmore, Speed Queen, and <a href="../pages/electrolux-appliance-repair-orange-county.html" style="color:#aa3210;font-weight:600;text-decoration:none;">Electrolux</a>. We stock common parts for high-volume models on our service vehicles to keep first-visit fix rates high.</p>
 
       <h2>Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <h3 class="faq-q">Why is my washing machine not spinning in Huntington Beach?</h3>
-        <div class="faq-a">The most common reasons a washer won't spin are an unbalanced load, a clogged or kinked drain hose, a worn drive belt, a failed lid switch or door latch, or a faulty motor coupler. A technician can diagnose and fix most of these in a single visit.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Can an unbalanced load really stop a washer from spinning?</h3>
-        <div class="faq-a">Yes. Modern washing machines have vibration sensors that halt the spin cycle when the drum is too unbalanced to spin safely. Stop the cycle, unplug the washer, redistribute the load, then plug it back in and restart. No parts needed.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">How do I know if my washer's lid switch is broken?</h3>
-        <div class="faq-a">A top-load washer that fills and washes but won't spin with the lid closed may have a failed lid switch. Leave testing it to a technician; don't press the switch or use a meter yourself.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Is it worth repairing a washer that won't spin?</h3>
-        <div class="faq-a">In most cases yes, especially if the washer is under 10 years old. The most common spin failures, lid switch, drive belt, motor coupler, are standard repairs. Only a failed transmission or main control board on an older machine may tip the scales toward replacement.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">How long does washer repair take in Huntington Beach?</h3>
-        <div class="faq-a">Most washer repairs in Huntington Beach are completed in a single service visit of 1–2 hours. If a part must be ordered, a follow-up is usually scheduled within 2–4 business days.</div>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my washing machine not spinning in Huntington Beach?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The most common reasons a washer won't spin are an unbalanced load, a clogged or kinked drain hose, a worn drive belt, a failed lid switch or door latch, or a faulty motor coupler. A technician can diagnose and fix most of these in a single visit.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can an unbalanced load really stop a washer from spinning?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. Modern washing machines have vibration sensors that halt the spin cycle when the drum is too unbalanced to spin safely. Stop the cycle, unplug the washer, redistribute the load, then plug it back in and restart. No parts needed.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I know if my washer's lid switch is broken?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A top-load washer that fills and washes but won't spin with the lid closed may have a failed lid switch. Leave testing it to a technician; don't press the switch or use a meter yourself.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a washer that won't spin?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">In most cases yes, especially if the washer is under 10 years old. The most common spin failures, lid switch, drive belt, motor coupler, are standard repairs. Only a failed transmission or main control board on an older machine may tip the scales toward replacement.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does washer repair take in Huntington Beach?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most washer repairs in Huntington Beach are completed in a single service visit of 1–2 hours. If a part must be ordered, a follow-up is usually scheduled within 2–4 business days.</div>
+        </div>
       </div>
     </div>
 

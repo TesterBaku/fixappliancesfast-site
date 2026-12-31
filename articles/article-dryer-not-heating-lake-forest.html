@@ -194,9 +194,16 @@
     .breadcrumb a:hover { color: #aa3210; }
     .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .meta-tag { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; }
-    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); padding: 22px 26px; margin-bottom: 14px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 13.5px; color: #555; line-height: 1.75; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 32px; }
     .related-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); text-decoration: none; }
     .related-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
@@ -316,8 +323,8 @@
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
     .article-toc { padding: 12px 18px; }
-    .tip-content p, .tip-card p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
-    .tip-content p, .tip-card p, .faq-item p, .faq-a { color: #444; }
+    .tip-content p, .tip-card p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
+    .tip-content p, .tip-card p, .faq-a { color: #444; }
     .tip-badge, .tip-cost, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th, .cost-table-note, .dryer-compare-label { font-size: 12px; }
     .tip-card .tip-content h3, .inline-cta h2, .inline-cta h3 { margin-top: 0; }
     .article-body li > ul { margin: 8px 0 0 18px; }
@@ -678,29 +685,27 @@
 
       <h2 id="faq">Frequently Asked Questions: Dryer Not Heating</h2>
 
-      <div class="faq-item">
-        <h3>Why does my dryer run but not heat?</h3>
-        <p>The motor and the heat source are two separate systems, so the drum can spin fine while the heat is dead. The usual causes are a blown thermal fuse, a burned-out heating element on an electric dryer, a failed thermostat or thermal cutoff, or, on a gas dryer, a weak igniter or bad gas valve coils. A clogged vent is behind a surprising number of these, because trapped heat trips the thermal fuse or cutoff that is designed to shut the heat off before the dryer overheats.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can a clogged vent cause a dryer to stop heating?</h3>
-        <p>Yes, and it is one of the most common reasons. When lint blocks the vent, heat cannot escape and builds up inside the dryer. The thermal fuse or thermal cutoff, a one-time safety device, blows to stop the heat and protect the machine. The dryer keeps tumbling but runs cold. If we replace the fuse without clearing the vent, the new fuse blows again, so we always check airflow first. A clogged vent is also a genuine fire hazard. Clear the lint screen and vent hose, following <a href="#diy">the safety checklist in this guide</a>, which begins with a gas-smell warning.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it worth repairing a dryer that is not heating?</h3>
-        <p>Usually yes. The parts behind a no-heat dryer, the thermal fuse, heating element, thermostats, and igniter, are common and not expensive relative to a new dryer. On a machine under about 10 years old the repair is well worth it. Replacement only makes sense when the dryer is already near the end of its life or has a second major problem like a failing motor or bad bearings. A technician can tell you which situation you are in before you commit to parts.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What is the difference between a gas and electric dryer not heating?</h3>
-        <p>An electric dryer makes heat with a heating element powered by a 240-volt circuit, so if one leg of that circuit is lost, the dryer runs but never heats. A gas dryer makes heat by burning gas, lit by an igniter and controlled by gas valve coils, so a weak igniter or failed coils leave it cold. Both types share a thermal fuse and thermostats, which fail the same way on either. Knowing which type you have narrows the diagnosis quickly.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How long does a dryer no-heat repair take?</h3>
-        <p>Most no-heat repairs finish in a single visit. Once the technician confirms the failed part, common items like thermal fuses, heating elements, thermostats, and igniters ride in the van, so the fix usually takes 30 to 60 minutes on the spot. If the cause is a clogged vent, clearing it and testing takes a little longer. A rare control-board part may need to be ordered, which pushes the repair out one to three business days. See our full <a href="../pages/appliance-repair-lake-forest-ca.html">appliance repair in Lake Forest, CA</a> page for the neighborhoods we cover.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why does my dryer run but not heat?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The motor and the heat source are two separate systems, so the drum can spin fine while the heat is dead. The usual causes are a blown thermal fuse, a burned-out heating element on an electric dryer, a failed thermostat or thermal cutoff, or, on a gas dryer, a weak igniter or bad gas valve coils. A clogged vent is behind a surprising number of these, because trapped heat trips the thermal fuse or cutoff that is designed to shut the heat off before the dryer overheats.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can a clogged vent cause a dryer to stop heating?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes, and it is one of the most common reasons. When lint blocks the vent, heat cannot escape and builds up inside the dryer. The thermal fuse or thermal cutoff, a one-time safety device, blows to stop the heat and protect the machine. The dryer keeps tumbling but runs cold. If we replace the fuse without clearing the vent, the new fuse blows again, so we always check airflow first. A clogged vent is also a genuine fire hazard. Clear the lint screen and vent hose, following <a href="#diy">the safety checklist in this guide</a>, which begins with a gas-smell warning.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a dryer that is not heating?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Usually yes. The parts behind a no-heat dryer, the thermal fuse, heating element, thermostats, and igniter, are common and not expensive relative to a new dryer. On a machine under about 10 years old the repair is well worth it. Replacement only makes sense when the dryer is already near the end of its life or has a second major problem like a failing motor or bad bearings. A technician can tell you which situation you are in before you commit to parts.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What is the difference between a gas and electric dryer not heating?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">An electric dryer makes heat with a heating element powered by a 240-volt circuit, so if one leg of that circuit is lost, the dryer runs but never heats. A gas dryer makes heat by burning gas, lit by an igniter and controlled by gas valve coils, so a weak igniter or failed coils leave it cold. Both types share a thermal fuse and thermostats, which fail the same way on either. Knowing which type you have narrows the diagnosis quickly.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does a dryer no-heat repair take?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most no-heat repairs finish in a single visit. Once the technician confirms the failed part, common items like thermal fuses, heating elements, thermostats, and igniters ride in the van, so the fix usually takes 30 to 60 minutes on the spot. If the cause is a clogged vent, clearing it and testing takes a little longer. A rare control-board part may need to be ordered, which pushes the repair out one to three business days. See our full <a href="../pages/appliance-repair-lake-forest-ca.html">appliance repair in Lake Forest, CA</a> page for the neighborhoods we cover.</div>
+        </div>
       </div>
 
     </div>

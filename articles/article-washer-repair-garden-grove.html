@@ -156,10 +156,16 @@
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout a { color: #9a3412; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { border-bottom: 1px solid #eee; padding: 22px 0; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-a { font-size: 14px; color: #555; line-height: 1.8; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -535,25 +541,27 @@
       <p>We service all major washing machine brands including Samsung, LG, Whirlpool, Maytag, GE, Kenmore, Speed Queen, Bosch, <a href="../pages/electrolux-appliance-repair-orange-county.html" style="color:#aa3210;font-weight:600;text-decoration:none;">Electrolux</a>, and Frigidaire. Both top-load and front-load configurations, including stackable units common in Garden Grove's apartment buildings and townhomes.</p>
 
       <h2>Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <h3 class="faq-q">What are the most common washing machine problems in Garden Grove?</h3>
-        <div class="faq-a">The most common washer repair calls we receive from Garden Grove include machines that won't spin, machines that leak, washers that won't drain, and machines that make loud banging or grinding noises during the spin cycle. Most of these have clear causes and are repaired in a single visit.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">My washing machine is leaking, is this serious?</h3>
-        <div class="faq-a">It depends on where the leak comes from. A leak from the door seal on a front-loader is a straightforward gasket replacement. A leak from underneath may indicate a failed pump, cracked hose, or tub seal, more involved but still repairable. For any active leak, don't step in the water or touch the washer, plug or outlet. Switch off the washer's breaker only from a dry spot; if you can't, stay out of the room. Close both water valves only if you can reach them from dry floor without touching the washer. If water keeps coming, shut off your home's main water valve. Don't run the washer again, and call us.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">How long does washer repair take in Garden Grove?</h3>
-        <div class="faq-a">Most washing machine repairs in Garden Grove are completed in a single visit of 1–2 hours. Common parts (pumps, belts, lid switches, door latches, and drain hoses) are stocked on our service vehicles for the most common brands. Parts orders are needed mainly for control boards or less common model-specific components.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Is it worth repairing a washing machine that's 8 years old?</h3>
-        <div class="faq-a">Usually yes, if the repair involves a standard component. Washing machines typically last 10–14 years, so an 8-year-old machine has real life left. The repair math shifts when a control board fails on an older budget machine. A technician can give you a straight answer during the diagnostic.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">What brands of washing machines do you repair in Garden Grove?</h3>
-        <div class="faq-a">We service all major washer brands in Garden Grove including Samsung, LG, Whirlpool, Maytag, GE, Kenmore, Speed Queen, Bosch, Electrolux, and Frigidaire. Both top-load and front-load configurations are covered.</div>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What are the most common washing machine problems in Garden Grove?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The most common washer repair calls we receive from Garden Grove include machines that won't spin, machines that leak, washers that won't drain, and machines that make loud banging or grinding noises during the spin cycle. Most of these have clear causes and are repaired in a single visit.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">My washing machine is leaking, is this serious?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">It depends on where the leak comes from. A leak from the door seal on a front-loader is a straightforward gasket replacement. A leak from underneath may indicate a failed pump, cracked hose, or tub seal, more involved but still repairable. For any active leak, don't step in the water or touch the washer, plug or outlet. Switch off the washer's breaker only from a dry spot; if you can't, stay out of the room. Close both water valves only if you can reach them from dry floor without touching the washer. If water keeps coming, shut off your home's main water valve. Don't run the washer again, and call us.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does washer repair take in Garden Grove?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most washing machine repairs in Garden Grove are completed in a single visit of 1–2 hours. Common parts (pumps, belts, lid switches, door latches, and drain hoses) are stocked on our service vehicles for the most common brands. Parts orders are needed mainly for control boards or less common model-specific components.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a washing machine that's 8 years old?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Usually yes, if the repair involves a standard component. Washing machines typically last 10–14 years, so an 8-year-old machine has real life left. The repair math shifts when a control board fails on an older budget machine. A technician can give you a straight answer during the diagnostic.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What brands of washing machines do you repair in Garden Grove?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">We service all major washer brands in Garden Grove including Samsung, LG, Whirlpool, Maytag, GE, Kenmore, Speed Queen, Bosch, Electrolux, and Frigidaire. Both top-load and front-load configurations are covered.</div>
+        </div>
       </div>
     </div>
 

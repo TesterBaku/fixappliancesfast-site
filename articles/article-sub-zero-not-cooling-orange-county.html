@@ -83,10 +83,18 @@
     .price-pill { display: inline-block; font-size: 13px; white-space: nowrap; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
-    .faq-item p + p { margin-top: 10px; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
+    .faq-a p { margin: 0; font-size: inherit; color: inherit; line-height: inherit; }
+    .faq-a p + p { margin-top: 10px; }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
@@ -820,13 +828,37 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item"><h3>Why is my Sub-Zero refrigerator warm when the freezer is still cold?</h3><p>The freezer and refrigerator sections can fail separately, so a cold freezer only tells you the freezer side is working. Check that the refrigerator control is on and not showing double dashes, confirm the door closes fully, and look at the gasket. If those are fine, the usual suspects are airflow, a fan, the defrost system or a damper, and a technician has to test which one. If the refrigerator is above 40°F, move perishable food to a cooler with ice, and throw out any that has been above 40°F for more than 2 hours, or if you can't tell how long. Above 48°F, call now.</p></div>
-      <div class="faq-item"><h3>Why is my Sub-Zero freezer not cold when the refrigerator is fine?</h3><p>Start with the freezer control, the door and the gasket, since a door left ajar can warm a freezer for hours. Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that. Frozen food: move it to a working freezer or a cooler with ice if you have one; if not, keep the freezer door closed and the items packed together.</p></div>
-      <div class="faq-item"><h3>How often should I clean the condenser on a Sub-Zero?</h3><p>Clean the condenser every 3 to 6 months or every 6 to 12 months, depending on the model; check the use and care guide, and clean more often if you have pets. Where the condenser sits also depends on the model.</p><p>If any <a href="#safety-first">Safety first</a> sign applies, deal with that first and do not clean. Above 48°F in the refrigerator or 10°F in the freezer? Call us before you clean. Can't take a reading? Call us before you clean. If the unit is already dark, do not open the grille; move perishable food to a cooler with ice and call us. Otherwise follow the full steps in <a href="#check-condenser">check 3</a> above before you start: they show how to confirm the power is off. If you can't tell, call us.</p></div>
-      <div class="faq-item"><h3>How long should I wait for a Sub-Zero to cool down after I fix something?</h3><p>Sub-Zero says to allow up to 24 hours after a setting change or a condenser cleaning. That is a recovery window for the unit, not for your food. Keep perishables in a working refrigerator or a cooler with ice meanwhile. Above 48°F in the refrigerator or 10°F in the freezer, call first. At 48°F and 10°F or below, do the checks and allow 24 hours; still warm after that, book a diagnosis. Call us too if the Vacuum Condenser message comes back.</p></div>
-      <div class="faq-item"><h3>Does a Sub-Zero that is not cooling mean the compressor failed?</h3><p>Not usually. A failed compressor is one of the rarer causes, and a dirty condenser, a door seal problem, a fan or a defrost fault can all produce the same warm cabinet. A technician measures the system before anyone orders a compressor, which is the most expensive repair on the list.</p></div>
-      <div class="faq-item"><h3>How much does it cost to fix a Sub-Zero that is not cooling in Orange County?</h3><p>Our diagnostic fee is $99, applied toward the repair if you proceed. Typical Orange County ranges run from $95 to $175 for a condenser coil cleaning and $250 to $450 for a door gasket, up to $1,200 to $2,400 for a compressor or sealed-system job. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</p></div>
-      <div class="faq-item"><h3>What should I have ready when I book Sub-Zero service?</h3><p>Share the model number, any message on the display, when the cooling changed, and which sections are warm. Add thermometer readings if you have them, plus your city and any access restrictions with the cabinetry, so we can discuss the visit and confirm availability.</p></div>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my Sub-Zero refrigerator warm when the freezer is still cold?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The freezer and refrigerator sections can fail separately, so a cold freezer only tells you the freezer side is working. Check that the refrigerator control is on and not showing double dashes, confirm the door closes fully, and look at the gasket. If those are fine, the usual suspects are airflow, a fan, the defrost system or a damper, and a technician has to test which one. If the refrigerator is above 40°F, move perishable food to a cooler with ice, and throw out any that has been above 40°F for more than 2 hours, or if you can't tell how long. Above 48°F, call now.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my Sub-Zero freezer not cold when the refrigerator is fine?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Start with the freezer control, the door and the gasket, since a door left ajar can warm a freezer for hours. Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that. Frozen food: move it to a working freezer or a cooler with ice if you have one; if not, keep the freezer door closed and the items packed together.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How often should I clean the condenser on a Sub-Zero?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Clean the condenser every 3 to 6 months or every 6 to 12 months, depending on the model; check the use and care guide, and clean more often if you have pets. Where the condenser sits also depends on the model.</p>
+          <p>If any <a href="#safety-first">Safety first</a> sign applies, deal with that first and do not clean. Above 48°F in the refrigerator or 10°F in the freezer? Call us before you clean. Can't take a reading? Call us before you clean. If the unit is already dark, do not open the grille; move perishable food to a cooler with ice and call us. Otherwise follow the full steps in <a href="#check-condenser">check 3</a> above before you start: they show how to confirm the power is off. If you can't tell, call us.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long should I wait for a Sub-Zero to cool down after I fix something?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Sub-Zero says to allow up to 24 hours after a setting change or a condenser cleaning. That is a recovery window for the unit, not for your food. Keep perishables in a working refrigerator or a cooler with ice meanwhile. Above 48°F in the refrigerator or 10°F in the freezer, call first. At 48°F and 10°F or below, do the checks and allow 24 hours; still warm after that, book a diagnosis. Call us too if the Vacuum Condenser message comes back.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Does a Sub-Zero that is not cooling mean the compressor failed?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Not usually. A failed compressor is one of the rarer causes, and a dirty condenser, a door seal problem, a fan or a defrost fault can all produce the same warm cabinet. A technician measures the system before anyone orders a compressor, which is the most expensive repair on the list.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does it cost to fix a Sub-Zero that is not cooling in Orange County?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Our diagnostic fee is $99, applied toward the repair if you proceed. Typical Orange County ranges run from $95 to $175 for a condenser coil cleaning and $250 to $450 for a door gasket, up to $1,200 to $2,400 for a compressor or sealed-system job. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What should I have ready when I book Sub-Zero service?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Share the model number, any message on the display, when the cooling changed, and which sections are warm. Add thermometer readings if you have them, plus your city and any access restrictions with the cabinetry, so we can discuss the visit and confirm availability.</div>
+        </div>
+      </div>
     </div>
 
     <div class="inline-cta">

@@ -181,7 +181,7 @@
     .tip-content p { font-size: 14px; color: #666; line-height: 1.75; margin: 0; }
     .tip-badge { display: inline-block; font-size: 10px; font-weight: 700; color: #aa3210; background: #fff7ed; padding: 3px 10px; border-radius: 20px; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
     @media (max-width: 600px) { .tip-card { display: block; padding: 20px; } .tip-num { float: left; width: 32px; height: 32px; border-radius: 8px; font-size: 15px; margin-right: 12px; } .tip-content h3 { min-height: 32px; display: flex; align-items: center; } .tip-content p { clear: both; font-size: 15px; } }
-    @media (max-width: 600px) { .article-body .faq-item p, .article-body .safety-box, .article-body .safety-box li, .article-body .callout-blue { font-size: 15px; } }
+    @media (max-width: 600px) { .article-body .faq-a, .article-body .safety-box, .article-body .safety-box li, .article-body .callout-blue { font-size: 15px; } }
     .safety-box { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 16px 20px; margin: 22px 0; color: #222; font-size: 14px; line-height: 1.7; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 15px; color: #444; line-height: 1.75; }
@@ -195,9 +195,16 @@
     .breadcrumb a:hover { color: #aa3210; }
     .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .meta-tag { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; }
-    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); padding: 22px 26px; margin-bottom: 14px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.75; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 32px; }
     .related-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); text-decoration: none; }
     .related-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
@@ -639,29 +646,27 @@
 
       <h2 id="faq">Frequently Asked Questions: Samsung Washer Not Draining</h2>
 
-      <div class="faq-item">
-        <h3>What does the nd, 5E or 5C code mean on my Samsung washer?</h3>
-        <p>All three codes mean the same thing: the washer tried to drain and the water did not leave in time. Older Samsung washers show "nd" (no drain); newer digital models show "5E", which often looks like "SE" on the display because the 5 resembles an S. Some models show "5C". The washer is telling you the water level is not dropping during the drain step. The cause is almost always a clog in the filter, hose, or pump, or a failed drain pump, not a fault with the wash itself.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Does my Samsung top-load washer have a drain filter?</h3>
-        <p>Most Samsung front-load washers have a debris filter behind a small door at the lower front; with the washer unplugged and the water cool, you can clean it using the steps under Try this first in this guide. Most Samsung top-load washers do not have that accessible front filter. On a top-loader, debris like coins, hairpins, and lint collects in the drain pump itself, which is reached from the base of the machine. That is why a clog on a top-load Samsung is usually a service call, while a front-load filter is something you can clean yourself.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why won't my Samsung washer drain even though there is no error code?</h3>
-        <p>A clog or a failing pump can leave water in the tub before the washer ever posts a code, or the code may have cleared when you opened the lid. If the floor is dry, start a Spin or Drain Only cycle and listen: a pump that hums without moving water points to a jammed impeller or a clog, while total silence points to a dead pump or a lid or door that is not being sensed as closed. If the tub still holds water after that, one of the six common causes is at work and it is time to call a technician.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I fix a Samsung washer that will not drain myself?</h3>
-        <p>Some of it. Straightening a kinked drain hose, on any model, and cleaning the debris filter, on a front-load, are do-it-yourself steps, with the washer unplugged and the water cool, that fix a large share of no-drain cases. What needs a technician is a jammed or failed drain pump, a bad lid switch or door lock, or a control fault, especially on a top-load Samsung where the pump is reached from the base. If you have straightened the hose and, on a front-load, cleaned the filter, and it still holds water, the problem is inside.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it worth repairing a Samsung washer that won't drain?</h3>
-        <p>Usually yes. The parts behind a no-drain Samsung, the drain pump, lid switch, or door lock, are common and modest relative to a new washer. On a machine under about 10 years old the repair is well worth it. Replacement only makes sense when the washer already has another major problem, like a failing bearing or a bad main control. We give you a written quote before any work so you can weigh the repair against a replacement with real numbers. See our full <a href="../pages/appliance-repair-buena-park-ca.html">appliance repair in Buena Park, CA</a> page for the neighborhoods we cover.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What does the nd, 5E or 5C code mean on my Samsung washer?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">All three codes mean the same thing: the washer tried to drain and the water did not leave in time. Older Samsung washers show "nd" (no drain); newer digital models show "5E", which often looks like "SE" on the display because the 5 resembles an S. Some models show "5C". The washer is telling you the water level is not dropping during the drain step. The cause is almost always a clog in the filter, hose, or pump, or a failed drain pump, not a fault with the wash itself.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Does my Samsung top-load washer have a drain filter?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most Samsung front-load washers have a debris filter behind a small door at the lower front; with the washer unplugged and the water cool, you can clean it using the steps under Try this first in this guide. Most Samsung top-load washers do not have that accessible front filter. On a top-loader, debris like coins, hairpins, and lint collects in the drain pump itself, which is reached from the base of the machine. That is why a clog on a top-load Samsung is usually a service call, while a front-load filter is something you can clean yourself.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why won't my Samsung washer drain even though there is no error code?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A clog or a failing pump can leave water in the tub before the washer ever posts a code, or the code may have cleared when you opened the lid. If the floor is dry, start a Spin or Drain Only cycle and listen: a pump that hums without moving water points to a jammed impeller or a clog, while total silence points to a dead pump or a lid or door that is not being sensed as closed. If the tub still holds water after that, one of the six common causes is at work and it is time to call a technician.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I fix a Samsung washer that will not drain myself?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Some of it. Straightening a kinked drain hose, on any model, and cleaning the debris filter, on a front-load, are do-it-yourself steps, with the washer unplugged and the water cool, that fix a large share of no-drain cases. What needs a technician is a jammed or failed drain pump, a bad lid switch or door lock, or a control fault, especially on a top-load Samsung where the pump is reached from the base. If you have straightened the hose and, on a front-load, cleaned the filter, and it still holds water, the problem is inside.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a Samsung washer that won't drain?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Usually yes. The parts behind a no-drain Samsung, the drain pump, lid switch, or door lock, are common and modest relative to a new washer. On a machine under about 10 years old the repair is well worth it. Replacement only makes sense when the washer already has another major problem, like a failing bearing or a bad main control. We give you a written quote before any work so you can weigh the repair against a replacement with real numbers. See our full <a href="../pages/appliance-repair-buena-park-ca.html">appliance repair in Buena Park, CA</a> page for the neighborhoods we cover.</div>
+        </div>
       </div>
 
     </div>
