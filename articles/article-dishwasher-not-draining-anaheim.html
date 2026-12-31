@@ -194,9 +194,16 @@
     .breadcrumb a:hover { color: #aa3210; }
     .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .meta-tag { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; }
-    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); padding: 22px 26px; margin-bottom: 14px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 15px; color: #555; line-height: 1.75; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 15px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .steps-list { counter-reset: steps; list-style: none; margin: 14px 0 22px 0; }
     .steps-list li { counter-increment: steps; display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; font-size: 15px; color: #444; line-height: 1.75; }
     .steps-list li::before { content: counter(steps); min-width: 28px; height: 28px; background: #111; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
@@ -606,24 +613,23 @@
 
       <h2 id="faq">Frequently Asked Questions: Dishwasher Not Draining</h2>
 
-      <div class="faq-item">
-        <h3>Why is my dishwasher not draining in Anaheim?</h3>
-        <p>The most common causes are a clogged filter, blocked or kinked drain hose, garbage disposal connection issue, faulty check valve, failed drain pump, or a control board fault. Start with the filter and the part of the hose you can see under the sink. They're the most frequent culprits, and you can check both yourself.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I fix a dishwasher that won't drain myself?</h3>
-        <p>Cleaning the filter and checking the visible drain hose under the sink for kinks are safe DIY steps that resolve the problem in many cases. Do them with the breaker off, let any hot water cool, watch for broken glass, wear thick gloves at the filter and never reach in blind. Refit the filter before you restore power. Replacing a drain pump, check valve, or control board requires disassembling the dishwasher and should be handled by a certified technician to avoid water damage or electrical issues.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does dishwasher drain repair cost in Anaheim?</h3>
-        <p>Our diagnostic fee is a flat $99, credited toward the repair if you proceed. Drain pump replacement runs $150–$280 parts and labor. Control board replacement ranges from $200–$380. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair. Most repairs are completed in a single visit across Anaheim and surrounding Orange County cities.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it worth repairing a dishwasher that won't drain?</h3>
-        <p>Yes, in most cases. Drain issues are caused by a single failed component, not a dying appliance. If the machine is under 10 years old and the repair is under $300, repair is almost always cheaper than replacement. We'll give you an honest assessment before any work begins.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my dishwasher not draining in Anaheim?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The most common causes are a clogged filter, blocked or kinked drain hose, garbage disposal connection issue, faulty check valve, failed drain pump, or a control board fault. Start with the filter and the part of the hose you can see under the sink. They're the most frequent culprits, and you can check both yourself.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I fix a dishwasher that won't drain myself?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Cleaning the filter and checking the visible drain hose under the sink for kinks are safe DIY steps that resolve the problem in many cases. Do them with the breaker off, let any hot water cool, watch for broken glass, wear thick gloves at the filter and never reach in blind. Refit the filter before you restore power. Replacing a drain pump, check valve, or control board requires disassembling the dishwasher and should be handled by a certified technician to avoid water damage or electrical issues.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does dishwasher drain repair cost in Anaheim?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Our diagnostic fee is a flat $99, credited toward the repair if you proceed. Drain pump replacement runs $150–$280 parts and labor. Control board replacement ranges from $200–$380. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair. Most repairs are completed in a single visit across Anaheim and surrounding Orange County cities.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a dishwasher that won't drain?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes, in most cases. Drain issues are caused by a single failed component, not a dying appliance. If the machine is under 10 years old and the repair is under $300, repair is almost always cheaper than replacement. We'll give you an honest assessment before any work begins.</div>
+        </div>
       </div>
 
     </div>

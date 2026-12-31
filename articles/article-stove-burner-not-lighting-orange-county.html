@@ -73,9 +73,16 @@
     .cause-card p { font-size: 14px; color: #444; line-height: 1.8; margin-bottom: 10px; }
     .cause-card p:last-child { margin-bottom: 0; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -178,17 +185,17 @@
     /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
        WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level
        variants; TOC lists, reference blocks, inline-CTA buttons and navs keep their own styles. */
-    :is(.article-body, .article-intro, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
+    :is(.article-body, .article-intro, .faq-a, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
-    :is(.article-body, .article-intro, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+    :is(.article-body, .article-intro, .faq-a, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
     .article-body ol { margin: 14px 0 22px 20px; }
     .article-body ol li { margin-bottom: 8px; }
-    .cause-card p, .faq-item p, .callout-blue, .inline-cta p { font-size: 15px; }
-    .faq-item p { color: #444; }
+    .cause-card p, .faq-a, .callout-blue, .inline-cta p { font-size: 15px; }
+    .faq-a { color: #444; }
     .related-card-cat, .meta-tag, .article-toc__label { font-size: 12px; }
     /* one column: every block ends at the same right edge */
     .hero-text { max-width: 760px; margin: 0 auto; }
@@ -614,29 +621,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Why won't my stove burner light after I cleaned it?</h3>
-        <p>Usually one of three things: moisture on the igniter tip, a cap that went back tilted or off-center, or residue pushed into the ports. The <a href="#burner-checklist">burner checklist</a> on this page deals with all three, with the knobs and the power off.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How long does it take for a wet stove igniter to dry?</h3>
-        <p>Allow a few hours with the power off, and leave it overnight after a big spill or if water ran down behind a knob. GE says every burner part must be <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=17278" target="_blank" rel="noopener">completely dry before it goes back</a>, and to <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=16936" target="_blank" rel="noopener">allow a few hours</a> if clicking started after cleaning.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can cleaning solution damage a stove igniter?</h3>
-        <p>Cleaner on the tip can stop the spark until it is wiped off and dry. Don't spray cleaner at the igniter or around the knobs. If some reached the tip, turn the knobs and the power off, wipe it gently with a damp cloth and let it dry. If the burner still won't light after that, have a technician check it.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>My stove burner lights sometimes but not reliably after cleaning. What is wrong?</h3>
-        <p>Often a tip that is still damp or a cap that isn't sitting flush. Dry and reseat it once, following the <a href="#burner-checklist">burner checklist</a> on this page. If it is still hit-and-miss, turn the knob to Off, leave it off and have a technician look at it.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Should I use compressed air to clean stove burner ports?</h3>
-        <p>We don't recommend it. For clearing a burner, Whirlpool's cleaning page names a straight pin, a needle or small wire, and <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=17278" target="_blank" rel="noopener">GE's</a> names a paper clip or wire. Neither mentions compressed air. Whirlpool also says not to use a wooden toothpick and not to enlarge or distort the port.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why won't my stove burner light after I cleaned it?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Usually one of three things: moisture on the igniter tip, a cap that went back tilted or off-center, or residue pushed into the ports. The <a href="#burner-checklist">burner checklist</a> on this page deals with all three, with the knobs and the power off.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does it take for a wet stove igniter to dry?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Allow a few hours with the power off, and leave it overnight after a big spill or if water ran down behind a knob. GE says every burner part must be <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=17278" target="_blank" rel="noopener">completely dry before it goes back</a>, and to <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=16936" target="_blank" rel="noopener">allow a few hours</a> if clicking started after cleaning.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can cleaning solution damage a stove igniter?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Cleaner on the tip can stop the spark until it is wiped off and dry. Don't spray cleaner at the igniter or around the knobs. If some reached the tip, turn the knobs and the power off, wipe it gently with a damp cloth and let it dry. If the burner still won't light after that, have a technician check it.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">My stove burner lights sometimes but not reliably after cleaning. What is wrong?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Often a tip that is still damp or a cap that isn't sitting flush. Dry and reseat it once, following the <a href="#burner-checklist">burner checklist</a> on this page. If it is still hit-and-miss, turn the knob to Off, leave it off and have a technician look at it.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Should I use compressed air to clean stove burner ports?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">We don't recommend it. For clearing a burner, Whirlpool's cleaning page names a straight pin, a needle or small wire, and <a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=17278" target="_blank" rel="noopener">GE's</a> names a paper clip or wire. Neither mentions compressed air. Whirlpool also says not to use a wooden toothpick and not to enlarge or distort the port.</div>
+        </div>
       </div>
 
     </div>

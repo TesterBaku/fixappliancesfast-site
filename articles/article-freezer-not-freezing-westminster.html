@@ -81,9 +81,16 @@
     .cause-cost { display: inline-block; font-size: 13px; font-weight: 700; color: #15803d; background: #dcfce7; padding: 4px 12px; border-radius: 12px; line-height: 1.35; text-wrap: balance; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -687,29 +694,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>How do I know if my freezer thermostat is broken?</h3>
-        <p>A broken thermostat often causes the freezer to run constantly without reaching temperature, or to cycle off too early and let temps climb. You may notice unusual frost patterns or a compressor that runs far more than normal. A technician can test the thermostat's continuity and temperature response in just a few minutes to confirm the diagnosis.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I fix a freezer that's not freezing myself?</h3>
-        <p>Some causes are DIY-accessible. With the freezer unplugged, a clogged defrost drain can sometimes be cleared with warm water. A worn door seal can be replaced by most handy homeowners, also with the freezer unplugged. But evaporator fan motor replacement, thermostat testing, defrost heater diagnosis, and anything involving refrigerant requires specialized tools. When in doubt, have a technician diagnose first, the fee is far less than replacing the wrong part.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does freezer repair cost in Westminster, CA?</h3>
-        <p>Freezer repair in Westminster and Orange County typically runs $100–$400 depending on the problem. A thermostat is $120–$220, an evaporator fan motor is $150–$300, a defrost system component is $100–$250, and a door seal is $100–$180. The one exception above that range is a refrigerant recharge with leak repair, which runs $200–$450+. A $99 diagnostic fee applies and is applied toward the repair if you proceed.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why is my freezer not freezing but the fridge section is still cold?</h3>
-        <p>If the refrigerator section stays cold but the freezer won't freeze, the most likely culprits are a failed evaporator fan motor or a defrost system failure. The fridge and freezer share the same evaporator, but the freezer needs colder temps, so a partially failing system may still manage fridge temps while losing the ability to sustain freezer temperatures.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it worth repairing a freezer that's not freezing?</h3>
-        <p>For most freezers under 12 years old, repair makes more sense than replacement, especially for common failures like an evaporator fan, thermostat, or defrost heater. The exception is compressor failure on an older unit, where repair cost can approach the price of a new freezer. A technician can diagnose the specific failure and give you an honest repair-vs-replace recommendation.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I know if my freezer thermostat is broken?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A broken thermostat often causes the freezer to run constantly without reaching temperature, or to cycle off too early and let temps climb. You may notice unusual frost patterns or a compressor that runs far more than normal. A technician can test the thermostat's continuity and temperature response in just a few minutes to confirm the diagnosis.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I fix a freezer that's not freezing myself?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Some causes are DIY-accessible. With the freezer unplugged, a clogged defrost drain can sometimes be cleared with warm water. A worn door seal can be replaced by most handy homeowners, also with the freezer unplugged. But evaporator fan motor replacement, thermostat testing, defrost heater diagnosis, and anything involving refrigerant requires specialized tools. When in doubt, have a technician diagnose first, the fee is far less than replacing the wrong part.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does freezer repair cost in Westminster, CA?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Freezer repair in Westminster and Orange County typically runs $100–$400 depending on the problem. A thermostat is $120–$220, an evaporator fan motor is $150–$300, a defrost system component is $100–$250, and a door seal is $100–$180. The one exception above that range is a refrigerant recharge with leak repair, which runs $200–$450+. A $99 diagnostic fee applies and is applied toward the repair if you proceed.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my freezer not freezing but the fridge section is still cold?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">If the refrigerator section stays cold but the freezer won't freeze, the most likely culprits are a failed evaporator fan motor or a defrost system failure. The fridge and freezer share the same evaporator, but the freezer needs colder temps, so a partially failing system may still manage fridge temps while losing the ability to sustain freezer temperatures.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a freezer that's not freezing?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">For most freezers under 12 years old, repair makes more sense than replacement, especially for common failures like an evaporator fan, thermostat, or defrost heater. The exception is compressor failure on an older unit, where repair cost can approach the price of a new freezer. A technician can diagnose the specific failure and give you an honest repair-vs-replace recommendation.</div>
+        </div>
       </div>
 
     </div>

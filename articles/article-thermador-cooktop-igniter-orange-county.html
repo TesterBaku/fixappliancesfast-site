@@ -79,9 +79,16 @@
     .price-pill { display: inline-block; font-size: 13px; white-space: nowrap; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
@@ -189,10 +196,10 @@
     /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
        WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level
        variants; TOC lists, reference blocks, inline-CTA buttons and navs keep their own styles. */
-    :is(.article-body, .article-intro, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
+    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
-    :is(.article-body, .article-intro, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     @media (max-width: 360px) { .price-pill { font-size: 12px; padding: 3px 6px; } .cost-table th, .cost-table td { padding-left: 6px; padding-right: 6px; } }
     /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
        Each body row is one compact grid: name left, headline price right, every other cell full width below
@@ -241,8 +248,8 @@
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
     .article-body ol { margin: 14px 0 22px 20px; }
     .article-body ol li { margin-bottom: 8px; }
-    .cause-card p, .faq-item p, .callout, .callout-blue, .inline-cta p { font-size: 15px; }
-    .faq-item p { color: #444; }
+    .cause-card p, .faq-a, .callout, .callout-blue, .inline-cta p { font-size: 15px; }
+    .faq-a { color: #444; }
     .cause-num, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th { font-size: 12px; }
     /* one column: every block ends at the same right edge */
     .hero-text { max-width: 760px; margin: 0 auto; }
@@ -722,29 +729,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Why do all my Thermador burners keep clicking?</h3>
-        <p>Usually because of moisture, a stuck switch or a failed spark module. ExtraLow clicking about every 60 seconds is normal. If it clicks with every knob off, switch the power off, follow the <a href="#burner-checklist">burner checklist</a> on this page once, and call us if it still clicks: the module and switches carry line voltage.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I light a Thermador burner with a match if the igniter won't spark?</h3>
-        <p>No, don't light it by hand. Turn the knob to Off and leave it there, then follow the <a href="#burner-checklist">burner checklist</a> on this page. If only that burner is affected, it's usually a wet or dirty electrode, a cap that isn't centered, or debris blocking the spark gap.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it safe to keep using a Thermador burner that clicks?</h3>
-        <p>No, not if it clicks without lighting. If you smell gas, leave the home and call your gas company or 911 from outside. Don't touch the cooktop, light anything, flip a switch or use a phone on the way out. If there's no smell, turn the knob to Off and leave it there. A brief click at startup followed by a steady blue flame is normal, and so is the re-spark click on an ExtraLow burner every 60 seconds or so. A burner that lights but keeps clicking outside ExtraLow should also be turned off. The <a href="#burner-checklist">burner checklist</a> on this page shows what to check.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>I cleaned my cooktop and now it won't stop clicking. What happened?</h3>
-        <p>This is almost always moisture, not a broken part. Turn every knob off, switch off the power, let it cool, wash and dry the cap, clean the spark igniter tip and let everything dry 30 to 60 minutes, longer after a spill. Set the cap back flat and smell for gas before restoring power, as in the <a href="#burner-checklist">burner checklist</a> on this page.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does a Thermador cooktop igniter repair cost in Orange County?</h3>
-        <p>Our own company diagnostic fee is a flat $99, applied toward the repair if you proceed. Beyond that, costs depend on what's actually failed: a single igniter or spark electrode typically runs $150 to $350, a spark module runs $250 to $500, and a spark switch runs $180 to $400, all figures including parts and labor. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why do all my Thermador burners keep clicking?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Usually because of moisture, a stuck switch or a failed spark module. ExtraLow clicking about every 60 seconds is normal. If it clicks with every knob off, switch the power off, follow the <a href="#burner-checklist">burner checklist</a> on this page once, and call us if it still clicks: the module and switches carry line voltage.</div>
+        </div>
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">Can I light a Thermador burner with a match if the igniter won't spark?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">No, don't light it by hand. Turn the knob to Off and leave it there, then follow the <a href="#burner-checklist">burner checklist</a> on this page. If only that burner is affected, it's usually a wet or dirty electrode, a cap that isn't centered, or debris blocking the spark gap.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it safe to keep using a Thermador burner that clicks?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">No, not if it clicks without lighting. If you smell gas, leave the home and call your gas company or 911 from outside. Don't touch the cooktop, light anything, flip a switch or use a phone on the way out. If there's no smell, turn the knob to Off and leave it there. A brief click at startup followed by a steady blue flame is normal, and so is the re-spark click on an ExtraLow burner every 60 seconds or so. A burner that lights but keeps clicking outside ExtraLow should also be turned off. The <a href="#burner-checklist">burner checklist</a> on this page shows what to check.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">I cleaned my cooktop and now it won't stop clicking. What happened?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">This is almost always moisture, not a broken part. Turn every knob off, switch off the power, let it cool, wash and dry the cap, clean the spark igniter tip and let everything dry 30 to 60 minutes, longer after a spill. Set the cap back flat and smell for gas before restoring power, as in the <a href="#burner-checklist">burner checklist</a> on this page.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does a Thermador cooktop igniter repair cost in Orange County?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Our own company diagnostic fee is a flat $99, applied toward the repair if you proceed. Beyond that, costs depend on what's actually failed: a single igniter or spark electrode typically runs $150 to $350, a spark module runs $250 to $500, and a spark switch runs $180 to $400, all figures including parts and labor. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></div>
+        </div>
       </div>
 
     </div>

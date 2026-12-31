@@ -243,9 +243,16 @@
     .breadcrumb a:hover { color: #aa3210; }
     .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .meta-tag { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; }
-    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); padding: 22px 26px; margin-bottom: 14px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 13.5px; color: #555; line-height: 1.75; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 32px; }
     .related-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); text-decoration: none; }
     .related-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
@@ -709,29 +716,27 @@
 
       <h2 id="faq">Frequently Asked Questions: Refrigerator Repair Cost</h2>
 
-      <div class="faq-item">
-        <h3>How much does refrigerator repair cost in Orange County?</h3>
-        <p>Most refrigerator repairs in Orange County run between $120 and $500 all-in, parts and labor. Small fixes like a door gasket or a thermistor land at the low end, around $120 to $230. Mid-range jobs like an evaporator fan motor, a defrost heater, or an ice maker run roughly $150 to $400. A main control board reaches $230 to $490. The one exception above that range is a compressor, which runs $400 to $900. A diagnostic visit is $99, credited toward the repair if you proceed.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it worth repairing a refrigerator or should I replace it?</h3>
-        <p>A good rule is the 50 percent test: if the repair costs more than half the price of a comparable new unit, and the fridge is more than about 11 years old, replacement usually wins. Most refrigerator repairs cost far less than that, so repair is the better value on units under 11 years old. The exception is a failed compressor or a sealed-system leak on an older standard fridge, where the $400 to $900 repair approaches replacement cost. Built-in and high-end units are almost always worth repairing because replacement runs into the thousands.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why is there a diagnostic fee, and do I pay it on top of the repair?</h3>
-        <p>The diagnostic fee covers the technician's time to come out, test the fridge, and identify the exact fault, which is skilled work that takes real tools. Our fee is $99 in Orange County, and it is credited toward the repair if you go ahead with it. So if the diagnosis is $99 and the repair labor and parts come to $250, you pay $250, not $349. You only pay the fee on its own if you decide not to proceed.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What is the most expensive part of a refrigerator to fix?</h3>
-        <p>The compressor is the single most expensive repair, typically $400 to $900 installed, because the part itself is costly and the job involves the sealed refrigerant system. The main control board is next, at $230 to $490. Everything else, including fans, thermostats, valves, gaskets, and ice makers, is considerably cheaper and usually finishes in one visit. This is why a technician always confirms the cheap causes before pointing at the compressor.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Does refrigerator brand affect the repair cost?</h3>
-        <p>Yes. Standard brands like Whirlpool, GE, Samsung, LG, Frigidaire, Maytag, and Kenmore use widely available parts, so they sit at the ranges in the table. Premium and built-in brands like Sub-Zero, Viking, Thermador, and Miele cost more because the parts are specialized and the units are more labor-intensive to service. The diagnosis is the same across all of them; it is the parts price and the access that move the total.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does refrigerator repair cost in Orange County?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most refrigerator repairs in Orange County run between $120 and $500 all-in, parts and labor. Small fixes like a door gasket or a thermistor land at the low end, around $120 to $230. Mid-range jobs like an evaporator fan motor, a defrost heater, or an ice maker run roughly $150 to $400. A main control board reaches $230 to $490. The one exception above that range is a compressor, which runs $400 to $900. A diagnostic visit is $99, credited toward the repair if you proceed.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a refrigerator or should I replace it?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A good rule is the 50 percent test: if the repair costs more than half the price of a comparable new unit, and the fridge is more than about 11 years old, replacement usually wins. Most refrigerator repairs cost far less than that, so repair is the better value on units under 11 years old. The exception is a failed compressor or a sealed-system leak on an older standard fridge, where the $400 to $900 repair approaches replacement cost. Built-in and high-end units are almost always worth repairing because replacement runs into the thousands.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is there a diagnostic fee, and do I pay it on top of the repair?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The diagnostic fee covers the technician's time to come out, test the fridge, and identify the exact fault, which is skilled work that takes real tools. Our fee is $99 in Orange County, and it is credited toward the repair if you go ahead with it. So if the diagnosis is $99 and the repair labor and parts come to $250, you pay $250, not $349. You only pay the fee on its own if you decide not to proceed.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What is the most expensive part of a refrigerator to fix?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The compressor is the single most expensive repair, typically $400 to $900 installed, because the part itself is costly and the job involves the sealed refrigerant system. The main control board is next, at $230 to $490. Everything else, including fans, thermostats, valves, gaskets, and ice makers, is considerably cheaper and usually finishes in one visit. This is why a technician always confirms the cheap causes before pointing at the compressor.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Does refrigerator brand affect the repair cost?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. Standard brands like Whirlpool, GE, Samsung, LG, Frigidaire, Maytag, and Kenmore use widely available parts, so they sit at the ranges in the table. Premium and built-in brands like Sub-Zero, Viking, Thermador, and Miele cost more because the parts are specialized and the units are more labor-intensive to service. The diagnosis is the same across all of them; it is the parts price and the access that move the total.</div>
+        </div>
       </div>
 
     </div>

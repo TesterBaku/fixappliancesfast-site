@@ -186,7 +186,7 @@
     .tip-content p { font-size: 14px; color: #666; line-height: 1.75; margin: 0; }
     .tip-badge { display: inline-block; font-size: 10px; font-weight: 700; color: #aa3210; background: #fff7ed; padding: 3px 10px; border-radius: 20px; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
     @media (max-width: 600px) { .tip-card { display: block; padding: 20px; } .tip-num { float: left; width: 32px; height: 32px; border-radius: 8px; font-size: 15px; margin-right: 12px; } .tip-content h3 { min-height: 32px; display: flex; align-items: center; } .tip-content p { clear: both; font-size: 15px; } }
-    @media (max-width: 600px) { .article-body .faq-item p, .article-body .safety-box, .article-body .safety-box li, .article-body .callout-blue { font-size: 15px; } }
+    @media (max-width: 600px) { .article-body .faq-a, .article-body .safety-box, .article-body .safety-box li, .article-body .callout-blue { font-size: 15px; } }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .safety-box { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 16px 20px; margin: 22px 0; color: #222; font-size: 14px; line-height: 1.7; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
@@ -201,9 +201,16 @@
     .breadcrumb a:hover { color: #aa3210; }
     .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .meta-tag { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; }
-    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); padding: 22px 26px; margin-bottom: 14px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.75; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 32px; }
     .related-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); text-decoration: none; }
     .related-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
@@ -611,29 +618,27 @@
 
       <h2 id="faq">Frequently Asked Questions, Washer Repair in Irvine</h2>
 
-      <div class="faq-item">
-        <h3>How long does washer repair take in Irvine?</h3>
-        <p>Most repairs are completed in a single visit of 1–2 hours. If a specialty part needs to be ordered, a follow-up is typically scheduled within 1–3 business days. We carry the most common parts for Samsung, LG, Whirlpool, and Maytag in our vans, which covers the majority of Irvine service calls.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Do you repair all washer brands in Irvine?</h3>
-        <p>Yes. We repair all major washing machine brands including Samsung, LG, Whirlpool, Maytag, GE, Bosch, Kenmore, <a href="../pages/electrolux-appliance-repair-orange-county.html">Electrolux</a>, Speed Queen, and Frigidaire, both top-loaders and front-loaders.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3 id="cost">How much does it cost to repair a washing machine in Irvine, CA?</h3>
-        <p>Washer repair in Irvine typically costs $120–$400 depending on the problem. The diagnostic fee of $99 is applied toward the repair. Simple repairs like a lid switch or drain pump run $80–$200; major repairs like control boards or drum bearings run $200–$400.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What are signs my washing machine needs professional repair?</h3>
-        <p>Key signs: the washer won't spin or agitate, water doesn't drain after a cycle, the machine leaks onto the floor, loud banging or grinding during spin, it won't start or stops mid-cycle, or error codes appear on the display. Don't keep running it. If water is on the floor or near the plug, don't touch the washer, plug or outlet, stay out of the water, switch off its breaker only from a dry spot, close the water valves only if you can reach them from dry floor, and call us.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is same-day washer repair available in Irvine?</h3>
-        <p>Yes, we offer same-day and next-day service in Irvine and throughout Orange County, subject to technician availability. Calling before noon gives the best chance of a same-day appointment. See our full <a href="../pages/appliance-repair-irvine-ca.html">appliance repair in Irvine, CA</a> page for the complete list of services and neighborhoods we cover.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does washer repair take in Irvine?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most repairs are completed in a single visit of 1–2 hours. If a specialty part needs to be ordered, a follow-up is typically scheduled within 1–3 business days. We carry the most common parts for Samsung, LG, Whirlpool, and Maytag in our vans, which covers the majority of Irvine service calls.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do you repair all washer brands in Irvine?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. We repair all major washing machine brands including Samsung, LG, Whirlpool, Maytag, GE, Bosch, Kenmore, <a href="../pages/electrolux-appliance-repair-orange-county.html">Electrolux</a>, Speed Queen, and Frigidaire, both top-loaders and front-loaders.</div>
+        </div>
+        <div class="faq-item open" id="cost">
+          <button class="faq-q" aria-expanded="true">How much does it cost to repair a washing machine in Irvine, CA?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Washer repair in Irvine typically costs $120–$400 depending on the problem. The diagnostic fee of $99 is applied toward the repair. Simple repairs like a lid switch or drain pump run $80–$200; major repairs like control boards or drum bearings run $200–$400.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What are signs my washing machine needs professional repair?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Key signs: the washer won't spin or agitate, water doesn't drain after a cycle, the machine leaks onto the floor, loud banging or grinding during spin, it won't start or stops mid-cycle, or error codes appear on the display. Don't keep running it. If water is on the floor or near the plug, don't touch the washer, plug or outlet, stay out of the water, switch off its breaker only from a dry spot, close the water valves only if you can reach them from dry floor, and call us.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is same-day washer repair available in Irvine?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes, we offer same-day and next-day service in Irvine and throughout Orange County, subject to technician availability. Calling before noon gives the best chance of a same-day appointment. See our full <a href="../pages/appliance-repair-irvine-ca.html">appliance repair in Irvine, CA</a> page for the complete list of services and neighborhoods we cover.</div>
+        </div>
       </div>
 
     </div>

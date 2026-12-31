@@ -157,10 +157,16 @@
     .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
     .callout-gas strong { color: inherit; font-weight: 800; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { border-bottom: 1px solid #eee; padding: 22px 0; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-a { font-size: 14px; color: #555; line-height: 1.8; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -610,25 +616,27 @@
       <p>Our technicians work on all major brands sold in Orange County homes, including GE, Whirlpool, Samsung, LG, Bosch, KitchenAid, Frigidaire, Maytag, <a href="../pages/viking-appliance-repair-orange-county.html">Viking</a>, <a href="../pages/wolf-appliance-repair-orange-county.html">Wolf</a>, and <a href="../pages/thermador-appliance-repair-orange-county.html">Thermador</a>. Santa Ana homeowners with both budget-range and premium appliances get the same level of service.</p>
 
       <h2 id="faq">Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <h3 class="faq-q">How long does oven repair take in Santa Ana?</h3>
-        <div class="faq-a">Most oven repairs in Santa Ana are completed in a single visit lasting 1–2 hours. If a specialty part needs to be ordered, a follow-up appointment is typically scheduled within 2–5 business days.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Is it worth repairing an oven that won't heat?</h3>
-        <div class="faq-a">In most cases, yes. Common causes of an oven not heating, a faulty bake element, igniter, or temperature sensor, are relatively inexpensive to replace. If the oven is under 10 years old and in otherwise good condition, repair almost always makes more sense than replacement.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">What are the most common oven problems technicians see in Santa Ana?</h3>
-        <div class="faq-a">The most common oven repair calls we receive from Santa Ana homeowners involve ovens not heating to temperature, burners that won't ignite on gas ranges, broken door hinges or seals, and faulty control boards or temperature sensors.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Can I keep using my range if one burner is broken?</h3>
-        <div class="faq-a">On a gas range, usually yes. On an electric range, no. Check these signs first. If you smell gas, don't touch the range: leave the home and call your gas company or 911 from outside. For smoke or flames, turn it off if you safely can, keep the oven door closed, get out and call 911. Sparks, a burning smell, or an oven or burner heating by itself? Turn it off, and switch off its breaker if that's safe. Still going, or you can't switch off the breaker safely? Get out and call 911. Once it stops, leave it off and call us. If the breaker has tripped, leave it off and call us. If a gas burner clicks with every knob off, switch off the range's breaker, or unplug it if you can reach the plug without moving the range, and call us. Otherwise, on a gas range, turn the broken burner's knob off and have it repaired promptly; the other burners are fine to use. On an electric range, turn the knob off, switch off the range's breaker, or unplug it if you can reach the plug without moving the range, and call us. Leave the range's power off and don't use the other burners until it's checked.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Do you repair all oven brands in Santa Ana?</h3>
-        <div class="faq-a">Yes. Universal Appliances Repair services all major oven and range brands in Santa Ana including GE, Whirlpool, Samsung, LG, Bosch, KitchenAid, Frigidaire, Maytag, Viking, Wolf, and Thermador.</div>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does oven repair take in Santa Ana?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most oven repairs in Santa Ana are completed in a single visit lasting 1–2 hours. If a specialty part needs to be ordered, a follow-up appointment is typically scheduled within 2–5 business days.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing an oven that won't heat?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">In most cases, yes. Common causes of an oven not heating, a faulty bake element, igniter, or temperature sensor, are relatively inexpensive to replace. If the oven is under 10 years old and in otherwise good condition, repair almost always makes more sense than replacement.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What are the most common oven problems technicians see in Santa Ana?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The most common oven repair calls we receive from Santa Ana homeowners involve ovens not heating to temperature, burners that won't ignite on gas ranges, broken door hinges or seals, and faulty control boards or temperature sensors.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I keep using my range if one burner is broken?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">On a gas range, usually yes. On an electric range, no. Check these signs first. If you smell gas, don't touch the range: leave the home and call your gas company or 911 from outside. For smoke or flames, turn it off if you safely can, keep the oven door closed, get out and call 911. Sparks, a burning smell, or an oven or burner heating by itself? Turn it off, and switch off its breaker if that's safe. Still going, or you can't switch off the breaker safely? Get out and call 911. Once it stops, leave it off and call us. If the breaker has tripped, leave it off and call us. If a gas burner clicks with every knob off, switch off the range's breaker, or unplug it if you can reach the plug without moving the range, and call us. Otherwise, on a gas range, turn the broken burner's knob off and have it repaired promptly; the other burners are fine to use. On an electric range, turn the knob off, switch off the range's breaker, or unplug it if you can reach the plug without moving the range, and call us. Leave the range's power off and don't use the other burners until it's checked.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do you repair all oven brands in Santa Ana?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. Universal Appliances Repair services all major oven and range brands in Santa Ana including GE, Whirlpool, Samsung, LG, Bosch, KitchenAid, Frigidaire, Maytag, Viking, Wolf, and Thermador.</div>
+        </div>
       </div>
     </div>
 

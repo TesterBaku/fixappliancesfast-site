@@ -68,9 +68,16 @@
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); padding: 22px 26px; margin-bottom: 14px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #444; line-height: 1.75; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -610,29 +617,27 @@
 
       <h2>Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Why is my wine cooler running but not getting cold?</h3>
-        <p>The usual causes are dirty coils, a weak thermostat, airflow problems, a bad fan, or compressor start trouble. The compressor may sound active even when the cabinet is not actually pulling down to the right temperature.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does wine cooler repair cost in Seal Beach?</h3>
-        <p>Most repairs range from $140 to $420. Compressor and sealed-system work can exceed that, while thermostat, fan, gasket, and relay repairs stay on the lower side.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can hot weather in Seal Beach affect a wine cooler?</h3>
-        <p>Yes. Warm rooms and poor cabinet ventilation make cooling much harder, especially for thermoelectric units. Sometimes the fix is as much about airflow as it is about the internal parts.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it worth repairing a small wine fridge?</h3>
-        <p>Usually yes for sensors, fans, relays, and gaskets. It becomes less attractive when a lower-cost unit has sealed-system or compressor failure.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What should I check before calling for wine cooler repair?</h3>
-        <p>If there is smoke or flames, get out and call 911. If there is a burning smell or sparks, switch off its breaker if you can do that safely. If they stop, leave it off and call. If they don't stop, or you can't switch off the breaker safely, get out and call 911. If the breaker tripped by itself or there is water on the floor or near the plug, leave the cooler alone and call. Otherwise check the set temperature, that the door closes fully, and that the vents or front grille are clear. If it clicks and does not cool, and the floor is dry, unplug it (built-in, or plug out of reach: switch off its breaker) and call.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my wine cooler running but not getting cold?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The usual causes are dirty coils, a weak thermostat, airflow problems, a bad fan, or compressor start trouble. The compressor may sound active even when the cabinet is not actually pulling down to the right temperature.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does wine cooler repair cost in Seal Beach?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most repairs range from $140 to $420. Compressor and sealed-system work can exceed that, while thermostat, fan, gasket, and relay repairs stay on the lower side.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can hot weather in Seal Beach affect a wine cooler?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. Warm rooms and poor cabinet ventilation make cooling much harder, especially for thermoelectric units. Sometimes the fix is as much about airflow as it is about the internal parts.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a small wine fridge?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Usually yes for sensors, fans, relays, and gaskets. It becomes less attractive when a lower-cost unit has sealed-system or compressor failure.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What should I check before calling for wine cooler repair?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">If there is smoke or flames, get out and call 911. If there is a burning smell or sparks, switch off its breaker if you can do that safely. If they stop, leave it off and call. If they don't stop, or you can't switch off the breaker safely, get out and call 911. If the breaker tripped by itself or there is water on the floor or near the plug, leave the cooler alone and call. Otherwise check the set temperature, that the door closes fully, and that the vents or front grille are clear. If it clicks and does not cool, and the floor is dry, unplug it (built-in, or plug out of reach: switch off its breaker) and call.</div>
+        </div>
       </div>
 
     </div>

@@ -73,10 +73,16 @@
     .breadcrumb a:hover { color: #aa3210; }
     .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .meta-tag { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; }
-    .faq-item { border-bottom: 1px solid #eee; padding: 24px 0; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-a { font-size: 14.5px; color: #555; line-height: 1.8; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 32px; }
     .related-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); text-decoration: none; }
     .related-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
@@ -539,24 +545,23 @@
 
       <h2>Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3 class="faq-q">Why is my freezer running but not getting cold?</h3>
-        <div class="faq-a">The most common causes are dirty condenser coils (often fixable yourself), a failed evaporator fan motor, heavy frost buildup from a faulty defrost system, or a bad start relay. A technician can narrow it down quickly with a proper diagnosis, most of these are straightforward repairs.</div>
-      </div>
-
-      <div class="faq-item">
-        <h3 class="faq-q">How do I know if my freezer compressor is failing?</h3>
-        <div class="faq-a">Listen for a clicking sound from the back of the unit, followed by a brief run and then silence repeating every few minutes. The compressor is trying to start but failing. A technician can test the start relay; if that is the failed part, it is a much cheaper fix than a full compressor replacement.</div>
-      </div>
-
-      <div class="faq-item">
-        <h3 class="faq-q">Can I defrost my freezer to fix the problem?</h3>
-        <div class="faq-a">Unplugging for 24–48 hours clears accumulated frost and can temporarily restore cooling if blocked airflow is the issue. But if the defrost heater, thermostat, or timer has failed, frost will build back up within a week. Move the food to a cooler first, leave the door open, and don't use a hair dryer or a sharp tool on the ice. It's a useful short-term step while you arrange a service visit, not a permanent repair.</div>
-      </div>
-
-      <div class="faq-item">
-        <h3 class="faq-q">Is it worth repairing a freezer that won't freeze?</h3>
-        <div class="faq-a">For most units under 12 years old, yes. Evaporator fan motors, start relays, door gaskets, and defrost components are all relatively affordable parts. Compressor replacements cost more, so on an older unit it's worth comparing the repair estimate against the replacement cost of a similar freezer before deciding.</div>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my freezer running but not getting cold?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The most common causes are dirty condenser coils (often fixable yourself), a failed evaporator fan motor, heavy frost buildup from a faulty defrost system, or a bad start relay. A technician can narrow it down quickly with a proper diagnosis, most of these are straightforward repairs.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I know if my freezer compressor is failing?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Listen for a clicking sound from the back of the unit, followed by a brief run and then silence repeating every few minutes. The compressor is trying to start but failing. A technician can test the start relay; if that is the failed part, it is a much cheaper fix than a full compressor replacement.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I defrost my freezer to fix the problem?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Unplugging for 24–48 hours clears accumulated frost and can temporarily restore cooling if blocked airflow is the issue. But if the defrost heater, thermostat, or timer has failed, frost will build back up within a week. Move the food to a cooler first, leave the door open, and don't use a hair dryer or a sharp tool on the ice. It's a useful short-term step while you arrange a service visit, not a permanent repair.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a freezer that won't freeze?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">For most units under 12 years old, yes. Evaporator fan motors, start relays, door gaskets, and defrost components are all relatively affordable parts. Compressor replacements cost more, so on an older unit it's worth comparing the repair estimate against the replacement cost of a similar freezer before deciding.</div>
+        </div>
       </div>
 
     </div>

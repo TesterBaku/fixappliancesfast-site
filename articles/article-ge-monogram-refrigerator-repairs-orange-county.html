@@ -187,9 +187,16 @@
     .breadcrumb a:hover { color: #aa3210; }
     .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .meta-tag { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; }
-    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); padding: 22px 26px; margin-bottom: 14px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 13.5px; color: #555; line-height: 1.75; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 32px; }
     .related-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); text-decoration: none; }
     .related-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
@@ -585,29 +592,27 @@
 
       <h2 id="faq">Frequently Asked Questions About These Monogram Repairs</h2>
 
-      <div class="faq-item">
-        <h3>What repairs were documented on the five GE Monogram refrigerators?</h3>
-        <p>The work included a control-board and inverter-board replacement in Anaheim, a main control board replacement in Irvine, a condenser motor replacement in Mission Viejo, a display board replacement in Huntington Beach, and a compressor replacement in Laguna Beach.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Are a Monogram main control board and compressor inverter the same part?</h3>
-        <p>No. GE's parts catalog lists main control boards and compressor inverter control boards as distinct components. The Anaheim record names both replacements, while the Irvine record names only the main control board.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What does a refrigerator condenser motor do?</h3>
-        <p>On a forced-air condenser design, the condenser fan moves room air across the condenser so the refrigeration system can reject heat. It handles airflow at the heat-rejection side of the system, while the compressor circulates and pressurizes refrigerant.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Does a display board replacement prove the main control board was bad too?</h3>
-        <p>No. A display board and a main control board are separately named components in different service areas of the refrigerator. A technician tests the system before deciding which board is involved.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What information should I prepare before a Monogram refrigerator service visit?</h3>
-        <p>Have the full model number ready and describe exactly what you can see, hear, or feel, including when the behavior started. GE's official parts diagrams are organized by model because component layouts and part numbers vary. Photos can help show the appliance and access area, but they do not replace testing.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What repairs were documented on the five GE Monogram refrigerators?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The work included a control-board and inverter-board replacement in Anaheim, a main control board replacement in Irvine, a condenser motor replacement in Mission Viejo, a display board replacement in Huntington Beach, and a compressor replacement in Laguna Beach.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Are a Monogram main control board and compressor inverter the same part?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">No. GE's parts catalog lists main control boards and compressor inverter control boards as distinct components. The Anaheim record names both replacements, while the Irvine record names only the main control board.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What does a refrigerator condenser motor do?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">On a forced-air condenser design, the condenser fan moves room air across the condenser so the refrigeration system can reject heat. It handles airflow at the heat-rejection side of the system, while the compressor circulates and pressurizes refrigerant.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Does a display board replacement prove the main control board was bad too?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">No. A display board and a main control board are separately named components in different service areas of the refrigerator. A technician tests the system before deciding which board is involved.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What information should I prepare before a Monogram refrigerator service visit?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Have the full model number ready and describe exactly what you can see, hear, or feel, including when the behavior started. GE's official parts diagrams are organized by model because component layouts and part numbers vary. Photos can help show the appliance and access area, but they do not replace testing.</div>
+        </div>
       </div>
 
       <h2>Primary Sources</h2>

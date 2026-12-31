@@ -158,10 +158,16 @@
     .article-body strong { color: #111; font-weight: 600; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { border-bottom: 1px solid #eee; padding: 22px 0; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-a { font-size: 14px; color: #555; line-height: 1.8; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -541,25 +547,27 @@
       <p>Universal Appliances Repair services all major refrigerator brands, Samsung, LG, Whirlpool, GE, Frigidaire, Maytag, KitchenAid, Bosch, <a href="../pages/sub-zero-appliance-repair-orange-county.html">Sub-Zero</a>, and more. We work on all configurations: French door, side-by-side, top-freezer, bottom-freezer, and built-in models. Garden Grove homeowners with any of these can book same-day or next-day service.</p>
 
       <h2>Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <h3 class="faq-q">How long does refrigerator repair take in Garden Grove?</h3>
-        <div class="faq-a">Most refrigerator repairs in Garden Grove are completed in a single visit of 1–2 hours. Common parts like condenser fan motors, thermostats, and start relays are typically stocked on the service vehicle. If a specialty part needs to be ordered, a follow-up appointment is usually within 2–4 business days.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">My fridge is running but not cooling, what's wrong?</h3>
-        <div class="faq-a">A fridge that runs but doesn't cool usually points to one of four causes: dirty condenser coils restricting heat release, a failed condenser fan motor, a bad evaporator fan motor (you'll notice the freezer still works but the fridge section is warm), or low refrigerant from a leak. Each requires a different fix, so proper diagnosis matters before ordering parts.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Is it worth repairing an older refrigerator?</h3>
-        <div class="faq-a">Generally yes if the fridge is under 11 years old and the repair involves a standard component like a fan motor, thermostat, or door gasket. Where the math gets harder is a compressor failure on an older unit, compressors are expensive and their failure often signals the fridge is near end-of-life anyway.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Why is my refrigerator making a loud noise?</h3>
-        <div class="faq-a">Loud humming or buzzing usually comes from a failing condenser fan motor or compressor. A rattling sound is often a drain pan vibrating against the cabinet. Clicking noises, especially repeated clicking at startup, typically mean the compressor is failing to start due to a bad start relay or capacitor. Leave the start relay and capacitor to a technician.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Do you repair all refrigerator brands in Garden Grove?</h3>
-        <div class="faq-a">Yes. We service all major refrigerator brands in Garden Grove including Samsung, LG, Whirlpool, GE, Frigidaire, Maytag, KitchenAid, Bosch, and Sub-Zero. We also repair French door, side-by-side, top-freezer, and bottom-freezer configurations.</div>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does refrigerator repair take in Garden Grove?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most refrigerator repairs in Garden Grove are completed in a single visit of 1–2 hours. Common parts like condenser fan motors, thermostats, and start relays are typically stocked on the service vehicle. If a specialty part needs to be ordered, a follow-up appointment is usually within 2–4 business days.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">My fridge is running but not cooling, what's wrong?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A fridge that runs but doesn't cool usually points to one of four causes: dirty condenser coils restricting heat release, a failed condenser fan motor, a bad evaporator fan motor (you'll notice the freezer still works but the fridge section is warm), or low refrigerant from a leak. Each requires a different fix, so proper diagnosis matters before ordering parts.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing an older refrigerator?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Generally yes if the fridge is under 11 years old and the repair involves a standard component like a fan motor, thermostat, or door gasket. Where the math gets harder is a compressor failure on an older unit, compressors are expensive and their failure often signals the fridge is near end-of-life anyway.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my refrigerator making a loud noise?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Loud humming or buzzing usually comes from a failing condenser fan motor or compressor. A rattling sound is often a drain pan vibrating against the cabinet. Clicking noises, especially repeated clicking at startup, typically mean the compressor is failing to start due to a bad start relay or capacitor. Leave the start relay and capacitor to a technician.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do you repair all refrigerator brands in Garden Grove?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. We service all major refrigerator brands in Garden Grove including Samsung, LG, Whirlpool, GE, Frigidaire, Maytag, KitchenAid, Bosch, and Sub-Zero. We also repair French door, side-by-side, top-freezer, and bottom-freezer configurations.</div>
+        </div>
       </div>
     </div>
 

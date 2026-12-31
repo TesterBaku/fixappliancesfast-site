@@ -75,9 +75,16 @@
     .price-pill { display: inline-block; font-size: 13px; white-space: nowrap; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
@@ -630,29 +637,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Why is my gas stove clicking but not lighting?</h3>
-        <p>First check for a gas smell. If you smell gas, touch nothing, leave, and call your gas company or 911 from outside. If not, clicking without ignition can come from a wet or dirty burner head, a mis-seated electrode or cap, or a part that needs service. Follow <a href="#diy-checks">the burner checklist in this guide</a>, starting at “Before you start”. If it still won't light, leave it off and call us.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why does my gas stove igniter keep clicking on its own?</h3>
-        <p>Smell gas? Touch nothing, leave, and call your gas company or 911 from outside. No gas smell? Continuous clicking can follow moisture or a component fault. Turn every knob to Off. If it started after a spill or cleaning, run <a href="#diy-checks">the burner checklist in this guide</a> once, starting at “Before you start”, which begins with a gas-smell check and switches the power off. If it still clicks, or there was no spill or cleaning, switch off the range's breaker, or unplug it if you can reach the plug without moving the range, and call us. Never use the oven to dry the cooktop.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is it safe to use my stove if one burner igniter is not working?</h3>
-        <p>Do not assume the range is safe because you do not smell gas. If you smell gas, leave immediately and call your gas company or 911 from outside. Does the burner click but not light? Follow <a href="#diy-checks">the burner checklist in this guide</a> once, starting at “Before you start”. If it still won't light, turn the knob to Off, leave it off and call us. Is it silent, with no click? Don't try it; call us. Don't light it by hand. If it clicks with every knob off (after one checklist run, if it followed a spill or cleaning), switch off the range's breaker, or unplug it if you can reach the plug without moving the range, and call us.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does gas stove igniter repair cost in Orange County?</h3>
-        <p>Our diagnostic fee is $99 and applies toward the repair if you proceed. The final estimate depends on the brand, model, failed component, access, and parts availability. A quote is provided before repair.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I replace a gas stove igniter myself?</h3>
-        <p>Only do the checks in <a href="#diy-checks">the burner checklist in this guide</a>, starting at “Before you start”, with no gas smell and the power off while you clean. Electrical, gas, switch, spark-module, and igniter diagnosis or replacement should be handled by a qualified appliance technician.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my gas stove clicking but not lighting?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">First check for a gas smell. If you smell gas, touch nothing, leave, and call your gas company or 911 from outside. If not, clicking without ignition can come from a wet or dirty burner head, a mis-seated electrode or cap, or a part that needs service. Follow <a href="#diy-checks">the burner checklist in this guide</a>, starting at “Before you start”. If it still won't light, leave it off and call us.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why does my gas stove igniter keep clicking on its own?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Smell gas? Touch nothing, leave, and call your gas company or 911 from outside. No gas smell? Continuous clicking can follow moisture or a component fault. Turn every knob to Off. If it started after a spill or cleaning, run <a href="#diy-checks">the burner checklist in this guide</a> once, starting at “Before you start”, which begins with a gas-smell check and switches the power off. If it still clicks, or there was no spill or cleaning, switch off the range's breaker, or unplug it if you can reach the plug without moving the range, and call us. Never use the oven to dry the cooktop.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it safe to use my stove if one burner igniter is not working?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Do not assume the range is safe because you do not smell gas. If you smell gas, leave immediately and call your gas company or 911 from outside. Does the burner click but not light? Follow <a href="#diy-checks">the burner checklist in this guide</a> once, starting at “Before you start”. If it still won't light, turn the knob to Off, leave it off and call us. Is it silent, with no click? Don't try it; call us. Don't light it by hand. If it clicks with every knob off (after one checklist run, if it followed a spill or cleaning), switch off the range's breaker, or unplug it if you can reach the plug without moving the range, and call us.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does gas stove igniter repair cost in Orange County?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Our diagnostic fee is $99 and applies toward the repair if you proceed. The final estimate depends on the brand, model, failed component, access, and parts availability. A quote is provided before repair.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I replace a gas stove igniter myself?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Only do the checks in <a href="#diy-checks">the burner checklist in this guide</a>, starting at “Before you start”, with no gas smell and the power off while you clean. Electrical, gas, switch, spark-module, and igniter diagnosis or replacement should be handled by a qualified appliance technician.</div>
+        </div>
       </div>
 
     </div>

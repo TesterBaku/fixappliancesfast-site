@@ -155,10 +155,16 @@
     .article-body strong { color: #111; font-weight: 600; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { border-bottom: 1px solid #eee; padding: 22px 0; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-a { font-size: 14px; color: #555; line-height: 1.8; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -588,25 +594,27 @@
       <p>We repair and replace all major disposal brands including InSinkErator, Moen, Waste King, KitchenAid, and Whirlpool. Whether your Costa Mesa home has a basic contractor-grade unit or a premium continuous-feed model, we have the experience to fix it right.</p>
 
       <h2 id="faq">Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <h3 class="faq-q">Why is my garbage disposal humming but not spinning?</h3>
-        <div class="faq-a">A humming disposal usually means the motor is getting power but the grinding plate is jammed. If the cabinet or floor is wet, don't touch anything electrical and call us. If the breaker or GFCI outlet tripped by itself, leave it off and call us. Otherwise, turn off the wall switch, then unplug the unit or switch off its breaker, and never put your hand inside. On most InSinkErator models you can work the plate back and forth with a 1/4-inch hex key in the hole on the bottom. Waste King and Moen units are freed from above, through the sink opening. For another brand, follow its manual. Put on gloves, remove the object with tongs, take the tools out, let the motor cool, press reset with dry hands, then restore power and try once. If it jams again, switch it off and call us.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Why won't my garbage disposal turn on at all?</h3>
-        <div class="faq-a">Usually the reset button, a GFCI outlet or a breaker has tripped, or the wall switch has failed. If the cabinet or floor is wet, don't touch anything electrical and call us. If the breaker or GFCI outlet tripped by itself, leave it off and call us. Otherwise, turn off the wall switch, then unplug the unit or switch off its breaker. Let the motor cool for a few minutes, then press the reset button with dry hands. It is usually on the bottom of the unit, but not on every model. Restore power and try once. If it stays silent or trips again, switch it off and call us. Don't open the switch or wiring yourself.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Is it better to repair or replace a garbage disposal?</h3>
-        <div class="faq-a">Disposals are relatively inexpensive appliances. If the motor has seized in a unit over 8–10 years old, replacement is usually more practical than repair. A cracked grinding chamber or water coming out of the unit's own casing means a new unit at any age. For newer units with a jammed plate, tripped reset, or a leaking flange, repair is the right call.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Why is my garbage disposal leaking?</h3>
-        <div class="faq-a">Stop using the disposal, that sink and the dishwasher, and don't touch any switch, plug, outlet or cord at the sink. Leaks from the top of the disposal (where it meets the sink) usually mean the sink flange seal has failed, fixable with plumber's putty. Leaks from the side typically come from the dishwasher drain connection or the discharge pipe gasket. For water at the bottom, look at where it starts. If water comes out of the unit's own casing, an internal seal has failed and it needs replacing. If it runs down from the sink flange, drain or hose, it is usually repairable. Call us to check it.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">How long does garbage disposal repair take in Costa Mesa?</h3>
-        <div class="faq-a">Most disposal repairs and replacements in Costa Mesa take 30–60 minutes. A jammed disposal can often be resolved in under 15 minutes. Full unit replacements, including disconnecting the old unit and installing a new one, typically take under an hour.</div>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my garbage disposal humming but not spinning?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A humming disposal usually means the motor is getting power but the grinding plate is jammed. If the cabinet or floor is wet, don't touch anything electrical and call us. If the breaker or GFCI outlet tripped by itself, leave it off and call us. Otherwise, turn off the wall switch, then unplug the unit or switch off its breaker, and never put your hand inside. On most InSinkErator models you can work the plate back and forth with a 1/4-inch hex key in the hole on the bottom. Waste King and Moen units are freed from above, through the sink opening. For another brand, follow its manual. Put on gloves, remove the object with tongs, take the tools out, let the motor cool, press reset with dry hands, then restore power and try once. If it jams again, switch it off and call us.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why won't my garbage disposal turn on at all?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Usually the reset button, a GFCI outlet or a breaker has tripped, or the wall switch has failed. If the cabinet or floor is wet, don't touch anything electrical and call us. If the breaker or GFCI outlet tripped by itself, leave it off and call us. Otherwise, turn off the wall switch, then unplug the unit or switch off its breaker. Let the motor cool for a few minutes, then press the reset button with dry hands. It is usually on the bottom of the unit, but not on every model. Restore power and try once. If it stays silent or trips again, switch it off and call us. Don't open the switch or wiring yourself.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it better to repair or replace a garbage disposal?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Disposals are relatively inexpensive appliances. If the motor has seized in a unit over 8–10 years old, replacement is usually more practical than repair. A cracked grinding chamber or water coming out of the unit's own casing means a new unit at any age. For newer units with a jammed plate, tripped reset, or a leaking flange, repair is the right call.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my garbage disposal leaking?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Stop using the disposal, that sink and the dishwasher, and don't touch any switch, plug, outlet or cord at the sink. Leaks from the top of the disposal (where it meets the sink) usually mean the sink flange seal has failed, fixable with plumber's putty. Leaks from the side typically come from the dishwasher drain connection or the discharge pipe gasket. For water at the bottom, look at where it starts. If water comes out of the unit's own casing, an internal seal has failed and it needs replacing. If it runs down from the sink flange, drain or hose, it is usually repairable. Call us to check it.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does garbage disposal repair take in Costa Mesa?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most disposal repairs and replacements in Costa Mesa take 30–60 minutes. A jammed disposal can often be resolved in under 15 minutes. Full unit replacements, including disconnecting the old unit and installing a new one, typically take under an hour.</div>
+        </div>
       </div>
     </div>
 

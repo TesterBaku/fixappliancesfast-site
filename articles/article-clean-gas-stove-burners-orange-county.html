@@ -74,9 +74,16 @@
     .callout-blue li { margin-bottom: 8px; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
     [id] { scroll-margin-top: 96px; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -172,15 +179,15 @@
     /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
        WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level
        variants; TOC lists, reference blocks, inline-CTA buttons and navs keep their own styles. */
-    :is(.article-body, .article-intro, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
+    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
-    :is(.article-body, .article-intro, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     @media (max-width: 480px) { .step-card { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 20px 18px; } .step-content { display: contents; } .step-content h3 { align-self: center; margin: 0; } .step-content p { grid-column: 1 / -1; } }
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
-    .step-content p, .faq-item p, .callout, .callout-blue, .inline-cta p { font-size: 15px; }
-    .faq-item p { color: #444; }
+    .step-content p, .faq-a, .callout, .callout-blue, .inline-cta p { font-size: 15px; }
+    .faq-a { color: #444; }
     .related-card-cat, .meta-tag, .article-toc__label { font-size: 12px; }
     /* one column: every block ends at the same right edge */
     .hero-text { max-width: 760px; margin: 0 auto; }
@@ -677,29 +684,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Why won't my gas stove burner light even after I cleaned it?</h3>
-        <p>If you smell gas, touch nothing, leave, and call your gas company or 911 from outside. If not, turn the knob to Off, leave it off and call us. When the cap, burner head, ports and igniter are all clean and completely dry, the most likely cause is a failed spark electrode or spark module rather than a clog. These are electrical parts that cleaning cannot fix.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How do I clean the small holes in my gas stove burner?</h3>
-        <p>If you smell gas, touch nothing, leave, and call your gas company or 911 from outside. If the breaker had already tripped by itself, or your range has a pilot light that stays lit, don't start: call us. Otherwise follow the <a href="#step-by-step">step-by-step cleaning section</a> on this page from step 1. In short: with every knob at Off, the power off and the burner cool, take off the cap, and the burner head only if it lifts off easily. Wash and dry those parts, and use only a damp cloth on the base. Clear each small hole with a straightened paper clip, sewing needle or thin wire without widening it. Never push anything into the gas opening on the range itself. Smell for gas again, and check that every knob is at Off, before you restore the power.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why does my gas burner click but not light?</h3>
-        <p>If you smell gas, touch nothing, leave, and call your gas company or 911 from outside. If not, turn the knob to Off. If it keeps clicking with the knob at Off, switch off the range's breaker, leave it off and call us. Otherwise the usual cause is a wet or greasy igniter tip: moisture or grease gives the spark an easier path than the gap it is supposed to jump. Follow the <a href="#step-by-step">step-by-step cleaning section</a> on this page once. If it still doesn't light, turn the knob to Off, leave it off and call us.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I put my gas stove grates in the dishwasher?</h3>
-        <p>It depends on the model, and there is no single answer across brands. Some manufacturers say no for their burner grates entirely, some permit it only if the grate is enamel-coated on the bottom with rubber feet removed first, and others say it varies by model and to check the owner's manual. Cast iron grates carry the highest risk of rust or seasoning loss in a dishwasher, so hand-washing is the safer default unless a manual explicitly says otherwise.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why is my gas stove flame yellow instead of blue?</h3>
-        <p>The most common cause is a dirty or crooked burner cap. Turn the burner off, then follow the <a href="#step-by-step">step-by-step cleaning section</a> on this page from step 1, which starts with the gas check and switching the power off. Cleaning and reseating the cap fixes most cases. If a clean, well-seated burner still burns yellow or orange, the gas isn't getting enough air, which makes more soot and carbon monoxide. Turn it off, don't cook on it, and have it serviced. If a carbon monoxide alarm sounds, or anyone has a headache or feels dizzy or sick, get everyone outside and call 911.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why won't my gas stove burner light even after I cleaned it?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">If you smell gas, touch nothing, leave, and call your gas company or 911 from outside. If not, turn the knob to Off, leave it off and call us. When the cap, burner head, ports and igniter are all clean and completely dry, the most likely cause is a failed spark electrode or spark module rather than a clog. These are electrical parts that cleaning cannot fix.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I clean the small holes in my gas stove burner?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">If you smell gas, touch nothing, leave, and call your gas company or 911 from outside. If the breaker had already tripped by itself, or your range has a pilot light that stays lit, don't start: call us. Otherwise follow the <a href="#step-by-step">step-by-step cleaning section</a> on this page from step 1. In short: with every knob at Off, the power off and the burner cool, take off the cap, and the burner head only if it lifts off easily. Wash and dry those parts, and use only a damp cloth on the base. Clear each small hole with a straightened paper clip, sewing needle or thin wire without widening it. Never push anything into the gas opening on the range itself. Smell for gas again, and check that every knob is at Off, before you restore the power.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why does my gas burner click but not light?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">If you smell gas, touch nothing, leave, and call your gas company or 911 from outside. If not, turn the knob to Off. If it keeps clicking with the knob at Off, switch off the range's breaker, leave it off and call us. Otherwise the usual cause is a wet or greasy igniter tip: moisture or grease gives the spark an easier path than the gap it is supposed to jump. Follow the <a href="#step-by-step">step-by-step cleaning section</a> on this page once. If it still doesn't light, turn the knob to Off, leave it off and call us.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I put my gas stove grates in the dishwasher?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">It depends on the model, and there is no single answer across brands. Some manufacturers say no for their burner grates entirely, some permit it only if the grate is enamel-coated on the bottom with rubber feet removed first, and others say it varies by model and to check the owner's manual. Cast iron grates carry the highest risk of rust or seasoning loss in a dishwasher, so hand-washing is the safer default unless a manual explicitly says otherwise.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my gas stove flame yellow instead of blue?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The most common cause is a dirty or crooked burner cap. Turn the burner off, then follow the <a href="#step-by-step">step-by-step cleaning section</a> on this page from step 1, which starts with the gas check and switching the power off. Cleaning and reseating the cap fixes most cases. If a clean, well-seated burner still burns yellow or orange, the gas isn't getting enough air, which makes more soot and carbon monoxide. Turn it off, don't cook on it, and have it serviced. If a carbon monoxide alarm sounds, or anyone has a headache or feels dizzy or sick, get everyone outside and call 911.</div>
+        </div>
       </div>
 
     </div>

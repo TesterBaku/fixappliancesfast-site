@@ -182,9 +182,16 @@
     .breadcrumb a:hover { color: #aa3210; }
     .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .meta-tag { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; }
-    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); padding: 22px 26px; margin-bottom: 14px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 13.5px; color: #555; line-height: 1.75; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 32px; }
     .related-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); text-decoration: none; }
     .related-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
@@ -621,24 +628,23 @@
 
       <h2 id="faq">Frequently Asked Questions: LG Washer Repair in Aliso Viejo</h2>
 
-      <div class="faq-item">
-        <h3>What do LG washer error codes like OE, UE, and LE mean?</h3>
-        <p>OE is a drain error: the washer can't push water out, usually because of a clogged drain pump filter, a kinked drain hose, or a failed pump. UE means the load is unbalanced and the drum can't spin safely, often from a small or bunched load or a machine that isn't level. LE is a motor or rotor position sensor fault on LG's direct-drive washers, sometimes triggered by an overloaded drum. A technician confirms the exact cause before replacing any part.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How long does an LG washer repair take in Aliso Viejo?</h3>
-        <p>Most LG washer repairs in Aliso Viejo are finished in a single visit of one to two hours. We stock common LG parts such as drain pumps, door lock assemblies, and inlet valves in the service van. If your model needs a less common part, like a specific control board, we schedule a follow-up within one to three business days.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Do you repair both LG front-load and top-load washers?</h3>
-        <p>Yes. We service LG front-load washers, top-load washers, and stacked WashTower units. Front-loaders bring us door boot seals, door lock assemblies, and drain pump faults, while top-loaders more often show OE drain issues, LE motor faults, and lid lock problems. We repair both across every Aliso Viejo neighborhood.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Do you service other washer brands in Aliso Viejo besides LG?</h3>
-        <p>Yes. Along with LG we repair Samsung, Whirlpool, Maytag, GE, Bosch, Kenmore, Frigidaire, and Speed Queen washing machines throughout Aliso Viejo, including the Glenwood, Westridge, Vista Pointe, and Pacific Ridge neighborhoods. Same-day and next-day appointments are usually available across ZIP code 92656. See our full <a href="../pages/appliance-repair-aliso-viejo-ca.html">appliance repair in Aliso Viejo, CA</a> page for the complete list of services and neighborhoods we cover.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What do LG washer error codes like OE, UE, and LE mean?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">OE is a drain error: the washer can't push water out, usually because of a clogged drain pump filter, a kinked drain hose, or a failed pump. UE means the load is unbalanced and the drum can't spin safely, often from a small or bunched load or a machine that isn't level. LE is a motor or rotor position sensor fault on LG's direct-drive washers, sometimes triggered by an overloaded drum. A technician confirms the exact cause before replacing any part.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does an LG washer repair take in Aliso Viejo?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most LG washer repairs in Aliso Viejo are finished in a single visit of one to two hours. We stock common LG parts such as drain pumps, door lock assemblies, and inlet valves in the service van. If your model needs a less common part, like a specific control board, we schedule a follow-up within one to three business days.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do you repair both LG front-load and top-load washers?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. We service LG front-load washers, top-load washers, and stacked WashTower units. Front-loaders bring us door boot seals, door lock assemblies, and drain pump faults, while top-loaders more often show OE drain issues, LE motor faults, and lid lock problems. We repair both across every Aliso Viejo neighborhood.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do you service other washer brands in Aliso Viejo besides LG?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. Along with LG we repair Samsung, Whirlpool, Maytag, GE, Bosch, Kenmore, Frigidaire, and Speed Queen washing machines throughout Aliso Viejo, including the Glenwood, Westridge, Vista Pointe, and Pacific Ridge neighborhoods. Same-day and next-day appointments are usually available across ZIP code 92656. See our full <a href="../pages/appliance-repair-aliso-viejo-ca.html">appliance repair in Aliso Viejo, CA</a> page for the complete list of services and neighborhoods we cover.</div>
+        </div>
       </div>
 
     </div>

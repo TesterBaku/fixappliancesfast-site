@@ -74,9 +74,16 @@
     .cause-card p:last-child { margin-bottom: 0; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
@@ -626,29 +633,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>Why is my Viking oven not heating up?</h3>
-        <p>The cause depends on the exact model. Electric ovens may have a bake-element, power, sensor, fan, or control fault; gas ranges may have an ignition, gas-supply, or burner fault. If you smell gas, leave immediately and call 911 or the utility from outside. If not, don't keep trying an oven that won't heat. Check the mode against your manual without turning it on, then call us. If the breaker has tripped, leave it off and call us.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How do I know if my Viking oven bake element is bad?</h3>
-        <p>Whatever you see, leave the oven off and call us. With it off and cool, you can look at any accessible element for an obvious break or burn mark. Some Viking elements are concealed, so no visible damage does not rule out failure. If you see damage, switch off its breaker if that's safe. A technician should perform electrical testing with the model manual.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I replace a Viking oven bake element myself?</h3>
-        <p>No. Replacing a bake element is a job for a technician. Never test live voltage. A technician should handle wiring, high-voltage components, and any gas assembly.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does Viking oven repair cost in Orange County?</h3>
-        <p>Cost depends on the exact model, component, parts availability, appliance condition, and whether the oven is electric, gas, or dual-fuel. Our diagnostic fee is $99 and applies toward the repair if you proceed. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How long do Viking ovens last?</h3>
-        <p>There is no single service life that applies to every Viking model. Consider the appliance’s age and condition, the diagnosed fault, parts availability, and the cost of a suitable replacement. A technician can provide a repair-versus-replace assessment.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my Viking oven not heating up?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">The cause depends on the exact model. Electric ovens may have a bake-element, power, sensor, fan, or control fault; gas ranges may have an ignition, gas-supply, or burner fault. If you smell gas, leave immediately and call 911 or the utility from outside. If not, don't keep trying an oven that won't heat. Check the mode against your manual without turning it on, then call us. If the breaker has tripped, leave it off and call us.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I know if my Viking oven bake element is bad?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Whatever you see, leave the oven off and call us. With it off and cool, you can look at any accessible element for an obvious break or burn mark. Some Viking elements are concealed, so no visible damage does not rule out failure. If you see damage, switch off its breaker if that's safe. A technician should perform electrical testing with the model manual.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I replace a Viking oven bake element myself?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">No. Replacing a bake element is a job for a technician. Never test live voltage. A technician should handle wiring, high-voltage components, and any gas assembly.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does Viking oven repair cost in Orange County?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Cost depends on the exact model, component, parts availability, appliance condition, and whether the oven is electric, gas, or dual-fuel. Our diagnostic fee is $99 and applies toward the repair if you proceed. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long do Viking ovens last?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">There is no single service life that applies to every Viking model. Consider the appliance’s age and condition, the diagnosed fault, parts availability, and the cost of a suitable replacement. A technician can provide a repair-versus-replace assessment.</div>
+        </div>
       </div>
 
     </div>

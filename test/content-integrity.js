@@ -736,10 +736,10 @@ if (run('faq-jsonld-parity')) {
     if (qs.length === 0 && as.length === 0) {
       // family 3: heading + paragraph(s) inside .faq-item, no faq-q/faq-a classes.
       // CONSTRAINT: this non-greedy match stops at the FIRST </div>, so a .faq-item
-      // containing a nested <div> would truncate. No page does that today (verified
-      // across all 44 family-3 pages), and it fails SAFE if one ever does — the
-      // truncated text surfaces as drift or a count mismatch, both loud. If you ever
-      // need to wrap a FAQ answer in a <div>, switch this to a depth-aware scan.
+      // containing a nested <div> would truncate. No page uses this family today.
+      // It fails SAFE: truncated text surfaces as drift or a count mismatch, both
+      // loud. If you ever need to wrap a FAQ answer in a <div>, switch this to a
+      // depth-aware scan.
       const ITEM = /<div\b[^>]*\bclass="[^"]*\bfaq-item\b[^"]*"[^>]*>([\s\S]*?)<\/div>/g;
       for (const m of content.matchAll(ITEM)) {
         const h = m[1].match(/<(h[2-4])\b[^>]*>([\s\S]*?)<\/\1>/);

@@ -91,9 +91,16 @@
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
     .callout-red { background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #991b1b; line-height: 1.75; }
-    .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
@@ -812,29 +819,27 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item">
-        <h3>How do I reset a Thermador dishwasher error code?</h3>
-        <p>Don't reset or run the machine on E09, E15 or E16: switch it off at the breaker and call us, and for E15 or E16 close the water valve under the sink too. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If the breaker has tripped on its own, leave it off and call us. If you see smoke or flames, get out and call 911. If you notice a burning smell or sparks, switch off the breaker if that's safe, leave it off and call us. If the smell or sparks don't stop, or you can't switch off the breaker safely, get out and call 911. For the other codes, do the check for that code first. Then turn the breaker back on and press and hold the Start button for 3 to 5 seconds until the display clears, close the door, switch the machine off at the breaker for two minutes, turn it back on and start a short cycle. If the same code comes back, the fault is confirmed and a reset will not resolve it.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What does E15 mean on a Thermador dishwasher?</h3>
-        <p>E15 is the anti-flood fault: a float switch in the base pan has detected water where there should be none, so the machine keeps draining and will not start a cycle. Don't try to clear it yourself. Switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and call us. A technician drains the base pan and finds the leak, checking the door gasket, hose clamps, sump seal and spray arm connections. Until it is fixed, E15 will return.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why is my Thermador dishwasher not draining?</h3>
-        <p>A Thermador that will not drain usually shows E22, E24, or E25. Switch off the breaker first. Let any hot water cool and scoop it out, then twist out the drain filter at the bottom of the tub and clean all the pieces under running water. Watch for broken glass, wear thick gloves and never reach in blind. Refit the filter before you switch the breaker back on. Then check that the drain hose under the sink is not kinked. If the disposal was just installed, ask the installer or us to check that its knockout plug was removed. If the filter and hose are clear but water still stands in the tub, the drain pump impeller is jammed or the pump has failed and needs a technician.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How much does it cost to repair a Thermador dishwasher in Orange County?</h3>
-        <p>Our diagnostic fee is $99 flat, applied toward the repair if you proceed. Common Thermador repairs range from $150 to $300 for a flow sensor (E14), $200 to $400 for a water inlet valve (E16), $250 to $450 for a drain pump (E24/E25), $300 to $550 for the flow-through heater (E09), and $400 to $900 for a control board (E01). Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Which Thermador error codes require a technician?</h3>
-        <p>E09 (flow-through heater), E15 (anti-flood), and E16 (inlet valve stuck open) need a qualified technician from the start. E01 (control board) gets one power cycle and E14 (flow sensor) one check of the water valve and hose; if either code comes back, call. E22, E24, and E25 drain faults are worth a filter cleaning and drain-hose check first; if the code returns after that, the drain pump needs service. Any code that comes back on the next cycle after your check should be scheduled with a technician.</p>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I reset a Thermador dishwasher error code?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Don't reset or run the machine on E09, E15 or E16: switch it off at the breaker and call us, and for E15 or E16 close the water valve under the sink too. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If the breaker has tripped on its own, leave it off and call us. If you see smoke or flames, get out and call 911. If you notice a burning smell or sparks, switch off the breaker if that's safe, leave it off and call us. If the smell or sparks don't stop, or you can't switch off the breaker safely, get out and call 911. For the other codes, do the check for that code first. Then turn the breaker back on and press and hold the Start button for 3 to 5 seconds until the display clears, close the door, switch the machine off at the breaker for two minutes, turn it back on and start a short cycle. If the same code comes back, the fault is confirmed and a reset will not resolve it.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What does E15 mean on a Thermador dishwasher?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">E15 is the anti-flood fault: a float switch in the base pan has detected water where there should be none, so the machine keeps draining and will not start a cycle. Don't try to clear it yourself. Switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and call us. A technician drains the base pan and finds the leak, checking the door gasket, hose clamps, sump seal and spray arm connections. Until it is fixed, E15 will return.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my Thermador dishwasher not draining?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A Thermador that will not drain usually shows E22, E24, or E25. Switch off the breaker first. Let any hot water cool and scoop it out, then twist out the drain filter at the bottom of the tub and clean all the pieces under running water. Watch for broken glass, wear thick gloves and never reach in blind. Refit the filter before you switch the breaker back on. Then check that the drain hose under the sink is not kinked. If the disposal was just installed, ask the installer or us to check that its knockout plug was removed. If the filter and hose are clear but water still stands in the tub, the drain pump impeller is jammed or the pump has failed and needs a technician.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does it cost to repair a Thermador dishwasher in Orange County?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Our diagnostic fee is $99 flat, applied toward the repair if you proceed. Common Thermador repairs range from $150 to $300 for a flow sensor (E14), $200 to $400 for a water inlet valve (E16), $250 to $450 for a drain pump (E24/E25), $300 to $550 for the flow-through heater (E09), and $400 to $900 for a control board (E01). Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Which Thermador error codes require a technician?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">E09 (flow-through heater), E15 (anti-flood), and E16 (inlet valve stuck open) need a qualified technician from the start. E01 (control board) gets one power cycle and E14 (flow sensor) one check of the water valve and hose; if either code comes back, call. E22, E24, and E25 drain faults are worth a filter cleaning and drain-hose check first; if the code returns after that, the drain pump needs service. Any code that comes back on the next cycle after your check should be scheduled with a technician.</div>
+        </div>
       </div>
 
     </div>

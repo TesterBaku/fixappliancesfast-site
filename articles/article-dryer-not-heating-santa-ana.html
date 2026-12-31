@@ -157,10 +157,16 @@
     .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
     .callout-gas strong { color: inherit; font-weight: 800; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .faq-item { border-bottom: 1px solid #eee; padding: 22px 0; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .faq-a { font-size: 14px; color: #555; line-height: 1.8; }
+    .faq-section { margin: 32px 0; }
+    .faq-item { background: #fff; border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: #111; font-family: inherit; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q:hover { background: #f7fafc; }
+    .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
+    .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -278,8 +284,8 @@
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
     .article-toc { padding: 12px 18px; }
-    .tip-content p, .tip-card p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
-    .tip-content p, .tip-card p, .faq-item p, .faq-a { color: #444; }
+    .tip-content p, .tip-card p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
+    .tip-content p, .tip-card p, .faq-a { color: #444; }
     .tip-badge, .tip-cost, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th, .cost-table-note, .dryer-compare-label { font-size: 12px; }
     .tip-card .tip-content h3, .inline-cta h2, .inline-cta h3 { margin-top: 0; }
     .article-body li > ul { margin: 8px 0 0 18px; }
@@ -292,7 +298,6 @@
     @media (max-width: 768px) { .article-wrap { max-width: none; padding-left: 20px; padding-right: 20px; } .hero-text { margin: 0 -4px; } }
     @media (max-width: 480px) { .callout-gas { padding: 14px 16px; margin-top: 0; } }
     .article-body h3 { font-size: 16px; font-weight: 700; color: #111; margin: 26px 0 8px; }
-    .article-body h3.faq-q { margin: 0 0 10px; }
     .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin: 0 0 32px; }
     .article-toc__label { font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
     .article-toc ol { margin-left: 18px; }
@@ -605,25 +610,27 @@
       <p>Most dryer heating repairs in Santa Ana wrap up in 1–2 hours. Brands serviced include Whirlpool, Maytag, Samsung, LG, GE, Kenmore, Bosch, and <a href="../pages/electrolux-appliance-repair-orange-county.html">Electrolux</a>. For Kenmore dryers specifically, our <a href="../pages/kenmore-appliance-repair-orange-county.html">Kenmore appliance repair service in Orange County</a> covers matching the model number to the right OEM parts before the technician arrives.</p>
 
       <h2 id="faq">Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <h3 class="faq-q">Why is my dryer running but not producing heat?</h3>
-        <div class="faq-a">On electric dryers, the most common causes are a blown thermal fuse, a failed heating element, a failed cycling thermostat, or a lost breaker leg. On gas dryers, it's usually a faulty igniter, a failed gas valve coil, or a blown thermal fuse. On either type, a blocked vent is what usually blows the fuse. Clear the lint screen and vent hose, following <a href="#check-yourself">the safety checklist in this guide</a>, which begins with a gas-smell warning.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Can a clogged dryer vent cause no heat?</h3>
-        <div class="faq-a">Yes. A severely clogged vent restricts airflow to the point where the dryer's safety thermostat trips and cuts off heat to prevent a fire. This is also a fire hazard: NFPA's 2014-2018 analysis identifies failure to clean as the leading factor, present in 32% of home clothes-dryer fires. If your dryer recently stopped heating, start with the vent. Clear the lint screen and vent hose, following <a href="#check-yourself">the safety checklist in this guide</a>, which begins with a gas-smell warning.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">How do I know if my dryer's thermal fuse is blown?</h3>
-        <div class="faq-a">A blown thermal fuse is a one-time safety device: once it trips, it has to be replaced, not reset. A technician checks it with a multimeter for continuity; no continuity means it's blown. A blown thermal fuse is usually a symptom of restricted airflow, so have the vent cleared before the new fuse goes in.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">Is it worth repairing a dryer that doesn't heat?</h3>
-        <div class="faq-a">Almost always yes, especially for dryers under 10 years old. Thermal fuses, heating elements, igniters, and gas valve coils are all standard parts that cost a fraction of a new dryer. Even a heating element replacement on an electric dryer makes financial sense on most machines.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-q">How long does dryer repair take in Santa Ana?</h3>
-        <div class="faq-a">Most dryer heating repairs in Santa Ana are completed in a single visit of 1–2 hours. Thermal fuses, heating elements, igniters, and thermostats are high-turnover parts that technicians typically stock on the service vehicle, so parts orders are rarely needed for the most common failures.</div>
+      <div class="faq-section">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is my dryer running but not producing heat?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">On electric dryers, the most common causes are a blown thermal fuse, a failed heating element, a failed cycling thermostat, or a lost breaker leg. On gas dryers, it's usually a faulty igniter, a failed gas valve coil, or a blown thermal fuse. On either type, a blocked vent is what usually blows the fuse. Clear the lint screen and vent hose, following <a href="#check-yourself">the safety checklist in this guide</a>, which begins with a gas-smell warning.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can a clogged dryer vent cause no heat?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. A severely clogged vent restricts airflow to the point where the dryer's safety thermostat trips and cuts off heat to prevent a fire. This is also a fire hazard: NFPA's 2014-2018 analysis identifies failure to clean as the leading factor, present in 32% of home clothes-dryer fires. If your dryer recently stopped heating, start with the vent. Clear the lint screen and vent hose, following <a href="#check-yourself">the safety checklist in this guide</a>, which begins with a gas-smell warning.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I know if my dryer's thermal fuse is blown?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">A blown thermal fuse is a one-time safety device: once it trips, it has to be replaced, not reset. A technician checks it with a multimeter for continuity; no continuity means it's blown. A blown thermal fuse is usually a symptom of restricted airflow, so have the vent cleared before the new fuse goes in.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is it worth repairing a dryer that doesn't heat?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Almost always yes, especially for dryers under 10 years old. Thermal fuses, heating elements, igniters, and gas valve coils are all standard parts that cost a fraction of a new dryer. Even a heating element replacement on an electric dryer makes financial sense on most machines.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does dryer repair take in Santa Ana?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Most dryer heating repairs in Santa Ana are completed in a single visit of 1–2 hours. Thermal fuses, heating elements, igniters, and thermostats are high-turnover parts that technicians typically stock on the service vehicle, so parts orders are rarely needed for the most common failures.</div>
+        </div>
       </div>
     </div>
 
