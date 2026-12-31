@@ -45,15 +45,16 @@
     .v2 .v2-checklist { max-width: 820px; }
     .v2 .v2-checklist > h2 + p { margin-top: 12px; }
     .v2 #safety-note { margin-top: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.45; }
-    .v2 #safety-note p + p { margin-top: 6px; }
     .v2 .v2-checklist .v2-disc { margin-top: 0; border-bottom: 0; }
     .v2 .v2-checklist .v2-limits { margin-top: 14px; font-size: 14px; line-height: 1.5; }
-    .v2 .v2-checklist .v2-limits + .v2-disc { margin-top: 20px; }
+    .v2 .v2-checklist .v2-limits + .v2-disc { margin-top: 14px; }
     .v2 .v2-checklist .v2-disc ol { list-style: decimal; margin: 8px 0 12px; padding-left: 22px; font-size: 15px; line-height: 1.7; }
     .v2 .v2-checklist .v2-disc li + li { margin-top: 6px; }
     .v2 .v2-checklist .v2-disc:last-of-type { border-bottom: 1px solid var(--line); }
     .v2 .v2-checklist .v2-disc p + p { margin-top: 12px; }
     .v2 .v2-checklist > .v2-disc + .v2-lead { margin-top: 20px; }
+    .v2 .v2-checklist .v2-disc > summary { padding-block: 12px; }
+    .v2 .v2-checklist .v2-safety-more { border-bottom: 1px solid var(--line); }
   </style>
 
   <!-- SCHEMA: Service -->
@@ -690,14 +691,20 @@
         <p class="v2-lead">These checks come from Sub-Zero's own help pages, with our safety steps added.</p>
         <div class="v2-panel" id="safety-note">
           <p><strong>Smoke or flames?</strong> Leave and call 911.</p>
-          <p><strong>Burning smell or sparks?</strong> Stop using the unit; switch off its breaker if safe. Still burning, or can't reach the breaker safely? Leave and call 911. If it stops, leave it off and call us.</p>
-          <p><strong>Breaker tripped by itself?</strong> Leave it off.</p>
-          <p><strong>Water near an outlet or cord?</strong> Stay out of it. Use the breaker only from a dry spot.</p>
         </div>
-        <p class="v2-limits"><strong>Above 48°F in the fridge or 10°F in the freezer</strong> (set at 38 and 0)? Sub-Zero says condenser cleaning is unlikely to bring it back: call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a>.<br><strong>Food:</strong> chill it elsewhere. Discard after 2 hours above 40°F, or if unsure.</p>
+        <details class="v2-disc v2-safety-more">
+          <summary>Burning smell, sparks, a tripped breaker or water near a plug</summary>
+          <div>
+            <p><strong>Burning smell or sparks?</strong> Stop using the unit and switch off its breaker if that is safe. If the smell or sparks stop, leave the breaker off and call us. If they don't, or you can't reach the breaker safely, leave and call 911.</p>
+            <p><strong>Breaker tripped by itself?</strong> Leave it off and call us.</p>
+            <p><strong>Water near an outlet or cord?</strong> Stay out of it. Use the breaker only from a dry spot.</p>
+          </div>
+        </details>
+        <p class="v2-limits"><strong>Above 48°F in the fridge or 10°F in the freezer?</strong> Sub-Zero says condenser cleaning is unlikely to bring it back: call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a>.</p>
         <details class="v2-disc">
           <summary>Warm refrigerator or freezer</summary>
           <div>
+            <p><strong>Food first:</strong> move it somewhere cold. Discard anything that has been above 40°F for 2 hours, or if you are unsure.</p>
             <p>Check the settings (38°F and 0°F; 4 to 6 on dial units), that the door closes, that nothing blocks it and that the gasket is sound. Rule out Showroom Mode, Sabbath Mode or a compartment switched off, and give a fresh load of groceries time to chill. Allow 24 hours; if it is still warm after that, call us. Our guide to a <a href="../articles/article-sub-zero-not-cooling-orange-county.html">Sub-Zero that is not cooling</a> goes further.</p>
           </div>
         </details>
