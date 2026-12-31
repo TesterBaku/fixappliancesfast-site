@@ -6808,7 +6808,8 @@ for (const { brand, file } of BRAND_HUBS) {
       if (!folded) return v2DefRows(page, BRAND_V2.issues);
       const sec = page.locator(BRAND_V2.issues);
       await expect(sec, 'exactly one issues section').toHaveCount(1);
-      return sec.locator('details.v2-disc');
+      // The folded safety steps are not an issue row.
+      return sec.locator('details.v2-disc:not(.v2-safety-more)');
     };
 
     test('issues grid has at least 6 items', async ({ page }) => {
