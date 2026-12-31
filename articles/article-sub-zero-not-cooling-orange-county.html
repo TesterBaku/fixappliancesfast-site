@@ -67,7 +67,7 @@
     .article-toc li { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 4px; }
     .article-toc a { color: #aa3210; text-decoration: none; }
     .article-toc a:hover { text-decoration: underline; }
-    @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
+    @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc li + li { margin-top: 6px; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
     .cause-card { background: #fff; border-radius: 14px; padding: 24px 26px; margin: 20px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
     .cause-num { display: inline-block; font-size: 11px; font-weight: 700; color: #cc3d12; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
     .cause-card h3 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
@@ -75,7 +75,8 @@
     .cause-card p:last-child { margin-bottom: 0; }
     .cause-card h4 { font-size: 14px; font-weight: 700; color: #111; margin: 16px 0 8px; }
     .cause-card ol { margin: 0 0 0 20px; }
-    .cause-card li { font-size: 14px; }
+    .cause-card li { font-size: 14px; margin-bottom: 22px; }
+    .cause-card li:last-child { margin-bottom: 0; }
     .cost-table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 14px; }
     .cost-table th { background: #f1f5f9; padding: 12px 14px; text-align: left; font-weight: 700; color: #111; border-bottom: 2px solid #e2e8f0; }
     .cost-table td { padding: 12px 14px; color: #444; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
@@ -137,6 +138,7 @@
     }
     @media (max-width: 480px) {
       .article-intro { font-size: 15px; }
+      .article-hero-img { height: 360px; }
     }
   
     @media (max-width: 768px) {
@@ -250,6 +252,8 @@
     .safety-box p { margin-top: 6px; }
     .safety-box a { color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em; }
     .callout-blue.quick-answer { margin: 0; }
+    .quick-answer p + p { margin-top: 10px; }
+    @media (max-width: 480px) { .callout-blue.quick-answer { padding: 11px 16px; } }
   </style>
   <script type="application/ld+json">
   {
@@ -325,7 +329,7 @@
       "name": "Why is my Sub-Zero refrigerator warm when the freezer is still cold?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The freezer and refrigerator sections can fail separately, so a cold freezer only tells you the freezer side is working. Check that the refrigerator control is on and not showing double dashes, confirm the door closes fully, and look at the gasket. If those are fine, the usual suspects are airflow, a fan, the defrost system or a damper, and a technician has to test which one."
+        "text": "The freezer and refrigerator sections can fail separately, so a cold freezer only tells you the freezer side is working. Check that the refrigerator control is on and not showing double dashes, confirm the door closes fully, and look at the gasket. If those are fine, the usual suspects are airflow, a fan, the defrost system or a damper, and a technician has to test which one. If the refrigerator is above 40°F, move perishable food to a cooler with ice, and throw out any that has been above 40°F for more than 2 hours, or if you can't tell how long. Above 48°F, call now."
       }
     },
     {
@@ -341,7 +345,7 @@
       "name": "How often should I clean the condenser on a Sub-Zero?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Clean the condenser every 3 to 6 months or every 6 to 12 months, depending on the model; check the use and care guide, and clean more often if you have pets. Where the condenser sits also depends on the model. Stop first. Smoke or flames: get out and call 911. A burning smell or sparks: switch the breaker off only if that is safe, leave it off and call us; if they do not stop, or you cannot switch it off safely, get out and call 911. A breaker that tripped by itself: do not reset it, leave it off and call us. In each of these cases, do not clean. Otherwise, look at the floor and the plug first. If the floor is wet or there is water near the plug or cord, stay out of it and don't touch the refrigerator, plug or outlet; switch off the breaker only from a dry spot, then call us. If it is dry, switch off the unit's breaker, check that its lights are off, and put on gloves before cleaning the condenser or reaching behind a grille. If you cannot tell which breaker it is, call us. Do not pull a built-in unit out of its cabinetry. Pick your series on Sub-Zero's condenser-care page and read its guide. With the breaker off, open or remove the grille or kickplate the way the guide shows. In general: vacuum along the fins with a soft brush, do not bend them, and use no chemicals. Refit the cover and switch the breaker back on; if you also turned the unit off at its control, turn that back on. If the breaker trips, leave it off and call us. Allow up to 24 hours for the temperature to recover. Meanwhile, keep perishables cold in a cooler with ice or a working refrigerator. Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that. The same steps are in check 3."
+        "text": "Clean the condenser every 3 to 6 months or every 6 to 12 months, depending on the model; check the use and care guide, and clean more often if you have pets. Where the condenser sits also depends on the model. If any Safety first sign applies, deal with that first and do not clean. Above 48°F in the refrigerator or 10°F in the freezer? Call us before you clean. Can't take a reading? Call us before you clean. If the unit is already dark, do not open the grille; move perishable food to a cooler with ice and call us. Otherwise follow the full steps in check 3 above before you start: they show how to confirm the power is off. If you can't tell, call us."
       }
     },
     {
@@ -349,7 +353,7 @@
       "name": "How long should I wait for a Sub-Zero to cool down after I fix something?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sub-Zero says to allow up to 24 hours after a setting change or a condenser cleaning. That is a recovery window for the unit, not for your food. Keep perishables in a working refrigerator or a cooler meanwhile. Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that. Under those limits, do the checks and allow 24 hours; still warm after 24 hours, book a diagnosis. Call us too if the Vacuum Condenser message comes back."
+        "text": "Sub-Zero says to allow up to 24 hours after a setting change or a condenser cleaning. That is a recovery window for the unit, not for your food. Keep perishables in a working refrigerator or a cooler with ice meanwhile. Above 48°F in the refrigerator or 10°F in the freezer, call first. At 48°F and 10°F or below, do the checks and allow 24 hours; still warm after that, book a diagnosis. Call us too if the Vacuum Condenser message comes back."
       }
     },
     {
@@ -573,7 +577,7 @@
         <div class="article-meta" style="margin-bottom:16px;">
           <span class="meta-tag">Sub-Zero Repair</span>
           <span style="font-size:12px;color:#fff;">May 11, 2026</span>
-          <span style="font-size:12px;color:#fff;">12 min read</span>
+          <span style="font-size:12px;color:#fff;">18 min read</span>
           <span style="font-size:12px;color:#fff;">by Universal Appliances Repair Team</span>
         </div>
         <h1 style="font-size:38px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1.15;">Sub-Zero Refrigerator Not Cooling? Causes, Checks and Repair Costs in Orange County</h1>
@@ -589,7 +593,10 @@
     </div>
 
     <div class="callout-blue quick-answer">
-      <strong>Quick answer:</strong> Smoke or flames, a burning smell, sparks, a tripped breaker, or water on the floor or near the plug? Follow <a href="#safety-first">Safety first</a> before anything else.<br>Otherwise, food first: if the refrigerator is above 40°F, move perishables to a cooler with ice.<br>Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that. Under those limits, do the checks and allow 24 hours; still warm after 24 hours, book a diagnosis.<br>Common causes: settings, door seal, dirty condenser, airflow, defrost.<br>See <a href="#check-condenser">the cleaning steps and power rules in check 3</a>. Call Universal Appliances Repair: <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">request a repair online</a>.
+      <p><strong>Quick answer: safety first.</strong> Smoke or flames, a burning smell, sparks, a tripped breaker, or water on the floor or near the plug? Follow <a href="#safety-first">Safety first</a> before anything else.</p>
+      <p><strong>Otherwise, food first:</strong> if the refrigerator is above 40°F, move perishables to a cooler with ice. Throw out any that has been above 40°F for more than 2 hours, or if you can't tell how long (<a href="#protect-food">food rules</a>).</p>
+      <p><strong>Above 48°F in the refrigerator or 10°F in the freezer,</strong> move the food somewhere cold and <a href="tel:+19496295365">call now</a>.</p>
+      <p><strong>Then check</strong> the usual causes: settings, door seal, dirty condenser, airflow, defrost. At 48°F or below in the refrigerator and 10°F or below in the freezer, do the checks and allow 24 hours; still warm after 24 hours, book a diagnosis. Call Universal Appliances Repair: <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">request a repair online</a>.</p>
     </div>
 
     <div class="safety-box" id="safety-first">
@@ -601,7 +608,9 @@
         <li><strong>Water on the floor, or near the plug or cord:</strong> stay out of it and don't touch the refrigerator, plug or outlet; switch off the breaker only from a dry spot, then call us.</li>
         <li><strong>Built-in unit:</strong> do not pull it out.</li>
       </ul>
-      <p>Otherwise, check controls, door seal, shelves, temperatures and fan sounds with the power on.</p>
+      <p><strong>Power off, but no smoke, burning smell, sparks or water on the floor or near the plug or cord?</strong> The unit is not cooling. Open the doors only to move perishable food to a cooler with ice, apply the <a href="#protect-food">2-hour rule</a>, and call us.</p>
+      <p><strong>Smoke, burning smell, sparks or water on the floor or near the plug or cord?</strong> Leave the food where it is and don't touch the refrigerator until a technician or the fire department says it is safe. Then throw out perishables that were above 40°F for more than 2 hours, or if you can't tell.</p>
+      <p>If the unit has power and there are none of these signs, check controls, door seal, shelves, temperatures and fan sounds.</p>
       <p>See <a href="#check-condenser">the cleaning steps and power rules in check 3</a>.</p>
     </div>
 
@@ -613,6 +622,7 @@
         <li><a href="#protect-food">Protect the food first</a></li>
         <li><a href="#why-different">Why a Sub-Zero behaves differently</a></li>
         <li><a href="#causes">Causes, in the order to check them</a></li>
+        <li><a href="#check-condenser">Cleaning steps and power rules (check 3)</a></li>
         <li><a href="#diy-checks">Safe checks you can do today</a></li>
         <li><a href="#call-technician">When it needs a technician</a></li>
         <li><a href="#repair-costs">Repair costs in Orange County</a></li>
@@ -623,8 +633,10 @@
     <div class="article-body">
 
       <h2 id="protect-food">Protect the Food First</h2>
+      <p><strong>The 2-hour rule.</strong> Throw out perishable food that has been above 40°F for more than 2 hours, or for a time you can't tell. Do not taste it to decide. The 2-hour limit comes from <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during">USDA's emergency food chart</a> and <a href="https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage">FoodSafety.gov's power outage chart</a>. The <a href="https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely">FDA's food-storage guidance</a> allows up to 4 hours; this guide uses the stricter limit.</p>
       <p>If none of the Safety first signs above apply, put an appliance thermometer in both the refrigerator and the freezer before any other check. The setting on the unit is not the food temperature; it only shows what the unit is trying to hold. Refrigerated food should stay at 40°F or below, so move anything perishable to a working refrigerator or a cooler with ice while you sort this out. Frozen food: move it to a working freezer or a cooler with ice if you have one; if not, keep the freezer door closed and the items packed together.</p>
-      <p>The <a href="https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely">FDA's food-storage guidance</a> and <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during">USDA's emergency food chart</a> explain what to keep and what to discard when a refrigerator has been running warm. Perishables such as meat, milk and leftovers are the first to go; when in doubt, throw it out, and do not taste food to decide.</p>
+      <p>No appliance thermometer? Touch is a weak test: food that is a little too warm can still feel cool to the touch. If the food feels warm to the touch or the milk is no longer cold, treat it as above 40°F and move it to a cooler with ice now. If you can't tell how long it has been warm, throw it out. If you can't take a reading, call us before you clean anything.</p>
+      <p>Perishables such as meat, milk and leftovers are the first to go; when in doubt, throw it out.</p>
 
       <h2 id="why-different">Why a Sub-Zero Behaves Differently From a Regular Refrigerator</h2>
       <p>Three things make a Sub-Zero trickier to troubleshoot than the freestanding refrigerator you may have owned before.</p>
@@ -635,14 +647,16 @@
       <h2 id="causes">Causes, in the Order to Check Them</h2>
       <p>This is not a statistical ranking. It is the order we would work through them on a visit, easiest and cheapest to confirm first. Each one lists what you would notice, why it happens, and what to check.</p>
 
-      <p><strong>Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that.</strong> Under those limits, do the checks and allow 24 hours; still warm after 24 hours, book a diagnosis. Meanwhile, keep perishables cold in a cooler with ice or a working refrigerator.</p>
+      <p><strong>Smoke or flames, a burning smell, sparks, a tripped breaker, or water on the floor or near the plug or cord?</strong> Follow <a href="#safety-first">Safety first</a> before you touch the refrigerator.</p>
+
+      <p><strong>Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that.</strong> At 48°F or below in the refrigerator and 10°F or below in the freezer, do the checks and allow 24 hours; still warm after 24 hours, book a diagnosis. Meanwhile, keep perishables cold in a cooler with ice or a working refrigerator.</p>
 
       <div class="cause-card">
         <div class="cause-num">Check 1</div>
         <h3>Controls, modes and settings</h3>
         <p><strong>What you notice:</strong> one section is warm after a power blip, a cleaning, a service visit or a family member pressing buttons.</p>
         <p><strong>Why it happens:</strong> Sub-Zero lists several settings that can leave a unit looking broken when it is not. On electronic controls it recommends 38°F for the refrigerator; dial models are meant to sit between 4 and 6, where 1 is warmest and 10 is coldest. A dial number is a position, not a temperature. Showroom mode and Sabbath mode can also hold temperatures in unexpected ways, and a refrigerator section that has been switched off shows double dashes on the display.</p>
-        <p><strong>What to check:</strong> confirm the section is on, the setting matches the manual, and no special mode is active. Write down any message before you change anything. If you are under the limits above, allow the 24 hours Sub-Zero gives before judging the result.</p>
+        <p><strong>What to check:</strong> confirm the section is on, the setting matches the manual, and no special mode is active. Write down any message before you change anything. If you are at 48°F or below in the refrigerator and 10°F or below in the freezer, allow the 24 hours Sub-Zero gives before judging the result.</p>
       </div>
 
       <div class="cause-card">
@@ -661,12 +675,15 @@
         <p>Clean the condenser every 3 to 6 months or every 6 to 12 months, depending on the model; check the use and care guide, and clean more often if you have pets. Where the condenser sits also depends on the model.</p>
         <p><strong>What to check:</strong> if the condenser is due, follow the cleaning steps and power rules below, in order. Sub-Zero says a unit under six months old does not need cleaning yet, whichever interval applies. If it is the freezer that is warm, Sub-Zero's <a href="https://www.subzero-wolf.com/assistance/answers/sub-zero/common/warm-freezer-troubleshooting">freezer guide</a> asks whether the condenser was cleaned in the last three months. If you are unsure of the procedure for your series, stop and let a technician do it.</p>
         <h4 id="check-condenser">Cleaning steps and power rules</h4>
+        <p>If any <a href="#safety-first">Safety first</a> sign applies, follow that section and do not clean. <strong>Above 48°F in the refrigerator or 10°F in the freezer?</strong> Move the food somewhere cold and call before you clean; Sub-Zero says condenser cleaning is unlikely to fix that. Can't take a reading? Call us before you clean.</p>
         <ol>
-          <li>Stop first. Smoke or flames: get out and call 911. A burning smell or sparks: switch the breaker off only if that is safe, leave it off and call us; if they do not stop, or you cannot switch it off safely, get out and call 911. A breaker that tripped by itself: do not reset it, leave it off and call us. In each of these cases, do not clean.</li>
-          <li>Otherwise, look at the floor and the plug first. If the floor is wet or there is water near the plug or cord, stay out of it and don't touch the refrigerator, plug or outlet; switch off the breaker only from a dry spot, then call us. If it is dry, switch off the unit's breaker, check that its lights are off, and put on gloves before cleaning the condenser or reaching behind a grille. If you cannot tell which breaker it is, call us. Do not pull a built-in unit out of its cabinetry.</li>
+          <li><p><strong>Stop first.</strong> Smoke or flames: get out and call 911. A burning smell or sparks: switch the breaker off only if that is safe, leave it off and call us; if they do not stop, or you cannot switch it off safely, get out and call 911.</p><p><strong>A breaker that tripped by itself:</strong> do not reset it, leave it off, move perishable food somewhere cold and call us. In each of these cases, do not clean.</p></li>
+          <li><strong>Otherwise, look at the floor first,</strong> and at the plug if you can see it; don't pull the unit out to look. If the floor is wet or there is water near the plug or cord, stay out of it and don't touch the refrigerator, plug or outlet; switch off the breaker only from a dry spot, then call us.</li>
+          <li><strong>If it is dry,</strong> first open the door and check that the interior light or display is on. If the unit is already dark, do not open the grille; move perishable food to a cooler with ice and call us. If you do not know which breaker feeds it, do not open the grille; call us.</li>
+          <li><strong>Switch off its breaker.</strong> The light and display should go out as you switch it, so have someone watch if you can. On some models the light turns itself off when the door stays open, so a dark light alone does not prove the power is off. If the light or display is still on, or you can't tell, switch that breaker back on, do not open the grille, and call us. Close the door again. Then put on gloves before cleaning the condenser or reaching behind a grille. Do not pull a built-in unit out of its cabinetry.</li>
           <li>Pick your series on <a href="https://www.subzero-wolf.com/assistance/answers/sub-zero/common/clean-the-condenser">Sub-Zero's condenser-care page</a> and read its guide. With the breaker off, open or remove the grille or kickplate the way the guide shows. In general: vacuum along the fins with a soft brush, do not bend them, and use no chemicals.</li>
-          <li>Refit the cover and switch the breaker back on; if you also turned the unit off at its control, turn that back on. If the breaker trips, leave it off and call us.</li>
-          <li>Allow up to 24 hours for the temperature to recover. Meanwhile, keep perishables cold in a cooler with ice or a working refrigerator. Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that.</li>
+          <li>Refit the cover and switch the breaker back on; if you also turned the unit off at its control, turn that back on. Check that the light and display come back. If they don't, move perishable food to a cooler with ice and call us. If the breaker trips, leave it off, move perishable food somewhere cold and call us. If you see smoke or sparks or smell burning, follow <a href="#safety-first">Safety first</a>.</li>
+          <li>Allow up to 24 hours for the temperature to recover. If it goes above 48°F in the refrigerator or 10°F in the freezer, don't wait: call us. If it is still warm after 24 hours, <a href="../pages/contact.html">book a diagnosis</a>. Meanwhile, keep perishables cold in a cooler with ice or a working refrigerator.</li>
         </ol>
       </div>
 
@@ -683,7 +700,8 @@
         <h3>Frost or ice buildup and the defrost system</h3>
         <p><strong>What you notice:</strong> frost or ice on the back wall, ice around the drain, standing water at the bottom, or a section that cools for a few days after a manual thaw and then declines again.</p>
         <p><strong>Why it happens:</strong> Sub-Zero says <a href="https://www.subzero-wolf.com/assistance/answers/sub-zero/common/ice-or-frost-on-back-wall-of-refrigerator">ice on the back wall</a> can come from a faulty door gasket, air leaking into the unit, a clogged drain tube, or problems with air circulation or the sealed system. Independent repair references such as <a href="https://www.searspartsdirect.com/diy/article/why-your-freezer-works-but-the-fridge-doesnt">Sears PartsDirect's airflow guide</a> add the defrost system itself, including the defrost heater, as a common culprit: when it stops working, frost and ice build up on the evaporator coils until they block airflow and the section warms.</p>
-        <p><strong>What to check:</strong> deal with the door seal and condenser items above first, since air leaks and heat load both feed frost. For the condenser, follow <a href="#check-condenser">the cleaning steps and power rules in check 3</a>. If ice returns, Sub-Zero's guidance is that service is necessary to diagnose and repair it. Do not chip ice with tools; the coils behind it are delicate.</p>
+        <p><strong>Water pooled inside the cabinet or on the floor?</strong> Stop and call us; for water on the floor, follow <a href="#safety-first">Safety first</a>. A few drops or condensation on the gasket is a door-seal check.</p>
+        <p><strong>What to check:</strong> otherwise, deal with the door seal and condenser items above first, since air leaks and heat load both feed frost. For the condenser, follow <a href="#check-condenser">the cleaning steps and power rules in check 3</a>. If ice returns, Sub-Zero's guidance is that service is necessary to diagnose and repair it. Do not chip ice with tools; the coils behind it are delicate.</p>
       </div>
 
       <div class="cause-card">
@@ -699,20 +717,20 @@
         <h3>Temperature sensor, control board or sealed system</h3>
         <p><strong>What you notice:</strong> no cooling at all in one section, repeated error messages, a compressor that never seems to run, or one that runs constantly while the cabinet stays warm.</p>
         <p><strong>Why it happens:</strong> Sub-Zero names a malfunctioning temperature sensor or thermostat and a compressor, evaporator or condenser issue among the causes of a warm unit. A sensor that misreads, or a board that never calls for cooling, can leave healthy mechanical parts idle. The sealed system, which holds the refrigerant, is the least common culprit and the most expensive.</p>
-        <p><strong>What to check:</strong> Sub-Zero's compressor run-time page says there is no set time a compressor should run, and treats long run time as a concern when it comes with spoiled food, elevated temperatures or condensation. If you see those signs together, compare your temperatures with the limits above and book a diagnosis. If the condenser is due, see <a href="#check-condenser">the cleaning steps and power rules in check 3</a>. Refrigerant work is governed by Section 608 of the Clean Air Act, which restricts releasing refrigerant, so it is not a do-it-yourself job.</p>
+        <p><strong>What to check:</strong> Sub-Zero's compressor run-time page says there is no set time a compressor should run, and treats long run time as a concern when it comes with spoiled food, elevated temperatures or condensation. If you see those signs together, take both temperatures: above 48°F in the refrigerator or 10°F in the freezer, call first; otherwise book a diagnosis. If the condenser is due, see <a href="#check-condenser">the cleaning steps and power rules in check 3</a>. Refrigerant work is governed by Section 608 of the Clean Air Act, which restricts releasing refrigerant, so it is not a do-it-yourself job.</p>
       </div>
 
       <h2 id="diy-checks">Safe Checks You Can Do Today</h2>
-      <p><strong>Smoke, a burning smell, sparks or a tripped breaker?</strong> Follow <a href="#safety-first">Safety first</a>.</p>
+      <p><strong>Smoke or flames, a burning smell, sparks or a tripped breaker?</strong> Follow <a href="#safety-first">Safety first</a>.</p>
       <p><strong>Water on the floor or near the plug or cord?</strong> Stay out of it and don't touch the refrigerator, plug or outlet. Switch off the breaker only from a dry spot, then call us.</p>
       <p>This is the short version, in the order that saves the most time. The first checks need only a thermometer; cleaning the condenser needs a vacuum with a soft brush.</p>
       <ul>
+        <li><strong>Check the actual temperature.</strong> Use an appliance thermometer in both sections and note the time; the setting on the unit is not the food temperature. Above 48°F in the refrigerator or 10°F in the freezer, call first (see <a href="#protect-food">food rules</a>).</li>
         <li><strong>Read the display and the controls.</strong> Confirm each section is on, set per your manual, and not in showroom or Sabbath mode. Write down any message.</li>
-        <li><strong>Check the actual temperature.</strong> Use an appliance thermometer in both sections and note the time; the setting on the unit is not the food temperature. Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that.</li>
         <li><strong>Close the door properly.</strong> Remove anything blocking it, make sure it latches, and check the gasket for tears.</li>
         <li><strong>Open up the airflow.</strong> Thin out overfull shelves and pull items away from visible vents.</li>
         <li><strong>Clean the condenser if it is due:</strong> see <a href="#check-condenser">the cleaning steps and power rules in check 3</a>.</li>
-        <li><strong>Then give it time.</strong> Under those limits, do the checks and allow 24 hours; still warm after 24 hours, book a diagnosis. Meanwhile, keep perishables cold in a cooler with ice or a working refrigerator.</li>
+        <li><strong>Then give it time.</strong> At 48°F or below in the refrigerator and 10°F or below in the freezer, allow 24 hours; still warm after that, book a diagnosis.</li>
       </ul>
       <div class="callout">
         <strong>What not to do.</strong> Do not pry off panels, chip ice, or open anything that might be the sealed system. For the condenser, see <a href="#check-condenser">the cleaning steps and power rules in check 3</a>. A guess here can turn a simple fix into an expensive one.
@@ -720,10 +738,11 @@
       <p>Sub-Zero publishes its own steps in its <a href="https://www.subzero-wolf.com/assistance/answers/sub-zero/common/warm-refrigerator-or-freezer-troubleshooting">warm refrigerator or freezer troubleshooting guide</a>; keep it open next to your manual as you work through the list.</p>
 
       <h2 id="call-technician">When It Needs a Technician</h2>
-      <p>Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that. Under those limits, do the checks and allow 24 hours; still warm after 24 hours, book a diagnosis. Meanwhile, keep perishables cold in a cooler with ice or a working refrigerator.</p>
+      <p>Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that. At 48°F or below in the refrigerator and 10°F or below in the freezer, do the checks and allow 24 hours; still warm after 24 hours, book a diagnosis. Meanwhile, keep perishables cold in a cooler with ice or a working refrigerator.</p>
       <p>Call us for a diagnosis when any of the following is true:</p>
       <ul>
-        <li>there is a burning smell or sparks, the breaker tripped, or there is water on the floor or near the plug or cord (follow <a href="#safety-first">Safety first</a> before you call);</li>
+        <li>there is smoke or flames (get out and call 911 first), a burning smell or sparks, the breaker tripped, or there is water on the floor or near the plug or cord (follow <a href="#safety-first">Safety first</a> before you call);</li>
+        <li>the unit is completely dark (no light, no display), whether or not a breaker has tripped (move perishable food to a cooler with ice);</li>
         <li>the Vacuum Condenser message returns after cleaning;</li>
         <li>ice or frost keeps coming back, or you see water pooling inside;</li>
         <li>one section has no cooling at all, or you hear clicking, buzzing or no sound where you expect a running fan;</li>
@@ -801,10 +820,10 @@
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
-      <div class="faq-item"><h3>Why is my Sub-Zero refrigerator warm when the freezer is still cold?</h3><p>The freezer and refrigerator sections can fail separately, so a cold freezer only tells you the freezer side is working. Check that the refrigerator control is on and not showing double dashes, confirm the door closes fully, and look at the gasket. If those are fine, the usual suspects are airflow, a fan, the defrost system or a damper, and a technician has to test which one.</p></div>
+      <div class="faq-item"><h3>Why is my Sub-Zero refrigerator warm when the freezer is still cold?</h3><p>The freezer and refrigerator sections can fail separately, so a cold freezer only tells you the freezer side is working. Check that the refrigerator control is on and not showing double dashes, confirm the door closes fully, and look at the gasket. If those are fine, the usual suspects are airflow, a fan, the defrost system or a damper, and a technician has to test which one. If the refrigerator is above 40°F, move perishable food to a cooler with ice, and throw out any that has been above 40°F for more than 2 hours, or if you can't tell how long. Above 48°F, call now.</p></div>
       <div class="faq-item"><h3>Why is my Sub-Zero freezer not cold when the refrigerator is fine?</h3><p>Start with the freezer control, the door and the gasket, since a door left ajar can warm a freezer for hours. Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that. Frozen food: move it to a working freezer or a cooler with ice if you have one; if not, keep the freezer door closed and the items packed together.</p></div>
-      <div class="faq-item"><h3>How often should I clean the condenser on a Sub-Zero?</h3><p>Clean the condenser every 3 to 6 months or every 6 to 12 months, depending on the model; check the use and care guide, and clean more often if you have pets. Where the condenser sits also depends on the model.</p><p>Stop first. Smoke or flames: get out and call 911. A burning smell or sparks: switch the breaker off only if that is safe, leave it off and call us; if they do not stop, or you cannot switch it off safely, get out and call 911. A breaker that tripped by itself: do not reset it, leave it off and call us. In each of these cases, do not clean.</p><p>Otherwise, look at the floor and the plug first. If the floor is wet or there is water near the plug or cord, stay out of it and don't touch the refrigerator, plug or outlet; switch off the breaker only from a dry spot, then call us. If it is dry, switch off the unit's breaker, check that its lights are off, and put on gloves before cleaning the condenser or reaching behind a grille. If you cannot tell which breaker it is, call us. Do not pull a built-in unit out of its cabinetry.</p><p>Pick your series on <a href="https://www.subzero-wolf.com/assistance/answers/sub-zero/common/clean-the-condenser">Sub-Zero's condenser-care page</a> and read its guide. With the breaker off, open or remove the grille or kickplate the way the guide shows. In general: vacuum along the fins with a soft brush, do not bend them, and use no chemicals. Refit the cover and switch the breaker back on; if you also turned the unit off at its control, turn that back on. If the breaker trips, leave it off and call us. Allow up to 24 hours for the temperature to recover. Meanwhile, keep perishables cold in a cooler with ice or a working refrigerator. Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that. The same steps are in <a href="#check-condenser">check 3</a>.</p></div>
-      <div class="faq-item"><h3>How long should I wait for a Sub-Zero to cool down after I fix something?</h3><p>Sub-Zero says to allow up to 24 hours after a setting change or a condenser cleaning. That is a recovery window for the unit, not for your food. Keep perishables in a working refrigerator or a cooler meanwhile. Above 48°F in the refrigerator or 10°F in the freezer, move the food somewhere cold and call now; Sub-Zero says condenser cleaning is unlikely to fix that. Under those limits, do the checks and allow 24 hours; still warm after 24 hours, book a diagnosis. Call us too if the Vacuum Condenser message comes back.</p></div>
+      <div class="faq-item"><h3>How often should I clean the condenser on a Sub-Zero?</h3><p>Clean the condenser every 3 to 6 months or every 6 to 12 months, depending on the model; check the use and care guide, and clean more often if you have pets. Where the condenser sits also depends on the model.</p><p>If any <a href="#safety-first">Safety first</a> sign applies, deal with that first and do not clean. Above 48°F in the refrigerator or 10°F in the freezer? Call us before you clean. Can't take a reading? Call us before you clean. If the unit is already dark, do not open the grille; move perishable food to a cooler with ice and call us. Otherwise follow the full steps in <a href="#check-condenser">check 3</a> above before you start: they show how to confirm the power is off. If you can't tell, call us.</p></div>
+      <div class="faq-item"><h3>How long should I wait for a Sub-Zero to cool down after I fix something?</h3><p>Sub-Zero says to allow up to 24 hours after a setting change or a condenser cleaning. That is a recovery window for the unit, not for your food. Keep perishables in a working refrigerator or a cooler with ice meanwhile. Above 48°F in the refrigerator or 10°F in the freezer, call first. At 48°F and 10°F or below, do the checks and allow 24 hours; still warm after that, book a diagnosis. Call us too if the Vacuum Condenser message comes back.</p></div>
       <div class="faq-item"><h3>Does a Sub-Zero that is not cooling mean the compressor failed?</h3><p>Not usually. A failed compressor is one of the rarer causes, and a dirty condenser, a door seal problem, a fan or a defrost fault can all produce the same warm cabinet. A technician measures the system before anyone orders a compressor, which is the most expensive repair on the list.</p></div>
       <div class="faq-item"><h3>How much does it cost to fix a Sub-Zero that is not cooling in Orange County?</h3><p>Our diagnostic fee is $99, applied toward the repair if you proceed. Typical Orange County ranges run from $95 to $175 for a condenser coil cleaning and $250 to $450 for a door gasket, up to $1,200 to $2,400 for a compressor or sealed-system job. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</p></div>
       <div class="faq-item"><h3>What should I have ready when I book Sub-Zero service?</h3><p>Share the model number, any message on the display, when the cooling changed, and which sections are warm. Add thermometer readings if you have them, plus your city and any access restrictions with the cabinetry, so we can discuss the visit and confirm availability.</p></div>
