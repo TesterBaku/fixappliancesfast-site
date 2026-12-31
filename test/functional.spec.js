@@ -6056,6 +6056,7 @@ const BRAND_V2 = {
   issues: 'section[aria-labelledby="issues-title"]',
   costs: 'section[aria-labelledby="costs-title"]',
 };
+const FOLDED_ISSUE_HUBS = new Set(['sub-zero-appliance-repair-orange-county.html']);
 // The `div`s of the single `dl.v2-defs` in a v2 brand section. The section count guard is what keeps a
 // renamed id from turning every loop below into a vacuous pass over zero items.
 async function v2DefRows(page, sectionSel) {
@@ -6801,18 +6802,28 @@ for (const { brand, file } of BRAND_HUBS) {
 
     // ── Common issues section ─────────────────────────────────────────────────
     // The bold lead is the `dt`; the description is the `dd`.
+    // A hub with a folded list has one closed details per symptom in place of the dl rows.
+    const folded = FOLDED_ISSUE_HUBS.has(file);
+    const issueRows = async (page) => {
+      if (!folded) return v2DefRows(page, BRAND_V2.issues);
+      const sec = page.locator(BRAND_V2.issues);
+      await expect(sec, 'exactly one issues section').toHaveCount(1);
+      return sec.locator('details.v2-disc');
+    };
+
     test('issues grid has at least 6 items', async ({ page }) => {
-      const items = await (await v2DefRows(page, BRAND_V2.issues)).count();
+      const items = await (await issueRows(page)).count();
       expect(items).toBeGreaterThanOrEqual(6);
     });
 
     test('each issue item has a heading and description', async ({ page }) => {
-      const items = await (await v2DefRows(page, BRAND_V2.issues)).all();
+      const items = await (await issueRows(page)).all();
       expect(items.length, 'there are issue items to check').toBeGreaterThan(0);
       for (const item of items) {
-        const strong = await item.locator('dt').textContent();
+        if (folded) await expect(item).toHaveJSProperty('open', false);
+        const strong = await item.locator(folded ? '> summary' : 'dt').textContent();
         expect(strong.trim().length).toBeGreaterThan(0);
-        expect((await item.locator('dd').textContent()).trim().length).toBeGreaterThan(0);
+        expect((await item.locator(folded ? '> div' : 'dd').textContent()).trim().length).toBeGreaterThan(0);
       }
     });
 

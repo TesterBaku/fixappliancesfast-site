@@ -39,6 +39,18 @@
   <link rel="preload" as="image" type="image/webp" imagesrcset="../images/real/business/completed-repair-refrigerator-sub-zero-maintenance-coil-cleaning-newport-beach-480w.webp 480w, ../images/real/business/completed-repair-refrigerator-sub-zero-maintenance-coil-cleaning-newport-beach.webp 768w" imagesizes="(max-width:768px) 100vw, 440px" href="../images/real/business/completed-repair-refrigerator-sub-zero-maintenance-coil-cleaning-newport-beach.webp" fetchpriority="high">
 <link rel="stylesheet" href="../shared.css" />
 
+    <style>
+    .v2 .v2-checklist { max-width: 820px; }
+    .v2 .v2-checklist > h2 + p { margin-top: 12px; }
+    .v2 #safety-note { margin-top: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.45; }
+    .v2 #safety-note p + p { margin-top: 6px; }
+    .v2 .v2-checklist .v2-disc { margin-top: 0; border-bottom: 0; }
+    .v2 .v2-checklist #safety-note + .v2-disc { margin-top: 20px; }
+    .v2 .v2-checklist .v2-disc:last-of-type { border-bottom: 1px solid var(--line); }
+    .v2 .v2-checklist .v2-disc p + p { margin-top: 12px; }
+    .v2 .v2-checklist > .v2-disc + .v2-lead { margin-top: 20px; }
+    </style>
+
 
   <!-- SCHEMA: Service -->
   <script type="application/ld+json">
@@ -619,7 +631,6 @@
             <p>A maintenance visit on this built-in unit.</p>
             <div class="v2-job-links">
               <a class="v2-link" href="recent-repairs.html#job-refrigerator-sub-zero-maintenance-coil-cleaning-newport-beach" aria-label="See this repair: Sub-Zero Refrigerator Maintenance, Newport Beach, CA">See this <span class="nb">repair <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
-              <a class="v2-link" href="appliance-repair-newport-beach-ca.html" aria-label="Appliance repair in Newport Beach: Sub-Zero Refrigerator Maintenance">Appliance repair in Newport <span class="nb">Beach <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
               <a class="v2-link" href="sub-zero-appliance-repair-newport-beach-ca.html">Sub-Zero repair in Newport <span class="nb">Beach <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
             </div>
           </div>
@@ -671,22 +682,68 @@
 
   <section class="v2-sec v2-sec--ice" aria-labelledby="issues-title">
     <div class="v2-wrap">
-      <div class="v2-head">
+      <div class="v2-checklist">
         <h2 id="issues-title">Common <span class="nb">Sub-Zero</span> Problems and What to Check First</h2>
-        <p>Find what you are seeing. The checks come from Sub-Zero's own support pages, with our own safety precautions added. The food safety rule is from the FDA. <strong>Before any check:</strong> if a breaker has tripped by itself, leave it off, move perishable food somewhere cold and call us. For smoke, a burning smell, sparks or water on the floor, read the <a href="#safety-note">safety note</a> first.</p>
+        <p class="v2-lead">Find what you are seeing. The checks come from Sub-Zero's own support pages, with our own safety precautions added. The food safety rule is from the FDA. <strong>Before any check:</strong> if a breaker has tripped by itself, leave it off, move perishable food somewhere cold and call us. For smoke, a burning smell, sparks or water on the floor, read the <a href="#safety-note">safety note</a> first.</p>
+        <div class="v2-panel" id="safety-note">
+          <p><strong>Smoke or flames?</strong> Get out and call 911.</p>
+          <p><strong>Burning smell or sparks?</strong> Stop using the appliance and switch off its breaker if you can do that safely. If the smell or sparks stop, leave the breaker off and call us. If they don't, or you can't switch off the breaker safely, get out and call 911.</p>
+          <p><strong>Breaker tripped by itself?</strong> Leave it off and call us.</p>
+          <p><strong>Water on the floor?</strong> If it is near a plug, outlet or cord, stay out of it and touch nothing there. Switch the breaker off only if you can reach it from a dry spot, then call us.</p>
+          <p><strong>Refrigerant:</strong> leave it to a technician; never open the sealed system yourself.</p>
+        </div>
+        <details class="v2-disc">
+          <summary>"Vacuum Condenser" or "Service" is flashing</summary>
+          <div>
+            <p>Sub-Zero says this message appears when the unit is not running efficiently or is too warm. If the temperatures are already high, move the food somewhere cold and call us. If both are near normal, find the condenser first; if you are not sure where it is, leave the power on and call us.</p>
+            <p>On a dry floor, switch off the unit's breaker, put on gloves and clean the dust off the condenser with a vacuum and a soft brush. The fins are sharp and bend easily. Then switch the breaker back on. If it trips, leave it off, move the food somewhere cold and call us.</p>
+            <p>Call us too if the temperature has not recovered within 24 hours or the message comes back. How often depends on the model: Sub-Zero's guides run from every 3 to 6 months to every 6 to 12, so check your use and care guide, and clean more often with pets.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>Refrigerator warm, freezer fine (or the reverse)</summary>
+          <div>
+            <p>Sub-Zero lists a fan, a temperature sensor, the door seal, and the compressor, evaporator or condenser as possible causes. Check that the settings are 38°F for the refrigerator and 0°F for the freezer, the door closes fully and the gasket is not torn, then allow 24 hours. Move perishable food somewhere cold while you wait. Throw out perishable food that has been above 40°F for 2 hours or more, or if you are not sure how long. If the food is already warm or the section stays warm, call us and say which one.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>No ice</summary>
+          <div>
+            <p>On Classic built-ins, Sub-Zero's checks are: the ice maker is switched on, the freezer reads 5°F or colder, the water supply is on, and the shut-off arm is down. Allow 24 hours. A frozen or blocked fill tube also stops ice. If there is still none, the ice maker or its water valve needs testing.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>Water on the floor, or ice on the freezer floor</summary>
+          <div>
+            <p>Sub-Zero points to a clogged drain: food debris, standing water or ice in the drain trough or tube, or a frozen freezer drain tube. If the water is near any plug, outlet or cord, stay out of it and call us. If it is not, close the refrigerator's water valve if you can reach it, wipe up the water and call us. Let any ice melt; never chip it with a sharp tool. On our San&nbsp;Clemente job above, cleaning the drain line fixed the leak. Frost that keeps returning can also mean a failed defrost element, which needs a technician.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>Door will not close or seal, or frost on the back wall</summary>
+          <div>
+            <p>Sub-Zero's list: something inside blocking the door, a shelf or drawer out of place, a torn gasket, or a damaged hinge. A poor seal lets air in, which is one cause of frost on the back wall. Move what is in the way and look over the gasket and hinges. A torn gasket, a cracked hinge or a missing hinge screw needs a service visit.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>New or loud noise: condenser fan or an inside fan</summary>
+          <div>
+            <p>Sub-Zero's test is to open all the doors. If the noise stops, a fan inside is the likely source; check that no food packaging is pushed against it. If the noise carries on, the cause is elsewhere, and the condenser fan and compressor are among the parts we check.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>Blank display or dead controls</summary>
+          <div>
+            <p>Burning smell, sparks or water near the unit? Don't try these checks; read the <a href="#safety-note">safety note</a>. Otherwise, Sub-Zero's checks: confirm the unit is not in Sabbath mode, then look at its breaker. If it has tripped by itself, leave it off and call us. If not, switch the breaker off for 10 seconds and back on once. If it trips, leave it off and call us. If the display stays blank, move perishable food somewhere cold and call us: the control board and its wiring need diagnosis.</p>
+          </div>
+        </details>
+        <details class="v2-disc">
+          <summary>Still warm after these checks</summary>
+          <div>
+            <p>The fault may be in the sealed system: the compressor, the evaporator, or a refrigerant leak. It is the most expensive repair in our cost table, so we test before recommending it and give you a written quote. Our jobs above include an evaporator leak in Palm&nbsp;Springs. If your unit may still be under Sub-Zero's warranty, contact Sub-Zero first.</p>
+          </div>
+        </details>
+        <p class="v2-lead">Still not working? Call <a class="v2-tel" href="tel:+19496295365">(949)&nbsp;629-5365</a>.</p>
       </div>
-      <dl class="v2-defs">
-        <div><dt>"Vacuum Condenser" or "Service" is flashing</dt><dd>Sub-Zero says this message appears when the unit is not running efficiently or is too warm. If the temperatures are already high, move the food somewhere cold and call us. If both are near normal, find the condenser first; if you are not sure where it is, leave the power on and call us.<br><br>On a dry floor, switch off the unit's breaker, put on gloves and clean the dust off the condenser with a vacuum and a soft brush. The fins are sharp and bend easily. Then switch the breaker back on. If it trips, leave it off, move the food somewhere cold and call us.<br><br>Call us too if the temperature has not recovered within 24 hours or the message comes back. Sub-Zero advises cleaning it every 6 to 12 months, more often with pets.</dd></div>
-        <div><dt>Refrigerator warm, freezer fine (or the reverse)</dt><dd>Sub-Zero lists a fan, a temperature sensor, the door seal, and the compressor, evaporator or condenser as possible causes. Check that the settings are 38°F for the refrigerator and 0°F for the freezer, the door closes fully and the gasket is not torn, then allow 24 hours. Move perishable food somewhere cold while you wait. Throw out perishable food that has been above 40°F for 2 hours or more, or if you are not sure how long. If the food is already warm or the section stays warm, call us and say which one.</dd></div>
-        <div><dt>No ice</dt><dd>On Classic built-ins, Sub-Zero's checks are: the ice maker is switched on, the freezer reads 5°F or colder, the water supply is on, and the shut-off arm is down. Allow 24 hours. A frozen or blocked fill tube also stops ice. If there is still none, the ice maker or its water valve needs testing.</dd></div>
-        <div><dt>Water on the floor, or ice on the freezer floor</dt><dd>Sub-Zero points to a clogged drain: food debris, standing water or ice in the drain trough or tube, or a frozen freezer drain tube. If the water is near any plug, outlet or cord, stay out of it and call us. If it is not, close the refrigerator's water valve if you can reach it, wipe up the water and call us. Let any ice melt; never chip it with a sharp tool. On our San&nbsp;Clemente job above, cleaning the drain line fixed the leak. Frost that keeps returning can also mean a failed defrost element, which needs a technician.</dd></div>
-        <div><dt>Door will not close or seal, or frost on the back wall</dt><dd>Sub-Zero's list: something inside blocking the door, a shelf or drawer out of place, a torn gasket, or a damaged hinge. A poor seal lets air in, which is one cause of frost on the back wall. Move what is in the way and look over the gasket and hinges. A torn gasket, a cracked hinge or a missing hinge screw needs a service visit.</dd></div>
-        <div><dt>New or loud noise: condenser fan or an inside fan</dt><dd>Sub-Zero's test is to open all the doors. If the noise stops, a fan inside is the likely source; check that no food packaging is pushed against it. If the noise carries on, the cause is elsewhere, and the condenser fan and compressor are among the parts we check.</dd></div>
-        <div><dt>Blank display or dead controls</dt><dd>Burning smell, sparks or water near the unit? Don't try these checks; read the <a href="#safety-note">safety note</a>. Otherwise, Sub-Zero's checks: confirm the unit is not in Sabbath mode, then look at its breaker. If it has tripped by itself, leave it off and call us. If not, switch the breaker off for 10 seconds and back on once. If it trips, leave it off and call us. If the display stays blank, move perishable food somewhere cold and call us: the control board and its wiring need diagnosis.</dd></div>
-        <div><dt>Still warm after these checks</dt><dd>The fault may be in the sealed system: the compressor, the evaporator, or a refrigerant leak. It is the most expensive repair in our cost table, so we test before recommending it and give you a written quote. Our jobs above include an evaporator leak in Palm&nbsp;Springs. If your unit may still be under Sub-Zero's warranty, contact Sub-Zero first.</dd></div>
-      </dl>
-      <p class="v2-panel" id="safety-note"><strong>Smoke or flames?</strong> Get out and call 911.<br><strong style="display:inline-block;margin-top:8px;">Burning smell or sparks?</strong> Stop using the appliance and switch off its breaker if you can do that safely. If the smell or sparks stop, leave the breaker off and call us. If they don't, or you can't switch off the breaker safely, get out and call 911.<br><strong style="display:inline-block;margin-top:8px;">Breaker tripped by itself?</strong> Leave it off and call us.<br><strong style="display:inline-block;margin-top:8px;">Water on the floor?</strong> If it is near a plug, outlet or cord, stay out of it and touch nothing there. Switch the breaker off only if you can reach it from a dry spot, then call us.<br><strong style="display:inline-block;margin-top:8px;">Refrigerant:</strong> leave it to a technician; never open the sealed system yourself.</p>
-      <p style="margin-top:16px;">Still not working? Call <a class="v2-tel" href="tel:+19496295365">(949)&nbsp;629-5365</a>.</p>
     </div>
   </section>
 
