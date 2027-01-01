@@ -52,13 +52,13 @@
       function openMenu() {
         clearTimeout(timer);
         // The close delay below outlives a pointer move to a neighbouring toggle, so
-        // close any other open menu now rather than letting two overlap. If that menu
-        // holds keyboard focus, drop the focus first so it never sits on a hidden link.
-        // (Not inside closeMenu: Escape closes then refocuses the toggle, and a blur
-        // there would make that refocus reopen the menu.)
+        // close any other open menu now rather than letting two overlap. If keyboard focus
+        // is on a link in that menu, move it to the menu's own toggle first, so it neither
+        // sits on a hidden link nor falls back to the top of the page. Same order as Escape
+        // below: focusing the toggle opens its menu, and the close after it hides it.
         closers.forEach(function (c) {
           if (c.dd === dd) return;
-          if (c.dd.contains(document.activeElement)) document.activeElement.blur();
+          if (c.dd.contains(document.activeElement) && document.activeElement !== c.toggle) c.toggle.focus();
           c.close();
         });
         menu.style.display = 'block';
