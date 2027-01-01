@@ -1068,7 +1068,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .art-crumb-now { color: var(--ink); }
 .v2 .art-hero h1 { font-size: clamp(32px, 4.2vw, 50px); }
 .v2 .art-hero h1 span { display: block; margin-top: 12px; color: var(--muted); font-size: clamp(18px, 1.9vw, 22px); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
-.v2 .art-by { margin-top: 14px; color: var(--muted); font-size: 14px; }
+.v2 .art-by { margin-top: 20px; color: var(--muted); font-size: 14px; } /* under the picker, so the picker sits higher on phones */
 .v2 .art-hero .v2-hero-photo { min-height: 300px; }
 .v2 .art-start { background: var(--ice); padding: 0 var(--gut) clamp(28px, 3.6vw, 44px); }
 /* Alert strip: the urgent line first, sized to its own text, then the rest after a divider. Stacks on phones. */
@@ -1155,18 +1155,18 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .v2 .art-sec .art-jump { display: flex; gap: 8px; }
 }
 @media (max-width: 768px) {
-  .v2 .art-hero { padding-bottom: 14px; }
+  .v2 .art-hero { padding-bottom: 8px; }
   .v2 .art-hero h1 { font-size: 28px; }
   .v2 .art-hero h1 span { margin-top: 6px; font-size: 16px; }
   .v2 .art-hero .v2-hero-photo, .v2 .art-hero .v2-hero-cta { display: none; } /* the bottom bar has both buttons */
   .v2 .art-hero .v2-hero-lead { margin-top: 10px; font-size: 16px; line-height: 1.5; }
-  .v2 .art-by { margin-top: 10px; font-size: 13px; line-height: 1.4; }
+  .v2 .art-by { margin-top: 16px; font-size: 13px; line-height: 1.5; }
   .v2 .art-stop { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding: 12px 14px; background-position: 13px 12px; background-size: 22px; font-size: 14px; line-height: 1.45; }
   .v2 .art-stop > :first-child { max-width: none; padding-left: 30px; font-size: 16px; }
   .v2 .art-stop > :last-child { margin-left: 0; padding-left: 0; border-left: 0; }
-  .v2 .art-pick { margin-top: 16px; }
+  .v2 .art-pick { margin-top: 14px; }
   .v2 .art-pick h2 { font-size: 20px; }
-  .v2 .art-pick ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .v2 .art-pick ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .v2 .art-pick li a { min-height: 52px; padding: 6px 12px; font-size: 15px; line-height: 1.25; }
   .v2 .art-note { font-size: 14px; }
   .v2 .art-sec { padding: 32px 0; }
@@ -1175,6 +1175,8 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .v2 .art-fee { gap: 16px; padding: 18px; }
   .v2 .art-src { line-height: 2; }
   .v2 .art-links:not(.art-jump) a { width: 100%; }
+  .v2 .art-sec .art-jump { gap: 6px; }
+  .v2 .art-jump a { padding: 8px 11px; }
 }
 @media print { .v2 .art-side, .v2 .art-pick { display: none; } }
 /* Gas guides: full-width gas warning, four-way picker, "don't start if" box, steps numbered across groups, photo pair */
