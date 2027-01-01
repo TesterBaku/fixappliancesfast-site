@@ -169,6 +169,9 @@
     .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
     .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
     .faq-item.open .faq-a { display: block; }
+    /* If site.js doesn't run, no answer can be opened, so show them all after 3 seconds. Same rule as in shared.css. */
+    .faq-item:not(.open, [data-ready]) > button.faq-q + .faq-a { display: block; max-height: 0; margin-top: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; visibility: hidden; animation: faq-without-script 1ms 3s forwards; }
+    @keyframes faq-without-script { to { max-height: none; padding-bottom: 18px; visibility: visible; } }
     .faq-item.open .faq-icon { transform: rotate(45deg); }
     .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
     @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
