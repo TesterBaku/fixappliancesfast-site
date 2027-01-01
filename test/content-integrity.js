@@ -1101,6 +1101,15 @@ if (run('tel-target')) {
   const E164_US = /^tel:\+1[0-9]{10}$/;
   // Gas guides link the gas company's emergency line (SoCalGas), which is not a number for the business.
   const EMERGENCY_TEL = new Set(['tel:+18004272200']);
+  // Recall notices link the maker's recall line. Each number is allowed only on the page that lists that recall.
+  const RECALL_TEL = new Map([
+    ['tel:+18666436408', 'articles/article-wolf-oven-not-heating-orange-county.html'],
+    ['tel:+18002007820', 'articles/article-wolf-oven-not-heating-orange-county.html'],
+    ['tel:+18779292581', 'articles/article-viking-oven-not-heating-orange-county.html'],
+    ['tel:+18885662512', 'articles/article-viking-oven-not-heating-orange-county.html'],
+  ]);
+  const isRecallLine = (target, files) =>
+    RECALL_TEL.has(target) && files.every(f => f.replace(/\\/g, '/') === RECALL_TEL.get(target));
   const byTarget = new Map();   // target href -> [file, ...]
   let total = 0;
 
@@ -1139,7 +1148,7 @@ if (run('tel-target')) {
   //     The most-used value is treated as canonical purely to make the message
   //     actionable; both sides are reported.
   const wellFormed = [...byTarget.entries()]
-    .filter(([t]) => E164_US.test(t) && !EMERGENCY_TEL.has(t))
+    .filter(([t, files]) => E164_US.test(t) && !EMERGENCY_TEL.has(t) && !isRecallLine(t, files))
     .sort((a, b) => b[1].length - a[1].length);
 
   if (wellFormed.length > 1) {
