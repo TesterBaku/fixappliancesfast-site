@@ -2,7 +2,17 @@ Gas and electric ovens.
 
 The red stop line under every heading the picker jumps to. On a gas oven that lights with a spark, set sparks="sparks anywhere but the igniter".
 <!-- part stop -->
-{{> gas/stop}}<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, {{sparks|sparks}}, or heating by itself?</strong> If you might be smelling gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.
+{{> gas/stop}}{{> oven/stop-rest}}
+<!-- /part -->
+
+The same under a heading about a gas oven that doesn't light.
+<!-- part stop-unlit -->
+<strong>Smell, hear or suspect gas?</strong> If you've just tried a gas oven and it isn't lit, turn it off. Then leave and touch nothing else: no switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.{{> oven/stop-rest}}
+<!-- /part -->
+
+What both stop lines end with.
+<!-- part stop-rest -->
+<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, {{sparks|sparks}}, or heating by itself?</strong> If you might be smelling gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.
 <!-- /part -->
 
 Both go above any step that sets, restarts or tries the oven.
@@ -26,6 +36,16 @@ Don't touch it. Leave the oven off, switch off its breaker if that's safe, and c
 After "try bake once".
 <!-- part trying -->
 Any sign of gas, smoke, sparks or a burning smell while you try it? Go by the red box above.
+<!-- /part -->
+
+The same where the oven may be a gas one.
+<!-- part trying-gas -->
+Any sign of gas while you try it? If it's a gas oven, turn it off. Then leave. Touch nothing else, and call your gas company or 911 from outside. Smoke, sparks or a burning smell? Go by the red box above.
+<!-- /part -->
+
+In a FAQ answer about a gas oven that doesn't light. Carry on with "If not, ...".
+<!-- part if-leak-unlit -->
+If you smell gas, hear hissing or suspect a leak, turn a gas oven off if you've just tried it, then leave. Touch nothing else (no switch, phone or flame), and call your gas company or 911 from outside.
 <!-- /part -->
 
 <!-- part not-warm -->

@@ -2,12 +2,22 @@ Gas burners and cooktops. Set call="us" or call="a technician" on the guide line
 
 The red stop line under every heading the picker jumps to.
 <!-- part stop -->
-{{> gas/stop}}<br><strong>Smoke, or fire outside the burner?</strong> Get out and call 911.<br><strong>Electrical burning smell, or sparks away from the burner?</strong> If you might be smelling gas, leave. If not, turn off the knob and, if safe, the breaker. Leave both off and call {{call}}. If it doesn't stop, or you can't do this safely, get out and call 911.
+{{> gas/stop}}{{> cooktop/stop-rest}}
+<!-- /part -->
+
+The same under a heading about a burner that doesn't light, makes no click or goes out.
+<!-- part stop-unlit -->
+{{> gas/stop-unlit}}{{> cooktop/stop-rest}}
+<!-- /part -->
+
+What both stop lines end with.
+<!-- part stop-rest -->
+<br><strong>Smoke, or fire outside the burner?</strong> Get out and call 911.<br><strong>Electrical burning smell, or sparks away from the burner?</strong> If you might be smelling gas, leave. If not, turn off the knob and, if safe, the breaker. Leave both off and call {{call}}. If it doesn't stop, or you can't do this safely, get out and call 911.
 <!-- /part -->
 
 First item of "Don't start if". A guide with a pilot section puts "pilot-stop" right after it.
 <!-- part dont-start-gas -->
-<li><strong>You smell gas, hear hissing or suspect a leak.</strong> You can miss the smell, so any sign counts. Touch nothing (no knob, switch, phone or flame). Leave the home and call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911 from outside.</li>
+<li><strong>You smell gas, hear hissing or suspect a leak.</strong> You can miss the smell, so any sign counts. If you've just tried a burner and it isn't lit, turn its knob to Off. Then leave, touch nothing else (no switch, phone or flame), and call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911 from outside.</li>
 <!-- /part -->
 
 Needs a section with the id pilot-out that uses gas/pilot-out.
@@ -53,7 +63,7 @@ Let its drying step take a whole night, with the power still off.
 
 First row of the "What happened?" table.
 <!-- part result-danger -->
-<tr><td role="rowheader">Smoke, fire outside the burner, an electrical burning smell, or sparks away from the burner tip</td><td>With smoke or fire, get out and call 911. If you might be smelling gas, touch nothing, leave, and call your gas company or 911 from outside. With only an electrical smell or sparks, turn the knob to Off and switch off the breaker if that's safe. If it doesn't stop, or you can't reach the breaker safely, get out and call 911. If it stops, leave both off and call {{call}}.</td></tr>
+<tr><td role="rowheader">Smoke, fire outside the burner, an electrical burning smell, or sparks away from the burner tip</td><td>With smoke or fire, get out and call 911. If you might be smelling gas, turn the knob to Off if the burner isn't lit, then leave. Touch nothing else, and call your gas company or 911 from outside. With only an electrical smell or sparks, turn the knob to Off and switch off the breaker if that's safe. If it doesn't stop, or you can't reach the breaker safely, get out and call 911. If it stops, leave both off and call {{call}}.</td></tr>
 <!-- /part -->
 
 The row for a burner that works again.
@@ -80,12 +90,12 @@ If the cap doesn't lift off by hand, don't force or unscrew it. Leave it on and 
 
 For a guide that covers any brand: the row for a lock, after gas/if-leak.
 <!-- part lock -->
-If not, leave the knobs at Off and check what your guide says the lock covers. On most GE gas ranges made since summer 2013, it covers only the oven. Unless your guide says that it covers the burners, call {{call}}. Call one too if you have already tried a burner with the lock off. Otherwise unlock it as your guide shows, with every knob at Off. Then try one burner, once only. If it doesn't click, or doesn't light within a few seconds: with any sign of gas, touch nothing and leave. With none, turn the knob to Off straight away, leave it off and call {{call}}.
+If not, leave the knobs at Off and check what your guide says the lock covers. On most GE gas ranges made since summer 2013, it covers only the oven. Unless your guide says that it covers the burners, call {{call}}. Call one too if you have already tried a burner with the lock off. Otherwise unlock it as your guide shows, with every knob at Off. Then try one burner, once only. If it doesn't click, or doesn't light within a few seconds: with any sign of gas, turn that knob to Off, then leave. Touch nothing else, and call your gas company or 911 from outside. With none, turn the knob to Off straight away, leave it off and call {{call}}.
 <!-- /part -->
 
 The same for igniters that run on a battery.
 <!-- part new-battery -->
-If not, keep every knob at Off and change the battery as your guide shows. If you can't find it, call {{call}}. With the new battery in, try one burner, once only. If it doesn't click, or doesn't light within a few seconds: with any sign of gas, touch nothing and leave. With none, turn the knob to Off straight away, leave it off and call {{call}}.
+If not, keep every knob at Off and change the battery as your guide shows. If you can't find it, call {{call}}. With the new battery in, try one burner, once only. If it doesn't click, or doesn't light within a few seconds: with any sign of gas, turn that knob to Off, then leave. Touch nothing else, and call your gas company or 911 from outside. With none, turn the knob to Off straight away, leave it off and call {{call}}.
 <!-- /part -->
 
 A lit burner that keeps clicking, for a guide that covers any brand. A brand guide goes by its maker.

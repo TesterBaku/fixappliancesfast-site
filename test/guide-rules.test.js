@@ -27,6 +27,7 @@ const CASES = {
   'gas-leak-row': ['cooktop', page(`<p>${gasStop}</p>${row('Locked', 'Unlock it as your guide shows.')}`), page(row('Locked', `${leak} If not, unlock it as your guide shows.`))],
   'gas-not-only-smell': ['cooktop', page('<p>If you don\'t smell gas, go on.</p>'), page(`<p>${part('gas/before-power')}</p>`)],
   'gas-both-outcomes': ['cooktop', page(`<p>${gasStop} Try the burner once. If it doesn't light, turn the knob to Off.</p>`), page(`<p>${gasStop} Try the burner once. ${part('gas/did-not-light')}</p>`)],
+  'gas-unlit-knob': ['cooktop', page(`<p>${gasStop} It clicks without lighting.</p>`), page(`<p>${part('cooktop/stop-unlit')} It clicks without lighting.</p>`)],
   'gas-one-try': ['cooktop', page(`<p>${gasStop} Try the burner.</p>`), page(`<p>${gasStop} Try the burner once. ${part('gas/did-not-light')}</p>`)],
   'gas-lit-clicks': ['cooktop', page(row('One lit burner keeps clicking', `${leak} If not, follow the checklist once.`)), page(row('One lit burner keeps clicking', `${leak} If not, turn the knob to Off, leave it off and call us.`))],
   'gas-lock': ['cooktop', page(row('Locked', `${leak} If not, unlock it as your guide shows.`)), page(row('Locked', `${leak} ${part('cooktop/lock')}`))],

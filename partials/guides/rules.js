@@ -56,6 +56,7 @@ const MOVE_FOOD = /\b(?:move|put|protect|pack)\b[^.?!]*\b(?:food|meat|milk|lefto
 const DISCARD = /above 40°F for more than 2 hours/i;
 
 const KNOB = /\b(?:turn (?:the|that|every|each|its|all) knobs?|turn (?:it|them) to (?:off|hi|lite)|push (?:and turn )?(?:the|its) knob|try (?:the|one|a) burner|restore the power|unlock it|change the battery|lift off the grate|wipe the (?:tip|cap)|brush the|blot|clear a blocked|follow it once|cut the power|switch (?:the power|its breaker|off the breaker))/i;
+const UNLIT = /\b(?:won't|doesn't|didn't|hasn't|without|stops?) (?:light|lit|lighting)\b|\bno (?:click|spark)\b|\btry (?:the|one|a) burner\b/i;
 const TRY_BURNER = /\btry (?:the|one|a|that) burner\b|\btry it once\b/i;
 const TRY_OVEN = /\b(?:try bake|set bake again|then try (?:it|the oven)|switch the breaker off for|one restart|press CANCEL|hold (?:the lock|CANCEL)|start it again)\b/i;
 
@@ -70,7 +71,7 @@ module.exports = [
     sources: [SOCALGAS, SOCALGAS_SIGNS],
     step: new RegExp(`${KNOB.source}|${TRY_OVEN.source}|turn (?:it|the oven) off|allow a few hours`, 'i'),
     exceptUnits: /\bbake element (?:is|broken)\b|\bfailed element\b/i,
-    skip: /\b(?:don't|never|says|a technician's|instead of|cuts the power|because (?:the|every))\b/i,
+    skip: /\b(?:just tried|burner isn't lit|it's a gas oven|don't|never|says|a technician's|instead of|cuts the power|because (?:the|every))\b/i,
     before: LEAK,
   },
   {
@@ -98,12 +99,24 @@ module.exports = [
   {
     id: 'gas-both-outcomes',
     groups: ['cooktop'],
-    says: 'A failed test has two outcomes, and gas comes first: with any sign of gas, don\'t touch the knob, leave. With none, knob to Off.',
+    says: 'A failed test has two outcomes, and gas comes first: with any sign of gas, that knob to Off, then leave. With none, knob to Off and no second try.',
     when: 'Every step that tries a burner.',
     parts: ['gas/did-not-light'],
     sources: [SOCALGAS],
     own: true,
     never: /(?:doesn't|hasn't|didn't)(?: light| lit| catch| caught)?(?: within a few seconds| after \d+ seconds)?,? (?:turn (?:it|the knob) (?:back )?to off)/i,
+  },
+  {
+    id: 'gas-unlit-knob',
+    groups: ['cooktop'],
+    says: 'A burner that was just tried, isn\'t lit and smells of gas: turn that knob to Off, then leave and touch nothing else. It stops the gas that the reader has just let out. With nothing just turned on, no knob is touched.',
+    when: 'Every section, row and answer about a burner that doesn\'t light, and every step that tries one.',
+    parts: ['gas/stop-unlit', 'gas/if-leak-unlit', 'gas/any-sign-unlit', 'gas/any-sign-tried', 'gas/any-point-tried', 'gas/did-not-light', 'oven/stop-unlit', 'oven/trying-gas', 'oven/if-leak-unlit'],
+    sources: [SOCALGAS],
+    own: true,
+    step: UNLIT,
+    skip: /\b(?:can't|says?|oven)\b/i,
+    inUnit: { 'that knob to Off, then leave': /knob to Off[^.]{0,60}[.,] then leave/i },
   },
   {
     id: 'gas-one-try',
@@ -158,7 +171,7 @@ module.exports = [
     own: true,
     onlyUnits: /pilot[^.]*(?:gone|goes|went) out/i,
     step: /\b(?:turn (?:the|that|every|each|its|all) knobs?|turn (?:it|the gas oven) off|try (?:the|one|a) burner)\b/i,
-    skip: /\b(?:don't|never|when you turn)\b/i,
+    skip: /\b(?:just tried|burner isn't lit|it's a gas oven|don't|never|when you turn)\b/i,
     before: { 'the pilot rule': /pilot[\s\S]{0,40}(?:gone|goes|went) out[\s\S]{0,300}(?:gas leak|call your gas company)/i },
   },
   {
