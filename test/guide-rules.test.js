@@ -36,6 +36,7 @@ const CASES = {
   'gas-can-flow': ['cooktop', page('<p>Here gas keeps flowing.</p>'), page('<p>Here gas can keep flowing.</p>')],
   'gas-rule-in-words': ['cooktop', page(row('No click', 'Any sign of gas? Leave as above.')), page(row('No click', part('gas/any-sign')))],
   'gas-yellow-flame': ['cooktop', page(row('Mostly yellow', 'The checklist')), page(row('Mostly yellow', 'Turn it off and call us.'))],
+  'gas-yellow-co': ['cooktop', page(row('Mostly yellow', 'Turn it off and call us.')), page(row('Mostly yellow', `${part('cooktop/yellow-flame')} Turn it off and call us.`))],
   'gas-yellow-first': ['cooktop', page('<p>Follow the burner checklist. Call us if the flame is mostly yellow.</p>'), page('<p>Is the flame mostly yellow? Turn it off and call us. Otherwise, follow the burner checklist.</p>')],
   'gas-finish': ['cooktop', page(row('Steady blue', 'You\'re done.')), page(row('Steady blue', part('cooktop/done')))],
   'gas-wet-controls': ['cooktop', page('<p>If water ran in behind a knob, let it dry.</p>'), page(`<p>${part('cooktop/dry')}</p>`)],
@@ -85,6 +86,12 @@ test('a copy outside its part lines, or nearly the same as a part, is reported',
   assert.equal(found(`<p>${part('cooling/discard')}</p>`), 1);
   assert.equal(found('<p>Throw out perishable food that has been above 40°F for more than 3 hours, or if you can\'t tell how long.</p>'), 1);
   assert.equal(found('<p><!-- own -->Throw out perishable food that was above 40°F for more than 2 hours, or if you can\'t tell.<!-- /own --></p>'), 0);
+});
+
+test('gas-pilot covers an oven too', () => {
+  const pilot = part('oven/pilot-out');
+  assert.ok(hits('oven', page(`<p>${part('oven/stop')}</p><p>Turn it off and call us.</p><p>${pilot}</p>`)).includes('gas-pilot'));
+  assert.ok(!hits('oven', page(`<p>${part('oven/stop')}</p><p>${pilot}</p><p>Turn it off and call us.</p>`)).includes('gas-pilot'));
 });
 
 test('a list or a table that a screen reader would lose is reported', () => {
