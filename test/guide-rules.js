@@ -88,6 +88,11 @@ function checkRules(rel, html, group, appliance) {
       let above = '';
       for (const block of unit.blocks) {
         if (rule.onlyRows && !block.row) { above += block.text + '\n'; continue; }
+        if (rule.neverIn) {
+          const bad = block.text.match(rule.neverIn);
+          if (bad) say(rule, unit, block.line, 'an order that the rule bars', bad[0]);
+          continue;
+        }
         let inBlock = '';
         for (const sentence of rule.row && block.row ? [block.text] : sentences(rule.notLinks ? block.plain : block.text)) {
           if (rule.never) {

@@ -18,6 +18,7 @@
  *   onlyRows  the rule is for table rows alone
  *   notFor  appliances that the rule skips, as the guide line names them
  *   never   wording that is always wrong
+ *   neverIn  the same for a whole paragraph, list item or table row, where the order of two sentences matters
  * `own: true` marks a rule of ours that is stricter than its source, or has no official source.
  */
 
@@ -206,12 +207,12 @@ module.exports = [
   {
     id: 'gas-yellow-co',
     groups: ['cooktop'],
-    says: 'A mostly yellow flame can be a sign of carbon monoxide. If anyone feels dizzy or sick, everyone gets out and calls 911.',
+    says: 'A mostly yellow flame can be a sign of carbon monoxide. If an alarm sounds or anyone feels dizzy or sick, everyone gets out and calls 911 from outside.',
     when: 'Wherever a yellow flame is mentioned.',
     parts: ['cooktop/yellow-flame'],
-    sources: [['SoCalGas: carbon monoxide', 'https://www.socalgas.com/CarbonMonoxide']],
+    sources: [['SoCalGas: carbon monoxide', 'https://www.socalgas.com/CarbonMonoxide'], ['CPSC: when a carbon monoxide alarm sounds', 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers']],
     step: /\bmostly yellow\b/i,
-    near: { 'carbon monoxide, and 911': /carbon monoxide[\s\S]*911/i },
+    near: { 'carbon monoxide, and 911': /carbon monoxide[\s\S]*911/i, 'the alarm': /\balarm sounds\b/i },
   },
   {
     id: 'gas-yellow-first',
@@ -258,6 +259,59 @@ module.exports = [
     step: /\b(?:water|cleaner)[^.]*\b(?:behind (?:the|a) knobs?|into the controls)/i,
     skip: /\bnothing ran\b|\bdon't spray\b/i,
     near: { 'power off': /\b(?:breaker|power)\b[^.]*\boff\b|\bswitch off\b|\bleave the (?:power|breaker) off\b/i, 'a technician': /\bcall\b/i },
+  },
+  {
+    id: 'gas-leak-then-knob',
+    groups: GAS,
+    says: 'The question about gas comes before the knob, never after it: "No sign of gas? Turn the knob to Off."',
+    when: 'Every sentence that asks about gas beside one that turns a knob off.',
+    parts: ['gas/any-sign', 'gas/did-not-light'],
+    sources: [SOCALGAS],
+    own: true,
+    neverIn: /\bturn (?:the|its|that|every|each) knobs? to Off\b[^?]{0,90}(?:no|any) sign of gas\?/i,
+  },
+  {
+    id: 'gas-no-click-off',
+    groups: ['cooktop'],
+    says: 'A burner that makes no click goes back to Off at once. A time limit is only for one that is clicking.',
+    when: 'Every step that tries a burner.',
+    parts: ['gas/did-not-light', 'cooktop/lock', 'cooktop/new-battery'],
+    sources: [['Wolf: burners that click or don\'t light', 'https://www.subzero-wolf.com/assistance/answers/wolf/gr-series-gas-range/gr-gas-range-surface-burners-click-or-do-not-ignite']],
+    own: true,
+    step: TRY_BURNER,
+    skip: /\b(?:don't|never|unless a row below)\b/i,
+    near: { 'no click': /\bdoesn't click\b/i },
+  },
+  {
+    id: 'gas-water-first',
+    groups: ['cooktop'],
+    says: 'Ask where the water went before anything is said about a small spill. Water behind a knob stops the reader there.',
+    when: 'Every section and answer that sends the reader to the checklist after wiping or a small spill.',
+    parts: ['cooktop/water-first'],
+    sources: [CDC],
+    own: true,
+    step: /\b(?:wiping or )?a small spill\b/i,
+    before: { 'water behind the knobs or in the controls': /\bwater r[au]n in\b/i },
+  },
+  {
+    id: 'gas-dry-power-off',
+    groups: ['cooktop'],
+    says: 'The long drying happens inside the checklist, before its last part puts the power back. "Leave it off overnight" after the checklist comes too late.',
+    when: 'Wherever a switch has to dry.',
+    parts: ['cooktop/whole-night', 'cooktop/dry'],
+    sources: [],
+    own: true,
+    never: /\bleave (?:it|the power) off overnight\b/i,
+  },
+  {
+    id: 'gas-cause-not-proven',
+    groups: GAS,
+    says: 'A symptom doesn\'t prove which part has failed, and "most common" needs a source or "we see".',
+    when: 'Wherever a cause is named.',
+    parts: [],
+    sources: [],
+    own: true,
+    never: /\bhas likely failed\b|\bmost common (?:cause|reason)s?\b(?! we see)/i,
   },
   {
     id: 'oven-before-try',
