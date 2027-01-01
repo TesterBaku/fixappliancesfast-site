@@ -810,6 +810,10 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .faq-a { display: none; margin-top: 10px; padding: 0 40px 22px 0; color: var(--text); font-size: 15px; line-height: 1.75; }
 .v2 .faq-item.open .faq-a { display: block; }
 
+/* If site.js doesn't run, no answer can be opened, so show them all after 3 seconds. site.js sets data-ready on each item, which ends this rule. */
+.faq-item:not(.open, [data-ready]) > button.faq-q + .faq-a { display: block; max-height: 0; margin-top: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; visibility: hidden; animation: faq-without-script 1ms 3s forwards; }
+@keyframes faq-without-script { to { max-height: none; padding-bottom: 22px; visibility: visible; } }
+
 /* ---- Guides ---- */
 .v2-guides { border-top: 1px solid var(--line); }
 .v2-guides li { border-bottom: 1px solid var(--line); }

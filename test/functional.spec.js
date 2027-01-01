@@ -6271,6 +6271,35 @@ for (const name of ['washer-repair-orange-county.html', 'maytag-appliance-repair
   });
 }
 
+// An answer can only be opened by site.js. Without it, shared.css shows every answer after 3 seconds.
+// With it, a closed answer stays closed, also past those 3 seconds.
+for (const path of ['/articles/article-stove-burner-not-lighting-orange-county.html', '/pages/faq.html']) {
+  test('FAQ answers can be read when site.js fails to load on ' + path, async ({ page }) => {
+    await page.route('**/site.js*', route => route.abort());
+    await page.goto(path);
+    const answers = page.locator('.faq-item:has(> button.faq-q) .faq-a');
+    expect(await answers.count()).toBeGreaterThan(1);
+    for (const a of await answers.all()) await expect(a).toBeVisible();
+    expect(await answers.nth(1).evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+  });
+  test('closed FAQ answers stay closed when site.js runs on ' + path, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForTimeout(3500);
+    const closed = page.locator('.faq-item:not(.open) .faq-a');
+    expect(await closed.count()).toBeGreaterThan(0);
+    for (const a of await closed.all()) await expect(a).toBeHidden();
+  });
+}
+
+// The desktop toggles are links that also show a plain list of links. aria-haspopup would announce an ARIA menu, which they aren't.
+test('desktop menu links do not claim a popup menu', async ({ page }) => {
+  for (const path of ['/', '/articles/article-stove-burner-not-lighting-orange-county.html']) {
+    await page.goto(path);
+    await expect(page.locator('.nav-dropdown-toggle[aria-expanded]')).toHaveCount(3);
+    await expect(page.locator('.nav-dropdown-toggle[aria-haspopup]')).toHaveCount(0);
+  }
+});
+
 const BRAND_REVIEW_COUNTS = { maytag: 6 };
 const MAINSTREAM_CROSS_CARDS = 8;
 for (const { brand, file } of BRAND_GALLERY_PAGES) {

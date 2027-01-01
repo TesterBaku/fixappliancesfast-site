@@ -4,8 +4,9 @@
   "description": "Appliance repair service static website",
   "scripts": {
     "start": "node test/serve.js --port 3000",
-    "test": "npm run test:helpers && npm run reviews:check && node test/links.js && node test/html-integrity.js && node test/content-integrity.js && node test/css-vars.js && node test/repo-hygiene.js && node test/policy-guards.js && node test/formspree-guard.js && node scripts/build/inject-partials.js --check && node scripts/build/inject-site-js.js --check && node scripts/build/sync-blog-counts.js --check && node scripts/build/sync-article-bylines.js --check && node scripts/build/sync-review-counts.js --check && node scripts/build/sync-area-served.js --check && node scripts/build/sync-jump-menu.js --check && node scripts/build-sitemap.js --check",
+    "test": "npm run test:helpers && npm run reviews:check && node test/links.js && node test/html-integrity.js && node test/content-integrity.js && node test/css-vars.js && node test/repo-hygiene.js && node test/policy-guards.js && node test/formspree-guard.js && node scripts/build/inject-partials.js --check && node scripts/build/sync-guide-parts.js --check && node test/guide-rules.js && node scripts/build/inject-site-js.js --check && node scripts/build/sync-blog-counts.js --check && node scripts/build/sync-article-bylines.js --check && node scripts/build/sync-review-counts.js --check && node scripts/build/sync-area-served.js --check && node scripts/build/sync-jump-menu.js --check && node scripts/build-sitemap.js --check",
     "build:partials": "node scripts/build/inject-partials.js",
+    "build:guides": "node scripts/build/sync-guide-parts.js",
     "build:site-js": "node scripts/build/inject-site-js.js",
     "test:integrity": "node test/html-integrity.js",
     "test:content": "node test/content-integrity.js",
@@ -29,7 +30,7 @@
     "prepare": "husky",
     "photos:import": "node scripts/import-job-photos.js",
     "reviews:check": "node scripts/validate-review-batch.js",
-    "test:helpers": "node --test test/job-photo-import.test.js test/review-batch.test.js test/screenshot-retry.test.js"
+    "test:helpers": "node --test test/job-photo-import.test.js test/review-batch.test.js test/screenshot-retry.test.js test/guide-rules.test.js"
   },
   "license": "MIT",
   "type": "commonjs",
