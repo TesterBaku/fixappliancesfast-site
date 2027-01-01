@@ -1097,6 +1097,8 @@ if (run('brand-tier')) {
 
 if (run('tel-target')) {
   const E164_US = /^tel:\+1[0-9]{10}$/;
+  // Gas guides link the gas company's emergency line (SoCalGas), which is not a number for the business.
+  const EMERGENCY_TEL = new Set(['tel:+18004272200']);
   const byTarget = new Map();   // target href -> [file, ...]
   let total = 0;
 
@@ -1135,7 +1137,7 @@ if (run('tel-target')) {
   //     The most-used value is treated as canonical purely to make the message
   //     actionable; both sides are reported.
   const wellFormed = [...byTarget.entries()]
-    .filter(([t]) => E164_US.test(t))
+    .filter(([t]) => E164_US.test(t) && !EMERGENCY_TEL.has(t))
     .sort((a, b) => b[1].length - a[1].length);
 
   if (wellFormed.length > 1) {
@@ -1148,7 +1150,7 @@ if (run('tel-target')) {
 
   checked['tel-target'] = {
     links: total,
-    distinct: byTarget.size,
+    distinct: wellFormed.length,
     canonical: wellFormed.length ? wellFormed[0][0] : null
   };
 }
