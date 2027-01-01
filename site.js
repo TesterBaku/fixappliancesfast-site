@@ -273,7 +273,8 @@
       // click: a page can ship an item pre-opened via class="faq-item open" (e.g. a hub's
       // featured FAQ), and the button's aria-expanded must reflect that from the first
       // paint (WCAG 4.1.2), not only after a user toggles it.
-      btn.setAttribute('aria-expanded', String(item.classList.contains('open')));
+      btn.setAttribute('aria-expanded', String(item.classList.contains('open'))); // never in the markup: without this script nothing collapses
+      item.setAttribute('data-ready', ''); // shared.css shows every answer if this never runs
       // aria-controls points at the answer panel (id generated when the markup has none), and the "+" icon is
       // decoration: hidden from assistive tech so the question is not read with a trailing "plus".
       var panel = item.querySelector('.faq-a');
