@@ -72,7 +72,8 @@ const OWN_RE = /<!-- own -->([\s\S]*?)<!-- \/own -->/g;
 // Values that a place may set for itself. --mark tries them.
 const VARIANTS = [{}, { where: ' on this page' }, { sparks: 'sparks anywhere but the igniter' }];
 
-function isGuide(html) { return /class="art-start"/.test(html); }
+// Either mark is enough, so a guide that loses one of them is still checked.
+function isGuide(html) { return /class="art-start"/.test(html) || GUIDE_RE.test(html); }
 
 function guideOf(html) {
   const m = html.match(GUIDE_RE);
@@ -141,4 +142,4 @@ function guides(root) {
     .filter((g) => isGuide(g.html));
 }
 
-module.exports = { GROUPS, USE_RE, OWN_RE, VARIANTS, loadParts, render, place, stamp, stampFaq, guideOf, guides, textOf, lf };
+module.exports = { GROUPS, USE_RE, OWN_RE, VARIANTS, loadParts, render, place, stamp, stampFaq, guideOf, isGuide, guides, textOf, lf };

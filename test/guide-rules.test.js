@@ -5,7 +5,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
 const { checkRules, checkCopies, checkMarkup, RULES } = require('./guide-rules');
-const { loadParts, render, stamp, stampFaq } = require('../scripts/lib/guide-parts');
+const { loadParts, render, stamp, stampFaq, isGuide } = require('../scripts/lib/guide-parts');
 
 const parts = loadParts(path.resolve(__dirname, '..'));
 const part = (name, values = {}) => render(parts, name, { appliance: 'refrigerator', call: 'us', ...values });
@@ -37,6 +37,8 @@ const CASES = {
   'gas-rule-in-words': ['cooktop', page(row('No click', 'Any sign of gas? Leave as above.')), page(row('No click', part('gas/any-sign')))],
   'gas-yellow-flame': ['cooktop', page(row('Mostly yellow', 'The checklist')), page(row('Mostly yellow', 'Turn it off and call us.'))],
   'gas-yellow-co': ['cooktop', page(row('Mostly yellow', 'Turn it off and call us.')), page(row('Mostly yellow', `${part('cooktop/yellow-flame')} Turn it off and call us.`))],
+  'gas-reseat': ['cooktop', answer('If not, dry and reseat it once.'), answer('If not, turn the knob to Off and cut the power. Then dry and reseat it once.')],
+  'food-mode': ['cooling', page('<p>The lights work, but nothing is being cooled.</p>'), page(`<p>The lights work, but nothing is being cooled. ${part('cooling/mode-food')}</p>`)],
   'gas-yellow-first': ['cooktop', page('<p>Follow the burner checklist. Call us if the flame is mostly yellow.</p>'), page('<p>Is the flame mostly yellow? Turn it off and call us. Otherwise, follow the burner checklist.</p>')],
   'gas-finish': ['cooktop', page(row('Steady blue', 'You\'re done.')), page(row('Steady blue', part('cooktop/done')))],
   'gas-wet-controls': ['cooktop', page('<p>If water ran in behind a knob, let it dry.</p>'), page(`<p>${part('cooktop/dry')}</p>`)],
@@ -130,4 +132,10 @@ test('a part line that is left open, unknown or from another group is an error',
   assert.ok(stamp(`${guide}<!-- part power/nothing -->x<!-- /part -->`, parts).errors.length);
   assert.ok(stamp(`${guide}<!-- part gas/stop -->x<!-- /part -->`, parts).errors.length);
   assert.ok(stamp('<p>no guide line</p>', parts).errors.length);
+});
+
+test('a guide that loses one of its two marks is still a guide', () => {
+  assert.ok(isGuide('<main><!-- guide cooling appliance="freezer" --><h1>x</h1>'));
+  assert.ok(isGuide('<main><div class="art-start"></div>'));
+  assert.ok(!isGuide('<main><h1>x</h1>'));
 });
