@@ -55,7 +55,7 @@ const NOT_A_STEP = /^we\b|\b(?:don't|never|we (?:replaced|clean|check|test)|a te
 const MOVE_FOOD = /\b(?:move|put|protect|pack)\b[^.?!]*\b(?:food|meat|milk|leftovers)\b/i;
 const DISCARD = /above 40°F for more than 2 hours/i;
 
-const KNOB = /\b(?:turn (?:the|that|every|each|its|all) knobs?|turn (?:it|them) to (?:off|hi|lite)|push (?:and turn )?(?:the|its) knob|try (?:the|one|a) burner|restore the power|unlock it|change the battery|lift off the grate|wipe the (?:tip|cap)|brush the|blot|clear a blocked|follow it once|cut the power|switch (?:the power|its breaker|off the breaker))/i;
+const KNOB = /\b(?:turn (?:the|that|every|each|its|all) knobs?|turn (?:it|them) to (?:off|hi|lite)|push (?:and turn )?(?:the|its) knob|try (?:the|one|a) burner|restore the power|unlock it|change the battery|lift off the grate|wipe the (?:tip|cap)|brush the|blot|clear a (?:blocked|port)|follow it once|cut the power|switch (?:the power|its breaker|off the breaker))/i;
 const UNLIT = /\b(?:won't|doesn't|didn't|hasn't|without|stops?) (?:light|lit|lighting)\b|\bno (?:click|spark)\b|\btry (?:the|one|a) burner\b/i;
 const TRY_BURNER = /\btry (?:the|one|a|that) burner\b|\btry it once\b/i;
 const TRY_OVEN = /\b(?:try bake|set bake again|then try (?:it|the oven)|switch the breaker off for|one restart|press CANCEL|hold (?:the lock|CANCEL)|start it again)\b/i;
@@ -149,7 +149,7 @@ module.exports = [
     sources: [ge(18406, 'what its lock covers')],
     step: /\bunlock it\b/i,
     skip: /before you turn a knob/i,
-    near: { 'what the lock covers': /\block covers\b/i },
+    inUnit: { 'what the lock covers': /\block covers\b/i },
   },
   {
     id: 'gas-cap',
@@ -220,12 +220,62 @@ module.exports = [
   {
     id: 'gas-yellow-co',
     groups: ['cooktop'],
-    says: 'A mostly yellow flame can be a sign of carbon monoxide. If an alarm sounds, or anyone has a headache or feels dizzy or sick, everyone gets out and calls 911 from outside. With neither: knob to Off, windows open, go outside while it airs out.',
+    says: 'A mostly yellow flame can be a sign of carbon monoxide. If an alarm sounds, or anyone has a headache or feels dizzy or sick, everyone gets out and calls 911 from outside. With neither: knob to Off, windows open if that\'s safe, and still everyone out. The gas company is called from outside.',
     when: 'Wherever a yellow flame is mentioned.',
     parts: ['cooktop/yellow-flame'],
     sources: [['SoCalGas: carbon monoxide', 'https://www.socalgas.com/CarbonMonoxide'], ['CPSC: when a carbon monoxide alarm sounds', 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers'], ['EPA: carbon monoxide poisoning', 'https://www.epa.gov/indoor-air-quality-iaq/protect-your-family-and-yourself-carbon-monoxide-poisoning']],
     step: /\bmostly yellow\b/i,
-    near: { 'carbon monoxide, and 911': /carbon monoxide[\s\S]*911/i, 'the alarm': /\balarm sounds\b/i, 'go outside while it airs out': /\bgo outside while it airs out\b/i },
+    near: { 'carbon monoxide, and 911': /carbon monoxide[\s\S]*911/i, 'the alarm': /\balarm sounds\b/i, 'everyone out with no alarm too': /\bstill get everyone out\b/i },
+  },
+  {
+    id: 'gas-company-first',
+    groups: GAS,
+    says: 'A leak goes to the gas company first. 911 is for when they can\'t be reached, or someone is in danger.',
+    when: 'Everywhere a reader is told who to call about gas.',
+    parts: ['gas/lead', 'gas/stop', 'gas/if-leak', 'gas/any-sign'],
+    sources: [SOCALGAS, SOCALGAS_SIGNS],
+    never: /\bgas company(?: \([^)]*\))? or 911\b/i,
+  },
+  {
+    id: 'gas-wait-again',
+    groups: ['cooktop'],
+    says: 'Before a second try without the drying steps, every knob stays at Off for at least 5 minutes, so that the gas can clear. Makers ask for 1 to 5 minutes, and the longest holds for a guide that covers any brand.',
+    when: 'The steps for a lock and for a flat battery.',
+    parts: ['cooktop/lock', 'cooktop/new-battery'],
+    sources: [['Bosch: gas range guide, page 13', 'https://media3.bosch-home.com/Documents/9001485942_H.pdf'], ['Thermador: Pro Grand range guide, page 4', 'https://media3.bsh-group.com/Documents/9001104938_A.pdf']],
+    step: /\btry one burner\b/i,
+    inUnit: { 'the wait': /\bwait at least 5 minutes\b/i },
+  },
+  {
+    id: 'gas-water-unsure',
+    groups: ['cooktop'],
+    says: 'Not knowing where the water went counts as water behind the knob.',
+    when: 'Wherever water behind a knob is asked about.',
+    parts: ['cooktop/water-if', 'cooktop/dont-start', 'cooktop/dry'],
+    sources: [CDC],
+    own: true,
+    never: /\b(?:water|it) r[au]n in behind (?:a knob|the knobs)(?! or into the controls, or (?:you can't|can't you) tell)/i,
+  },
+  {
+    id: 'gas-one-pilot',
+    groups: ['cooktop'],
+    says: 'One pilot flame that is burning doesn\'t show that the others are lit, so the row carries the gas rule itself.',
+    when: 'Wherever a burning pilot flame is mentioned.',
+    parts: ['cooktop/pilot-burning'],
+    sources: [['GE: an older range guide, page 8', 'https://www.geappliances.com/content/older-pdfs/49-89553.PDF']],
+    row: true,
+    step: /\bpilot flame is burning\b/i,
+    near: { 'the gas rule': /\bsmell gas\b/i, 'more than one pilot': /\bmore than one\b/i },
+  },
+  {
+    id: 'gas-own-guide',
+    groups: GAS,
+    says: 'The reader\'s own guide decides how parts come apart, never whether a stop rule holds. Some old guides say to relight a pilot.',
+    when: 'Wherever the reader is sent to the maker\'s guide.',
+    parts: ['cooktop/own-guide'],
+    sources: [['GE: an older range guide, page 6', 'https://www.geappliances.com/content/older-pdfs/49-89553.PDF']],
+    own: true,
+    never: /\bguide differs, go by\b/i,
   },
   {
     id: 'gas-yellow-first',
@@ -304,7 +354,7 @@ module.exports = [
     sources: [CDC],
     own: true,
     step: /\b(?:wiping or )?a small spill\b/i,
-    before: { 'water behind the knobs or in the controls': /\bwater r[au]n in\b/i },
+    before: { 'water behind the knobs or in the controls': /\b(?:water|it) r[au]n in behind\b/i },
   },
   {
     id: 'gas-water-gas-off',
