@@ -416,10 +416,16 @@ if (run('iso8601-timestamps')) {
 
 if (run('article-mobile-chrome')) {
   checked['article-mobile-chrome'] = { files: 0 };
+  const NAV_CTA_HIDDEN = /\.nav-cta\s*\{\s*display:\s*none/;
+  // v2 articles link shared.css instead of carrying the chrome rules inline, so the rule counts from there.
+  const sharedHidesCta = NAV_CTA_HIDDEN.test(fs.readFileSync(path.join(root, 'shared.css'), 'utf8'));
   for (const filePath of articles) {
     const content = fs.readFileSync(filePath, 'utf8');
     checked['article-mobile-chrome'].files++;
-    if (!/\.nav-cta\s*\{\s*display:\s*none/.test(content)) {
+    // Attribute order and quote style don't matter in HTML, so test each <link> tag for both attributes.
+    const linksShared = (content.match(/<link\b[^>]*>/gi) || []).some(tag =>
+      /\srel\s*=\s*["']?stylesheet["'\s/>]/i.test(tag) && /\shref\s*=\s*["']?\.\.\/shared\.css["'\s/>]/i.test(tag));
+    if (!NAV_CTA_HIDDEN.test(content) && !(linksShared && sharedHidesCta)) {
       issues.push(`[MOBILE-CHROME] ${rel(filePath)} — missing ".nav-cta { display: none }" at ≤768px (header Request button not hidden on mobile; header crams).`);
     }
     if (!/class="sticky-mobile-bar"/.test(content)) {
@@ -1093,6 +1099,8 @@ if (run('brand-tier')) {
 
 if (run('tel-target')) {
   const E164_US = /^tel:\+1[0-9]{10}$/;
+  // Gas guides link the gas company's emergency line (SoCalGas), which is not a number for the business.
+  const EMERGENCY_TEL = new Set(['tel:+18004272200']);
   const byTarget = new Map();   // target href -> [file, ...]
   let total = 0;
 
@@ -1131,7 +1139,7 @@ if (run('tel-target')) {
   //     The most-used value is treated as canonical purely to make the message
   //     actionable; both sides are reported.
   const wellFormed = [...byTarget.entries()]
-    .filter(([t]) => E164_US.test(t))
+    .filter(([t]) => E164_US.test(t) && !EMERGENCY_TEL.has(t))
     .sort((a, b) => b[1].length - a[1].length);
 
   if (wellFormed.length > 1) {
@@ -1144,7 +1152,7 @@ if (run('tel-target')) {
 
   checked['tel-target'] = {
     links: total,
-    distinct: byTarget.size,
+    distinct: wellFormed.length,
     canonical: wellFormed.length ? wellFormed[0][0] : null
   };
 }

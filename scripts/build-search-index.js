@@ -16,6 +16,7 @@ const EXCLUDE_SELECTORS = [
   'footer.footer',      // site footer (services list + NAP)
   '.sticky-mobile-bar', // sticky Call/Request bar
   '.related-grid',      // "Related Articles" cards (other articles' titles → cross-talk)
+  '.v2-guides',         // the same list on v2 articles ("Related Guides")
 ];
 
 // Build into a fresh temp directory (never ./pagefind directly) so a failed run can
