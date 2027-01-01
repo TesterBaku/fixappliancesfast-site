@@ -109,6 +109,14 @@ test('a marked copy is rewritten from its part, and the JSON-LD answer from the 
   assert.match(second.html, /"text": "Smoke or flames\? Get out and call 911\..* on this page\. Otherwise, wait\."/);
 });
 
+test('a page and its JSON-LD with a different number of FAQ answers is an error', () => {
+  const data = (...texts) => `<script type="application/ld+json">${JSON.stringify({ '@type': 'FAQPage', mainEntity: texts.map((text) => ({ '@type': 'Question', name: 'Q', acceptedAnswer: { '@type': 'Answer', text } })) })}</script>`;
+  const shown = (...texts) => texts.map((t) => `<div class="faq-a">${t}</div>`).join('');
+  assert.deepEqual(stampFaq(shown('One.', 'Two.') + data('One.', 'Two.')).errors, []);
+  assert.equal(stampFaq(shown('One.', 'Two.') + data('One.')).errors.length, 1); // a new question that Google wouldn't see
+  assert.equal(stampFaq(shown('One.') + data('One.', 'Two.')).errors.length, 1); // an old answer that the page no longer gives
+});
+
 test('a part line that is left open, unknown or from another group is an error', () => {
   const guide = '<!-- guide cooling appliance="freezer" -->';
   assert.ok(stamp(`${guide}<!-- part power/stop -->`, parts).errors.length);

@@ -57,6 +57,7 @@ for (const g of guides(root).filter((x) => !named.length || named.includes(x.fil
   const stamped = stamp(MARK ? mark(before) : before, parts);
   const faq = stampFaq(stamped.html);
   copies += stamped.used.length;
+  faq.errors.forEach((e) => problems.push(`${g.rel}: ${e}`));
   stamped.errors.forEach((e) => problems.push(`${g.rel}: ${e}`));
   if (CHECK) {
     [...new Set(stamped.changed)].forEach((n) => problems.push(`${g.rel}: a copy of ${n} differs from partials/guides/`));

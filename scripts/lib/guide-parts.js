@@ -111,9 +111,11 @@ const textOf = (s) => s
   .trim();
 
 // Google reads the FAQ from JSON-LD. Its answers are written from the ones on the page, never by hand.
+// A page with more questions than its JSON-LD, or fewer, is an error, because its answers would be paired wrongly.
 function stampFaq(html) {
   const answers = [...html.matchAll(/<div class="faq-a">([\s\S]*?)<\/div>/g)].map((m) => textOf(m[1]));
   const changed = [];
+  let inData = 0;
   const out = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (whole, json) => {
     let data;
     try { data = JSON.parse(json); } catch { return whole; }
@@ -121,12 +123,14 @@ function stampFaq(html) {
     let i = 0;
     return whole.replace(/("@type":\s*"Answer",\s*"text":\s*)("(?:[^"\\]|\\.)*")/g, (m, lead, old) => {
       const answer = answers[i++];
+      inData++;
       if (answer === undefined || JSON.parse(old) === answer) return m;
       changed.push(i);
       return lead + JSON.stringify(answer);
     });
   });
-  return { html: out, changed };
+  const errors = inData === answers.length ? [] : [`${answers.length} FAQ answers on the page, but ${inData} in its JSON-LD`];
+  return { html: errors.length ? html : out, changed: errors.length ? [] : changed, errors };
 }
 
 function guides(root) {

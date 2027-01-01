@@ -20,7 +20,7 @@ power-off steps are written once, here, and copied into every guide by a script.
 2. Run `npm run build:guides`. It rewrites every copy, then copies each FAQ answer into the page's JSON-LD.
 3. Run `node test/guide-rules.js`, look at the changed articles, and commit them with the part.
 
-`npm test` fails when a copy differs from its part, when an FAQ answer differs from its JSON-LD, when a step has
+`npm test` fails when a copy differs from its part, when the FAQ and its JSON-LD differ, when a step has
 no rule beside it, and when a shared sentence, or a long one that is nearly the same, stands outside its part lines.
 
 ## Build a new guide
