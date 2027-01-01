@@ -1,0 +1,16 @@
+# Symptom guides that still have their old wording, one file name a line.
+# The guide checks skip these. Take a guide off this list in the change that moves it to the shared parts.
+
+article-freezer-not-freezing-anaheim.html
+article-freezer-not-freezing-placentia.html
+article-freezer-not-freezing-westminster.html
+article-fridge-not-cooling-fountain-valley.html
+article-fridge-not-cooling-huntington-beach.html
+article-fridge-not-cooling-la-habra.html
+article-frigidaire-refrigerator-not-cooling-freezer-works.html
+article-refrigerator-freezing-food-cypress.html
+article-refrigerator-not-cooling-long-beach.html
+article-samsung-fridge-not-cooling-irvine.html
+article-sub-zero-not-cooling-orange-county.html
+article-viking-refrigerator-not-cooling-orange-county.html
+article-wine-cooler-not-cooling-seal-beach.html
