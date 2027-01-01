@@ -6281,6 +6281,7 @@ for (const path of ['/articles/article-stove-burner-not-lighting-orange-county.h
     expect(await answers.count()).toBeGreaterThan(1);
     for (const a of await answers.all()) await expect(a).toBeVisible();
     expect(await answers.nth(1).evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+    await expect(page.locator('button.faq-q[aria-expanded]'), 'nothing is announced as collapsed').toHaveCount(0);
   });
   test('closed FAQ answers stay closed when site.js runs on ' + path, async ({ page }) => {
     await page.goto(path);
