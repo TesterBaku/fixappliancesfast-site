@@ -376,6 +376,17 @@ test('desktop nav dropdowns never stay open together, with keyboard or mouse', a
   await expect(menus.nth(2)).toBeHidden();
 });
 
+// The logo image and the name beside it are one link, so a screen reader hears the name once. The name is
+// hidden on narrow desktop widths, and the link still has to have one there.
+test('nav: the home link has one name, at every width', async ({ page }) => {
+  await page.goto('/pages/appliance-repair-irvine-ca.html');
+  for (const width of [375, 800, 950, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.getByRole('link', { name: 'Universal Appliances Repair home', exact: true })).toHaveCount(1);
+    await expect(page.locator('.nav a.logo img')).toHaveAttribute('alt', '');
+  }
+});
+
 // Keyboard focus on a link inside one menu, then the mouse opens another. The first menu hides, and
 // focus goes to its toggle: on <body> the next Tab would start again at the top of the page.
 test('desktop nav: opening another menu with the mouse keeps keyboard focus in the nav', async ({ page }) => {
