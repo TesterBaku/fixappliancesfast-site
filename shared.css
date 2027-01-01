@@ -1101,6 +1101,8 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .art-sec p + p, .v2 .art-sec h3 + p, .v2 .art-sec ul + p, .v2 .art-sec ol + p { margin-top: 12px; }
 .v2 .art-sec table + p:not([class]), .v2 .art-sec .art-warn + p { margin-top: 18px; }
 .v2 .art-sec strong { color: var(--ink); }
+/* the gas company's number in a line of text: 44px to tap, without moving the line */
+.v2 .art-start .nb[href^="tel:"], .v2 .art-sec .nb[href^="tel:"] { padding: 14px 6px; margin: 0 -6px; }
 .v2 .art-list { margin-top: 14px; }
 .v2 .art-list li { position: relative; padding-left: 20px; }
 .v2 .art-list li + li { margin-top: 10px; }

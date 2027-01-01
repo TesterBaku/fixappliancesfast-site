@@ -21,7 +21,7 @@ power-off steps are written once, here, and copied into every guide by a script.
 3. Run `node test/guide-rules.js`, look at the changed articles, and commit them with the part.
 
 `npm test` fails when a copy differs from its part, when an FAQ answer differs from its JSON-LD, when a step has
-no rule beside it, and when a shared sentence, or nearly the same one, stands outside its part lines.
+no rule beside it, and when a shared sentence, or a long one that is nearly the same, stands outside its part lines.
 
 ## Build a new guide
 
@@ -47,9 +47,11 @@ no rule beside it, and when a shared sentence, or nearly the same one, stands ou
    - On a page with text already in place, `node scripts/build/sync-guide-parts.js --mark articles/<file>.html`
      puts the part lines around the copies it finds.
 
-3. Run `npm run build:guides`, then `node test/guide-rules.js`, and fix what it reports. If one guide breaks a
+3. Give every `art-list` and `art-steps` list `role="list"`, the first cell of every table row `role="rowheader"`, and a
+   three-column table the full set of table roles, as in `article-dacor-oven-not-heating-orange-county.html`.
+4. Run `npm run build:guides`, then `node test/guide-rules.js`, and fix what it reports. If one guide breaks a
    rule, look for the same step in the rest of its group.
-4. If a sentence has to say a shared rule in its own words, wrap it in `<!-- own -->...<!-- /own -->`.
+5. If a sentence has to say a shared rule in its own words, wrap it in `<!-- own -->...<!-- /own -->`.
 
 ## The next group: dryers, dishwashers, washers and microwaves
 
@@ -77,4 +79,4 @@ Try it on an older version: `git worktree add ../old <commit>`, then `node test/
 
 It reads words, not meaning. It can't tell whether a claim is true, whether a source says it, whether a step fits the
 model in front of the reader, whether two sections contradict each other, or whether something is missing that no rule
-names. It doesn't check layout, screen-reader markup or the size of a button. Every changed guide still needs a reader.
+names. It sees that lists and tables have their screen-reader roles, but not layout or the size of a button. Every changed guide still needs a reader.

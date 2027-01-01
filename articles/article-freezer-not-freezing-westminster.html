@@ -171,7 +171,7 @@
         <div class="nav-links">
           <a href="../pages/about.html">About</a>
           <div class="nav-dropdown">
-            <a href="../pages/services.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Services <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
+            <a href="../pages/services.html" class="nav-dropdown-toggle" aria-expanded="false">Services <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
             <div class="nav-dropdown-menu" style="max-height:calc(100vh - 64px);overflow-y:auto;">
               <a href="../pages/refrigerator-repair-orange-county.html">Refrigerator Repair</a>
               <a href="../pages/washer-repair-orange-county.html">Washer Repair</a>
@@ -186,7 +186,7 @@
             </div>
           </div>
           <div class="nav-dropdown">
-            <a href="../pages/services.html#brands" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Brands <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
+            <a href="../pages/services.html#brands" class="nav-dropdown-toggle" aria-expanded="false">Brands <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
             <div class="nav-dropdown-menu nav-dropdown-menu--brands" style="width:max-content;max-width:calc(100vw - 32px);padding:14px 16px 6px;left:-16px;max-height:calc(100vh - 64px);overflow-y:auto;">
               <div style="display:flex;gap:0;align-items:flex-start;">
                 <div>
@@ -219,7 +219,7 @@
             </div>
           </div>
           <div class="nav-dropdown" style="position:static;">
-            <a href="../pages/service-areas.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Service Areas <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
+            <a href="../pages/service-areas.html" class="nav-dropdown-toggle" aria-expanded="false">Service Areas <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
             <div class="nav-dropdown-menu nav-dropdown-menu--areas" style="width:max-content;max-width:calc(100vw - 32px);padding:14px 16px 6px;left:50%;transform:translateX(-50%);top:calc(50% + 18px);max-height:calc(100vh - 64px);overflow-y:auto;">
               <div style="display:flex;flex-wrap:wrap;gap:0;align-items:flex-start;">
                 <div role="group" aria-labelledby="nav-region-central-oc">
@@ -328,6 +328,7 @@
   </div>
 
   <main id="main" tabindex="-1" class="v2">
+  <!-- guide cooling appliance="freezer" foods="meat, fish, dairy, cooked food" -->
   <svg class="v2-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
     <symbol id="v2-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z"/></symbol>
     <symbol id="v2-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
@@ -364,10 +365,12 @@
 
   <div class="art-start">
     <div class="v2-wrap">
+      <!-- part power/strip -->
       <div class="art-stop">
         <p><strong>Smoke or flames?</strong> Get out and call 911.</p>
         <p><strong>Burning smell, sparks, a tripped breaker, or water on the floor or near the plug?</strong> Stop and <a href="#safety">follow the safety steps</a>.</p>
       </div>
+      <!-- /part -->
       <nav class="art-pick" aria-labelledby="pick-title">
         <h2 id="pick-title">What do you need first?</h2>
         <ul>
@@ -378,7 +381,7 @@
           <li><a href="#replace">Decide: repair or replace</a></li>
           <li><a href="#visit">Book a visit</a></li>
         </ul>
-        <p class="art-note"><strong>Food going soft?</strong> If the freezer is safe to touch, move it to a working freezer or a cooler with ice now. Throw out meat, fish, dairy and cooked food that has been above 40°F for more than 2 hours, or if you can't tell how long. <a href="#save-food">See what you can refreeze</a>.</p>
+        <p class="art-note"><!-- part cooling/food-freezer-note --><strong>Food going soft?</strong> If the freezer is safe to touch, move it to a working freezer or a cooler with ice now. Throw out meat, fish, dairy and cooked food that has been above 40°F for more than 2 hours, or if you can't tell how long.<!-- /part --> <a href="#save-food">See what you can refreeze</a>.</p>
       </nav>
       <p class="art-by article-meta">By <a href="../pages/about.html">Universal Appliances Repair</a><br>Originally published May 1, 2026 &middot; Updated January 2027</p>
     </div>
@@ -390,10 +393,10 @@
 
         <section class="art-sec" id="save-food">
         <h2>Save the food first</h2>
-        <p class="art-stopline"><strong>Smoke or flames?</strong> Get out and call 911. <strong>Burning smell, sparks, water on the floor or near the plug, or a hot or scorched plug?</strong> Don't touch the freezer or its plug. <strong>Tripped breaker?</strong> Don't reset it. <a href="#safety">Follow the safety steps</a>.</p>
+        <p class="art-stopline"><!-- part power/stop --><strong>Smoke or flames?</strong> Get out and call 911. <strong>Burning smell, sparks, water on the floor or near the plug, or a hot or scorched plug?</strong> Don't touch the freezer or its plug. <strong>Tripped breaker?</strong> Don't reset it. <a href="#safety">Follow the safety steps</a>.<!-- /part --></p>
         <p><strong>Still frozen solid? Keep it shut.</strong> A full freezer stays cold for about 48 hours, a half-full one for about 24.</p>
         <p><strong>Already going soft? Move the food once, and quickly:</strong></p>
-        <ol class="art-steps">
+        <ol class="art-steps" role="list">
         <li><strong>Find another cold place.</strong> A second freezer, a neighbor's, or a cooler with ice. Food in a cooler has to stay at 40°F or below, so top up the ice, overnight too.</li>
         <li><strong>Move meat and fish first.</strong> They cost the most and spoil the fastest.</li>
         <li><strong>Pack things tight.</strong> Frozen packages keep each other cold.</li>
@@ -403,11 +406,11 @@
         <table class="v2-table v2-table--plain art-read">
         <thead><tr><th scope="col">What you find</th><th scope="col">What to do</th></tr></thead>
         <tbody>
-        <tr><td>It still has ice crystals, or is at 40°F or below</td><td>Refreeze it or cook it. It may lose some quality. Throw out ice cream and frozen yogurt once they start to thaw, even with ice crystals.</td></tr>
-        <tr><td>Meat, fish, eggs, meals, soft or shredded cheese, and cream or custard pies above 40°F for more than 2 hours</td><td>Throw it out.</td></tr>
-        <tr><td>Bread, plain baked goods and blocks of hard cheese</td><td>You can refreeze these.</td></tr>
-        <tr><td>Vegetables</td><td>Throw them out after 6 hours above 40°F.</td></tr>
-        <tr><td>You can't tell how long</td><td>Throw it out. Don't taste it to check.</td></tr>
+        <tr><td role="rowheader">It still has ice crystals, or is at 40°F or below</td><td>Refreeze it or cook it. It may lose some quality. Throw out ice cream and frozen yogurt once they start to thaw, even with ice crystals.</td></tr>
+        <tr><td role="rowheader">Meat, fish, eggs, meals, soft or shredded cheese, and cream or custard pies above 40°F for more than 2 hours</td><td>Throw it out.</td></tr>
+        <tr><td role="rowheader">Bread, plain baked goods and blocks of hard cheese</td><td>You can refreeze these.</td></tr>
+        <tr><td role="rowheader">Vegetables</td><td>Throw them out after 6 hours above 40°F.</td></tr>
+        <tr><td role="rowheader">You can't tell how long</td><td>Throw it out. Don't taste it to check.</td></tr>
         </tbody>
         </table>
         <p class="art-src">Source: <a href="https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage">FoodSafety.gov's freezer chart</a></p>
@@ -416,10 +419,10 @@
         
         <section class="art-sec" id="checks">
         <h2>Five checks before you call</h2>
-        <p class="art-stopline"><strong>Smoke or flames?</strong> Get out and call 911. <strong>Burning smell, sparks, water on the floor or near the plug, or a hot or scorched plug?</strong> Don't touch the freezer or its plug. <strong>Tripped breaker?</strong> Don't reset it. <a href="#safety">Follow the safety steps</a>.</p>
-        <p><strong>Food thawing?</strong> If the freezer is safe to touch, move it to a working freezer or a cooler with ice. Throw out meat and other perishable food that has been above 40°F for more than 2 hours, or if you can't tell how long.</p>
+        <p class="art-stopline"><!-- part power/stop --><strong>Smoke or flames?</strong> Get out and call 911. <strong>Burning smell, sparks, water on the floor or near the plug, or a hot or scorched plug?</strong> Don't touch the freezer or its plug. <strong>Tripped breaker?</strong> Don't reset it. <a href="#safety">Follow the safety steps</a>.<!-- /part --></p>
+        <p><!-- part cooling/food-freezer --><strong>Food thawing?</strong> If the freezer is safe to touch, move it to a working freezer or a cooler with ice. Throw out meat and other perishable food that has been above 40°F for more than 2 hours, or if you can't tell how long.<!-- /part --></p>
         <p>These need the power on, a dry floor and no <a href="#safety">warning sign</a>.</p>
-        <ol class="art-steps">
+        <ol class="art-steps" role="list">
         <li><strong>The setting.</strong> It should be 0°F. Dials get bumped when you load food.</li>
         <li><strong>The plug.</strong> Is it fully in? Don't touch a plug that is wet, hot or scorched. Don't reset a breaker that tripped by itself.</li>
         <li><strong>The door.</strong> Close it on a strip of paper. It should drag when you pull.</li>
@@ -434,16 +437,16 @@
         
         <section class="art-sec" id="causes">
         <h2>The five causes and their clues</h2>
-        <p class="art-stopline"><strong>Smoke or flames?</strong> Get out and call 911. <strong>Burning smell, sparks, water on the floor or near the plug, or a hot or scorched plug?</strong> Don't touch the freezer or its plug. <strong>Tripped breaker?</strong> Don't reset it. <a href="#safety">Follow the safety steps</a>.</p>
-        <p><strong>Food thawing?</strong> If the freezer is safe to touch, move it to a working freezer or a cooler with ice. Throw out meat and other perishable food that has been above 40°F for more than 2 hours, or if you can't tell how long.</p>
-        <table class="v2-table v2-table--plain v2-table--3col art-signs">
-        <thead><tr><th scope="col">Cause</th><th scope="col">What you notice</th><th scope="col">How sure can you be?</th></tr></thead>
-        <tbody>
-        <tr><td>Defrost system, on a frost-free model</td><td>Cooling fades over days, ice on the back wall</td><td>Fairly. It freezes for a day or two after a <a href="article-freezer-not-freezing-placentia.html#thaw">full thaw</a>, then fails again.</td></tr>
-        <tr><td>Evaporator fan</td><td>No air or sound after a second check, no frost</td><td>Fairly, if the door switch works</td></tr>
-        <tr><td>Thermostat or control board</td><td>Motor rests too long, or never runs</td><td>Needs a meter</td></tr>
-        <tr><td>Door seal</td><td>Frost in one spot near the edge</td><td>Very. The paper slides out there.</td></tr>
-        <tr><td>Refrigerant leak</td><td>Weeks of slow decline, motor never rests</td><td>Needs a technician with EPA certification</td></tr>
+        <p class="art-stopline"><!-- part power/stop --><strong>Smoke or flames?</strong> Get out and call 911. <strong>Burning smell, sparks, water on the floor or near the plug, or a hot or scorched plug?</strong> Don't touch the freezer or its plug. <strong>Tripped breaker?</strong> Don't reset it. <a href="#safety">Follow the safety steps</a>.<!-- /part --></p>
+        <p><!-- part cooling/food-freezer --><strong>Food thawing?</strong> If the freezer is safe to touch, move it to a working freezer or a cooler with ice. Throw out meat and other perishable food that has been above 40°F for more than 2 hours, or if you can't tell how long.<!-- /part --></p>
+        <table role="table" class="v2-table v2-table--plain v2-table--3col art-signs">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Cause</th><th scope="col" role="columnheader">What you notice</th><th scope="col" role="columnheader">How sure can you be?</th></tr></thead>
+        <tbody role="rowgroup">
+        <tr role="row"><td role="rowheader">Defrost system, on a frost-free model</td><td role="cell">Cooling fades over days, ice on the back wall</td><td role="cell">Fairly. It freezes for a day or two after a <a href="article-freezer-not-freezing-placentia.html#thaw">full thaw</a>, then fails again.</td></tr>
+        <tr role="row"><td role="rowheader">Evaporator fan</td><td role="cell">No air or sound after a second check, no frost</td><td role="cell">Fairly, if the door switch works</td></tr>
+        <tr role="row"><td role="rowheader">Thermostat or control board</td><td role="cell">Motor rests too long, or never runs</td><td role="cell">Needs a meter</td></tr>
+        <tr role="row"><td role="rowheader">Door seal</td><td role="cell">Frost in one spot near the edge</td><td role="cell">Very. The paper slides out there.</td></tr>
+        <tr role="row"><td role="rowheader">Refrigerant leak</td><td role="cell">Weeks of slow decline, motor never rests</td><td role="cell">Needs a technician with EPA certification</td></tr>
         </tbody>
         </table>
         <p>Adding refrigerant without repairing the leak only buys time.</p>
@@ -452,17 +455,19 @@
         
         <section class="art-sec" id="safety">
         <h2>When to stop</h2>
-        <ul class="art-list">
+        <ul class="art-list" role="list">
+        <!-- part cooling/signs -->
         <li><strong>Smoke or flames:</strong> get out and call 911.</li>
         <li><strong>Burning smell or sparks:</strong> switch off the breaker only if that is safe, leave it off and call us. If it continues, or the breaker isn't safe to reach, get out and call 911.</li>
         <li><strong>A breaker that tripped by itself:</strong> don't reset it. Leave it off, move perishable food somewhere cold and call us.</li>
         <li><strong>No lights or display:</strong> it may have no power, or a control may have failed. Treat it as live, and keep covers and grilles closed.</li>
         <li><strong>Water on the floor or near the plug or cord, or a hot or scorched plug, cord or outlet:</strong> stay out of any water, and don't touch the freezer, plug or outlet. Switch off the breaker only from a dry spot, leave it off and call us.</li>
+        <!-- /part -->
         </ul>
-        <p>With any of these except a tripped breaker or a dark display, leave the food where it is until a technician or the fire department says the freezer is safe.</p>
-        <p><strong>Then check the food.</strong> Throw out meat, fish, dairy, cooked food and other perishable food that has been above 40°F for more than 2 hours, or if you can't tell how long. Don't taste it to check.</p>
-        <p><strong>Is the power off?</strong> Keep the doors shut, unless you are moving the food. <a href="https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage">FoodSafety.gov</a> says a refrigerator keeps food safe for up to 4 hours without power, a full freezer for about 48 and a half-full one for about 24. That counts only if it was cold when the power went off. After 4 hours, throw out perishable food from the fridge, unless it was moved somewhere at 40°F or below in time.</p>
-        <p>For any hands-on step in this guide, the floor must be dry and the power off: unplug the freezer, or switch off its breaker if it is built in. With a breaker, open the door first so that the light is on, and check that it goes out as you switch the breaker. If you can't tell, or you don't know which breaker feeds it, stop and call us. Don't pull a built-in out of its cabinet.</p>
+        <p><!-- part cooling/leave-food -->With any of these except a tripped breaker or a dark display, leave the food where it is until a technician or the fire department says the freezer is safe.<!-- /part --></p>
+        <p><!-- part cooling/check-food --><strong>Then check the food.</strong> Go by a thermometer, because a display can be wrong. Without one, treat a freezer that isn't cooling as above 40°F. Throw out meat, fish, dairy, cooked food and other perishable food that has been above 40°F for more than 2 hours, or if you can't tell how long. Don't taste it to check.<!-- /part --></p>
+        <p><!-- part cooling/power-cut --><strong>Is the power off?</strong> Keep the doors shut, unless you are moving the food. <a href="https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage">FoodSafety.gov</a> says a refrigerator keeps food safe for up to 4 hours without power, a full freezer for about 48 and a half-full one for about 24. That counts only if it was cold when the power went off. After 4 hours, throw out perishable food from the fridge, unless it was moved somewhere at 40°F or below in time.<!-- /part --></p>
+        <p><!-- part cooling/hands-on -->For any hands-on step in this guide, the floor must be dry and the power off: unplug the freezer, or switch off its breaker if it is built in. With a breaker, open the door first so that the light is on, and check that it goes out as you switch the breaker. If you can't tell, or you don't know which breaker feeds it, stop and call us. Don't pull a built-in out of its cabinet.<!-- /part --></p>
         <p>With a dry floor and none of the signs above, a few things are fine with the power on: changing a setting, reading the temperature, looking, moving a few items of food, testing the door with a strip of paper, pressing only the door switch, and listening for the fan without reaching toward it.</p>
         </section>
         
@@ -472,23 +477,23 @@
         <table class="v2-table art-cost">
         <thead><tr><th scope="col">Repair</th><th scope="col">Typical range</th></tr></thead>
         <tbody>
-        <tr><td>Diagnostic visit at shops in the area<small>Ours is $99</small></td><td>$75 &ndash; $100</td></tr>
-        <tr><td>Door seal<small>Torn, hard or warped</small></td><td>$100 &ndash; $180</td></tr>
-        <tr><td>Defrost heater or thermostat<small>Ice on the back wall</small></td><td>$100 &ndash; $250</td></tr>
-        <tr><td>Thermostat<small>Runs too little or too much</small></td><td>$120 &ndash; $220</td></tr>
-        <tr><td>Evaporator fan motor<small>No air from the vents</small></td><td>$150 &ndash; $300</td></tr>
-        <tr><td>Control board<small>Electronic models</small></td><td>$200 &ndash; $350</td></tr>
-        <tr><td>Refrigerant leak<small>Depends on where it leaks</small></td><td>$200 &ndash; $450+</td></tr>
+        <tr><td role="rowheader">Diagnostic visit at shops in the area<small>Ours is $99</small></td><td>$75 &ndash; $100</td></tr>
+        <tr><td role="rowheader">Door seal<small>Torn, hard or warped</small></td><td>$100 &ndash; $180</td></tr>
+        <tr><td role="rowheader">Defrost heater or thermostat<small>Ice on the back wall</small></td><td>$100 &ndash; $250</td></tr>
+        <tr><td role="rowheader">Thermostat<small>Runs too little or too much</small></td><td>$120 &ndash; $220</td></tr>
+        <tr><td role="rowheader">Evaporator fan motor<small>No air from the vents</small></td><td>$150 &ndash; $300</td></tr>
+        <tr><td role="rowheader">Control board<small>Electronic models</small></td><td>$200 &ndash; $350</td></tr>
+        <tr><td role="rowheader">Refrigerant leak<small>Depends on where it leaks</small></td><td>$200 &ndash; $450+</td></tr>
         </tbody>
         </table>
-        <p class="art-src">Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</p>
-        <p>Every repair carries a warranty of 90 days on parts and 30 days on labor. See our <a href="../pages/testimonials.html">177 Google reviews, rated 5.0</a>.</p>
+        <p class="art-src"><!-- part any/estimates -->Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.<!-- /part --></p>
+        <p><!-- part any/warranty -->Every repair carries a warranty of 90 days on parts and 30 days on labor.<!-- /part --> See our <a href="../pages/testimonials.html">177 Google reviews, rated 5.0</a>.</p>
         <p class="art-links"><a href="article-freezer-cost-rancho-santa-margarita.html">All freezer repair costs</a> <a href="../pages/freezer-repair-orange-county.html">Freezer repair in Orange County</a></p>
         </section>
         
         <section class="art-sec" id="replace">
         <h2>Repair it or replace it?</h2>
-        <ul class="art-list">
+        <ul class="art-list" role="list">
         <li><strong>Under 12 years old, and a fan, seal, thermostat or defrost part:</strong> repair it.</li>
         <li><strong>Compressor or refrigerant leak, and older than 12 years:</strong> compare the quote with a new freezer. Most other repairs still make sense at that age.</li>
         <li><strong>A full freezer of food at risk:</strong> count the value of the food too. A quick repair can save more than it costs.</li>
@@ -509,11 +514,11 @@
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">Can I replace the door seal myself?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">Many people can, if the seal simply pushes into a groove. Get the part for your exact model. Smoke or flames? Get out and call 911. Burning smell, sparks, water on the floor or near the plug, or a hot or scorched plug? Don't touch the freezer or its plug. Tripped breaker? Don't reset it. <a href="#safety">Follow the safety steps</a> on this page. Otherwise, unplug the freezer first (built-in: switch off its breaker and see the inside light go out; if you can't tell, stop and call us). If the door is bent, a new seal won't fix it.</div>
+          <div class="faq-a">Many people can, if the seal simply pushes into a groove. Get the part for your exact model. <!-- part power/stop where=" on this page" --><strong>Smoke or flames?</strong> Get out and call 911. <strong>Burning smell, sparks, water on the floor or near the plug, or a hot or scorched plug?</strong> Don't touch the freezer or its plug. <strong>Tripped breaker?</strong> Don't reset it. <a href="#safety">Follow the safety steps</a> on this page.<!-- /part --> Otherwise, unplug the freezer first <!-- part cooling/built-in-short -->(built-in: switch off its breaker and see the inside light go out; if you can't tell, stop and call us)<!-- /part -->. If the door is bent, a new seal won't fix it.</div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">Should I empty it before the technician comes?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">Smoke or flames? Get out and call 911. Burning smell, sparks, water on the floor or near the plug, or a hot or scorched plug? Don't touch the freezer or its plug. Tripped breaker? Don't reset it. <a href="#safety">Follow the safety steps</a> on this page. If the freezer is warming up and safe to touch, move the food. Throw out meat and other perishable food that has been above 40°F for more than 2 hours, or if you can't tell how long. If it is still frozen, leave the door closed until we arrive. If the floor is dry, clear the space in front of it. Leave the frost in place so that we can see it.</div>
+          <div class="faq-a"><!-- part power/stop where=" on this page" --><strong>Smoke or flames?</strong> Get out and call 911. <strong>Burning smell, sparks, water on the floor or near the plug, or a hot or scorched plug?</strong> Don't touch the freezer or its plug. <strong>Tripped breaker?</strong> Don't reset it. <a href="#safety">Follow the safety steps</a> on this page.<!-- /part --> If the freezer is warming up and safe to touch, move the food. <!-- part cooling/discard-frozen -->Throw out meat and other perishable food that has been above 40°F for more than 2 hours, or if you can't tell how long.<!-- /part --> If it is still frozen, leave the door closed until we arrive. If the floor is dry, clear the space in front of it. Leave the frost in place so that we can see it.</div>
         </div>
         </div>
         </section>
@@ -522,7 +527,7 @@
         <h2>A visit in Westminster</h2>
         <p>We test before we name a part, and you get a written quote before any work. We repair chest, upright and built-in freezers, and the freezer part of a refrigerator.</p>
         <p><strong>Have ready:</strong> the model number, the temperature inside, and when the food started to soften.</p>
-        <p>We're open Mon–Sat, 8am–7pm, and Sunday by appointment. Outside those hours, keep the food at 40°F or below (<a href="#safety">when to throw it out</a>) and <a href="../pages/contact.html">send a request</a>.</p>
+        <p><!-- part any/hours -->We're open Mon–Sat, 8am–7pm, and Sunday by appointment.<!-- /part --> Outside those hours, keep the food at 40°F or below (<a href="#safety">when to throw it out</a>) and <a href="../pages/contact.html">send a request</a>.</p>
         <p class="art-links"><a href="../pages/appliance-repair-westminster-ca.html">Appliance repair in Westminster</a> <a href="../pages/blog/freezer.html">More freezer guides</a></p>
         <p class="art-links art-jump"><a href="#pick-title">All symptoms</a> <a href="#costs">Repair costs</a> <a href="#faq">FAQs</a></p>
         </section>

@@ -4,7 +4,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { checkRules, checkCopies, RULES } = require('./guide-rules');
+const { checkRules, checkCopies, checkMarkup, RULES } = require('./guide-rules');
 const { loadParts, render, stamp, stampFaq } = require('../scripts/lib/guide-parts');
 
 const parts = loadParts(path.resolve(__dirname, '..'));
@@ -28,6 +28,9 @@ const CASES = {
   'gas-not-only-smell': ['cooktop', page('<p>If you don\'t smell gas, go on.</p>'), page(`<p>${part('gas/before-power')}</p>`)],
   'gas-both-outcomes': ['cooktop', page(`<p>${gasStop} Try the burner once. If it doesn't light, turn the knob to Off.</p>`), page(`<p>${gasStop} Try the burner once. ${part('gas/did-not-light')}</p>`)],
   'gas-one-try': ['cooktop', page(`<p>${gasStop} Try the burner.</p>`), page(`<p>${gasStop} Try the burner once. ${part('gas/did-not-light')}</p>`)],
+  'gas-lit-clicks': ['cooktop', page(row('One lit burner keeps clicking', `${leak} If not, follow the checklist once.`)), page(row('One lit burner keeps clicking', `${leak} If not, turn the knob to Off, leave it off and call us.`))],
+  'gas-lock': ['cooktop', page(row('Locked', `${leak} If not, unlock it as your guide shows.`)), page(row('Locked', `${leak} ${part('cooktop/lock')}`))],
+  'gas-cap': ['cooktop', page(`<p>${gasStop} Lift off the grate and the burner cap.</p>`), page(`<p>${gasStop} Lift off the grate and the burner cap. ${part('cooktop/cap-stuck')}</p>`)],
   'gas-pilot': ['cooktop', page(`<p>${gasStop} Turn every knob to Off. Has the pilot gone out? ${leak}</p>`), page(`<p>${gasStop} Has the pilot gone out? Treat it as a gas leak. If not, turn every knob to Off.</p>`)],
   'gas-no-flame-by-hand': ['cooktop', page('<p>You can use a lighter.</p>'), page('<p>Don\'t use a match or lighter.</p>')],
   'gas-can-flow': ['cooktop', page('<p>Here gas keeps flowing.</p>'), page('<p>Here gas can keep flowing.</p>')],
@@ -82,6 +85,14 @@ test('a copy outside its part lines, or nearly the same as a part, is reported',
   assert.equal(found(`<p>${part('cooling/discard')}</p>`), 1);
   assert.equal(found('<p>Throw out perishable food that has been above 40°F for more than 3 hours, or if you can\'t tell how long.</p>'), 1);
   assert.equal(found('<p><!-- own -->Throw out perishable food that was above 40°F for more than 2 hours, or if you can\'t tell.<!-- /own --></p>'), 0);
+});
+
+test('a list or a table that a screen reader would lose is reported', () => {
+  const table = (attrs, cell) => `<table ${attrs}><tbody><tr><td${cell}>Smoke</td><td>Get out.</td></tr></tbody></table>`;
+  assert.equal(checkMarkup('guide', '<ul class="art-list"><li>One</li></ul>').length, 1);
+  assert.equal(checkMarkup('guide', table('class="v2-table art-read"', '')).length, 1);
+  assert.equal(checkMarkup('guide', table('class="v2-table v2-table--3col"', ' role="rowheader"')).length, 1);
+  assert.equal(checkMarkup('guide', `<ul class="art-list" role="list"><li>One</li></ul>${table('role="table" class="v2-table v2-table--3col"', ' role="rowheader"')}`).length, 0);
 });
 
 test('a marked copy is rewritten from its part, and the JSON-LD answer from the page', () => {

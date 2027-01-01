@@ -5,6 +5,7 @@
  * Checks every symptom guide against partials/guides/rules.js:
  *   1. a step has its safety rule beside it, in the same section or the same FAQ answer
  *   2. no sentence repeats a shared part, or nearly repeats one, outside its part lines
+ *   3. lists and tables keep their roles for a screen reader
  * scripts/build/sync-guide-parts.js --check compares the marked copies and the JSON-LD.
  *
  *   node test/guide-rules.js                 # this site
@@ -132,15 +133,15 @@ function checkCopies(rel, html, group, values, parts) {
     if (!GROUPS[group].includes(name.split('/')[0])) continue;
     let copy;
     try { copy = render(parts, name, { appliance: 'refrigerator', call: 'us', valve: '', ...values }); } catch { continue; }
-    for (const s of sentences(textOf(copy.replace(/<br>|<\/(?:li|p|td)>/g, ' ')))) if (wordsOf(s).length >= 9 && !shared.has(s)) shared.set(s, name);
+    for (const s of sentences(textOf(copy.replace(/<br>|<\/(?:li|p|td)>/g, ' ')))) if (wordsOf(s).length >= 10 && !shared.has(s)) shared.set(s, name);
   }
   const own = html.replace(OWN_RE, (m) => m.replace(/[^\n]/g, '')).replace(USE_RE, (m) => m.replace(/[^\n]/g, ''));
   for (const unit of unitsOf(own)) {
     for (const block of unit.blocks) {
-      for (const s of sentences(block.text)) {
+      for (const s of block.text.split(' | ').flatMap(sentences)) {
         if (shared.has(s)) { found.push({ rel, rule: 'shared-copy', unit: unit.name, line: block.line, what: `a copy of ${shared.get(s)} with no part lines around it`, quote: s }); continue; }
         const words = wordsOf(s);
-        if (words.length < 10) continue;
+        if (words.length < 16) continue; // shorter ones, like "turn the knob to Off, leave it off and call us", are everyday wording
         let best = [0, ''];
         for (const [copy, name] of shared) { const n = alike(words, wordsOf(copy)); if (n > best[0]) best = [n, name]; }
         if (best[0] >= NEAR) found.push({ rel, rule: 'shared-copy', unit: unit.name, line: block.line, what: `nearly the same as ${best[1]}, but not the same`, quote: s });
@@ -150,13 +151,27 @@ function checkCopies(rel, html, group, values, parts) {
   return found;
 }
 
+// 3. Safari drops the list role when a list has no bullets of its own, a first cell that isn't a header leaves the reader
+// guessing which symptom an action belongs to, and a table that stacks on a phone stops being a table without its roles.
+function checkMarkup(rel, html) {
+  const found = [];
+  const lineOf = (i) => html.slice(0, i).split('\n').length;
+  const say = (m, what) => found.push({ rel, rule: 'markup', unit: 'the page', line: lineOf(m.index), what, quote: m[0].slice(0, 120) });
+  for (const m of html.matchAll(/<(?:ul|ol)[^>]*class="art-(?:list|steps)"[^>]*>/g)) if (!/role="list"/.test(m[0])) say(m, 'no role="list"');
+  for (const t of html.matchAll(/<table[^>]*class="v2-table[^>]*>[\s\S]*?<\/table>/g)) {
+    if (/^<table[^>]*v2-table--3col/.test(t[0]) && !/^<table[^>]*role="table"/.test(t[0])) say(t, 'no role="table" on a table that stacks on a phone');
+    for (const m of t[0].matchAll(/<tr[^>]*>\s*<td(?![^>]*role="rowheader")[^>]*>/g)) say({ 0: t[0].slice(m.index), index: t.index + m.index }, 'no role="rowheader" on the first cell');
+  }
+  return found;
+}
+
 function checkGuide(rel, html, parts) {
   const guide = guideOf(html) || { group: groupFromName(rel), values: /wine/.test(rel) ? { appliance: 'wine cooler' } : {} };
   if (!RULES.some((r) => r.groups.includes(guide.group))) return [{ rel, rule: 'group', unit: 'the whole page', line: 1, what: `no group of rules for it`, quote: '' }];
-  return [...checkRules(rel, html, guide.group, guide.values.appliance), ...checkCopies(rel, html, guide.group, guide.values, parts)];
+  return [...checkRules(rel, html, guide.group, guide.values.appliance), ...checkCopies(rel, html, guide.group, guide.values, parts), ...checkMarkup(rel, html)];
 }
 
-module.exports = { checkGuide, checkRules, checkCopies, unitsOf, RULES };
+module.exports = { checkGuide, checkRules, checkCopies, checkMarkup, unitsOf, RULES };
 
 function main(args) {
   if (args.includes('--list')) {

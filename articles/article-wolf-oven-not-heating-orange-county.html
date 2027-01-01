@@ -181,7 +181,7 @@
         <div class="nav-links">
           <a href="../pages/about.html">About</a>
           <div class="nav-dropdown">
-            <a href="../pages/services.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Services <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
+            <a href="../pages/services.html" class="nav-dropdown-toggle" aria-expanded="false">Services <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
             <div class="nav-dropdown-menu" style="max-height:calc(100vh - 64px);overflow-y:auto;">
               <a href="../pages/refrigerator-repair-orange-county.html">Refrigerator Repair</a>
               <a href="../pages/washer-repair-orange-county.html">Washer Repair</a>
@@ -196,7 +196,7 @@
             </div>
           </div>
           <div class="nav-dropdown">
-            <a href="../pages/services.html#brands" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Brands <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
+            <a href="../pages/services.html#brands" class="nav-dropdown-toggle" aria-expanded="false">Brands <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
             <div class="nav-dropdown-menu nav-dropdown-menu--brands" style="width:max-content;max-width:calc(100vw - 32px);padding:14px 16px 6px;left:-16px;max-height:calc(100vh - 64px);overflow-y:auto;">
               <div style="display:flex;gap:0;align-items:flex-start;">
                 <div>
@@ -229,7 +229,7 @@
             </div>
           </div>
           <div class="nav-dropdown" style="position:static;">
-            <a href="../pages/service-areas.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Service Areas <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
+            <a href="../pages/service-areas.html" class="nav-dropdown-toggle" aria-expanded="false">Service Areas <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
             <div class="nav-dropdown-menu nav-dropdown-menu--areas" style="width:max-content;max-width:calc(100vw - 32px);padding:14px 16px 6px;left:50%;transform:translateX(-50%);top:calc(50% + 18px);max-height:calc(100vh - 64px);overflow-y:auto;">
               <div style="display:flex;flex-wrap:wrap;gap:0;align-items:flex-start;">
                 <div role="group" aria-labelledby="nav-region-central-oc">
@@ -338,6 +338,7 @@
   </div>
 
   <main id="main" tabindex="-1" class="v2">
+  <!-- guide oven -->
   <svg class="v2-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
     <symbol id="v2-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z"/></symbol>
     <symbol id="v2-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
@@ -374,10 +375,12 @@
 
   <div class="art-start">
     <div class="v2-wrap">
+      <!-- part gas/lead -->
       <div class="art-stop art-gas" id="gas-warning" role="note">
         <h2 id="gas-lead">Smell or hear gas? Leave now.</h2>
-        <p>Touch nothing on your way out: no switch, phone, flame or car. From well away, call your gas company or 911, not us. SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>. Stay out until they say so.</p>
+        <p>Touch nothing on your way out: no switch, phone, flame or car. From well away, call your gas company or 911 (or your local number), not us. SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>. Stay out until they say so.</p>
       </div>
+      <!-- /part -->
       <nav class="art-pick" aria-labelledby="pick-title">
         <h2 id="pick-title">What is the oven doing?</h2>
         <ul>
@@ -400,17 +403,17 @@
 
         <section class="art-sec" id="how-it-works">
         <h2>Gas or electric? Check the model number first</h2>
-        <p class="art-stopline"><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.</p>
+        <p class="art-stopline"><!-- part gas/stop --><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<!-- /part --></p>
         <p>A Wolf with gas burners on top can still have an electric oven. With the oven off and cool, open its door and look for the tag. On gas GR and dual-fuel ranges, it is under the control panel at the far right. On wall ovens, look at the frame, under the control panel or near the bottom trim.</p>
         <table class="v2-table v2-table--plain art-series">
         <caption class="sr-only">Gas or electric? Check the model number first (columns: Model number; What heats the oven)</caption>
         <thead><tr><th scope="col">Model number</th><th scope="col">What heats the oven</th></tr></thead>
         <tbody>
-        <tr><td>DF (dual fuel)</td><td>Electricity. The cooktop is gas.</td></tr>
-        <tr><td>GR (gas range)</td><td>Gas, lit by a spark. You hear clicking, then sometimes a whoosh.</td></tr>
-        <tr><td>R (older gas range)</td><td>Gas, lit by an igniter that glows. The tag is under a burner pan, so go by the look: open burners and a black toggle switch for the light.</td></tr>
-        <tr><td>SO, DO and other wall ovens</td><td>Electricity</td></tr>
-        <tr><td>IR (induction range)</td><td>Electricity</td></tr>
+        <tr><td role="rowheader">DF (dual fuel)</td><td>Electricity. The cooktop is gas.</td></tr>
+        <tr><td role="rowheader">GR (gas range)</td><td>Gas, lit by a spark. You hear clicking, then sometimes a whoosh.</td></tr>
+        <tr><td role="rowheader">R (older gas range)</td><td>Gas, lit by an igniter that glows. The tag is under a burner pan, so go by the look: open burners and a black toggle switch for the light.</td></tr>
+        <tr><td role="rowheader">SO, DO and other wall ovens</td><td>Electricity</td></tr>
+        <tr><td role="rowheader">IR (induction range)</td><td>Electricity</td></tr>
         </tbody>
         </table>
         <p>Can't tell? Call us. Don't turn the oven on to find out.</p>
@@ -419,8 +422,8 @@
 
         <section class="art-sec" id="recalls">
         <h2>Wolf recalls to check</h2>
-        <p class="art-stopline"><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks anywhere but the igniter, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.</p>
-        <ul class="art-list">
+        <p class="art-stopline"><!-- part oven/stop sparks="sparks anywhere but the igniter" --><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks anywhere but the igniter, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.<!-- /part --></p>
+        <ul class="art-list" role="list">
         <li><strong>Wolf and Wolf Gourmet gas ranges,</strong> 30 to 60 inches wide, sold from January 1996 to June 2001. The oven and broiler can light late, which can burn you or start a fire. Stop using both until the range is repaired. The repair is free. The 2001 notice has the serial numbers and who to call, by purchase date.</li>
         <li><strong>P48, PS48 and R48 gas ranges,</strong> sold from 1998 to June 2008. The small 18-inch oven can light late, and flames can flash out when you open its door. Stop using that oven until it's repaired. The notice says the large oven and the burners can still be used. The repair is free: call Wolf at <a class="nb" href="tel:+18666436408">(866) 643-6408</a>.</li>
         <li><strong>Some dual-fuel ranges with a griddle,</strong> 36, 48 and 60 inches wide, sold from August 2020 to September 2024. A spill can make the griddle turn on by itself. Stop using the range until it's repaired. The repair is free: call Wolf at <a class="nb" href="tel:+18002007820">800-200-7820</a>.</li>
@@ -432,7 +435,7 @@
 
         <section class="art-sec" id="gas-oven">
         <h2>The gas oven won't light</h2>
-        <p class="art-stopline"><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks anywhere but the igniter, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.</p>
+        <p class="art-stopline"><!-- part oven/stop sparks="sparks anywhere but the igniter" --><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks anywhere but the igniter, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.<!-- /part --></p>
         <p>Turn it off, leave it off and call us. Wolf says to stop using a gas oven that doesn't light until it is repaired. Don't test it again, don't use a match or lighter, and don't open anything to look.</p>
         <p>For comparison, a healthy GR oven lights within 40 seconds, and an older one in about 30 to 45 seconds.</p>
         <h3>Cause 1: a weak bake igniter</h3>
@@ -456,19 +459,19 @@
 
         <section class="art-sec" id="diy-checks">
         <h2 id="dual-fuel">Electric oven is cold: safe checks before you call</h2>
-        <p class="art-stopline"><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.</p>
+        <p class="art-stopline"><!-- part oven/stop --><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.<!-- /part --></p>
         <p><strong>Electric ovens only.</strong> Gas burners on top don't tell you which you have. Not sure? <a href="#how-it-works">Check the model number</a>, and don't turn the oven on to find out. Gas oven? <a href="#gas-oven">Go here</a>.</p>
         <p><strong>A dual-fuel range with a griddle, sold from August 2020 to September 2024?</strong> It may be recalled. Stop using it, don't restart it, and <a href="#recalls">check the recall</a> first.</p>
-        <p><strong>Has the breaker tripped?</strong> Don't reset it. Leave it and the oven off, and call us.</p>
+        <p><!-- part oven/breaker --><strong>Has the breaker tripped?</strong> Don't reset it. Leave it and the oven off, and call us.<!-- /part --></p>
         <p>These checks change settings and touch nothing inside:</p>
-        <ol class="art-steps">
+        <ol class="art-steps" role="list">
         <li><strong>Is it only preheating?</strong> LO on the display isn't an error. Wolf says it means the oven is heating up.</li>
         <li><strong>Is the clock set?</strong> The ovens of the DF3050, DF3650, DF4850 and DF6050 won't turn on until it is.</li>
         <li><strong>Is the knob in place?</strong> Pull the oven's temperature knob straight out and push it back in fully.</li>
         <li><strong>Is a special mode on?</strong> SAb means Sabbath mode. Showroom mode is for shops, and the oven doesn't heat. Wolf's page on ovens that don't heat, linked below, has the steps for each model.</li>
         <li><strong>Is the door closed?</strong> Check that no rack or pan is holding it open.</li>
         </ol>
-        <p><strong>Still cold, not tripped and not <a href="#recalls">recalled</a>?</strong> Wolf suggests a restart. Do it once: turn the oven and every burner off, switch the breaker off for 30 seconds, then on again. If it trips, leave it off and call us. Set the clock again, then try bake. If it isn't clearly getting warm after 10 minutes, turn it off, leave it off and call us. Any sign of gas, smoke, sparks or a burning smell while you try it? Go by the red box above.</p>
+        <p><strong>Still cold, not tripped and not <a href="#recalls">recalled</a>?</strong> Wolf suggests a restart. Do it once: turn the oven and every burner off, switch the breaker off for 30 seconds, then on again. If it trips, leave it off and call us. Set the clock again, then try bake. <!-- part oven/not-warm -->If it isn't clearly getting warm after 10 minutes, turn it off, leave it off and call us.<!-- /part --> <!-- part oven/trying -->Any sign of gas, smoke, sparks or a burning smell while you try it? Go by the red box above.<!-- /part --></p>
         <h3>Cause 3: a broken bake element</h3>
         <p>The bake element sits under the oven floor, so there is nothing to see and nothing to lift. Broil may still work, because it has an element of its own. Don't keep using the oven on broil.</p>
         <h3>Cause 5: a control or relay board</h3>
@@ -479,7 +482,7 @@
 
         <section class="art-sec" id="temperature">
         <h2>It heats slowly, or to the wrong temperature</h2>
-        <p class="art-stopline"><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.</p>
+        <p class="art-stopline"><!-- part oven/stop --><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.<!-- /part --></p>
         <p><strong>Gas oven:</strong> a slow preheat is an early sign of a weak igniter. Turn it off, leave it off and call us. Unlit gas can collect and flare when it catches.</p>
         <p><strong>Electric oven:</strong> Much hotter than you set it, or shutting off by itself? Turn it off, leave it off and call us. If it only falls a little short, book a visit.</p>
         <h3>Cause 4: the temperature sensor</h3>
@@ -489,20 +492,20 @@
 
         <section class="art-sec" id="display">
         <h2>A flashing light or a message</h2>
-        <p class="art-stopline"><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.</p>
+        <p class="art-stopline"><!-- part oven/stop --><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.<!-- /part --></p>
         <p><strong>A dual-fuel range with a griddle, sold from August 2020 to September 2024?</strong> It may be recalled. Stop using it, don't restart it, and <a href="#recalls">check the recall</a> first.</p>
-        <p><strong>Has the breaker tripped?</strong> Don't reset it. Leave it and the oven off, and call us.</p>
-        <table class="v2-table v2-table--plain v2-table--3col art-signs">
+        <p><!-- part oven/breaker --><strong>Has the breaker tripped?</strong> Don't reset it. Leave it and the oven off, and call us.<!-- /part --></p>
+        <table role="table" class="v2-table v2-table--plain v2-table--3col art-signs">
         <caption class="sr-only">A flashing light or a message (columns: You see; What it means; What to do)</caption>
-        <thead><tr><th scope="col">You see</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
-        <tbody>
-        <tr><td>LO</td><td>An electric oven is preheating</td><td>Nothing. It isn't a fault.</td></tr>
-        <tr><td>The red preheat light on a gas range flashes</td><td>The flame was lost, or the oven failed to light and locked itself out</td><td>Turn it off, leave it off and call us.</td></tr>
-        <tr><td>Steady dashes on a dual-fuel range</td><td>It's waiting for a temperature</td><td>Not recalled, and the breaker hasn't tripped? Set one, or touch Start.</td></tr>
-        <tr><td>Blinking dashes, a flashing temperature or a blank knob</td><td>The clock may not be set, or the knob may not be making contact</td><td>Do the <a href="#diy-checks">electric oven checks</a> once. If it stays, turn the oven off and call us.</td></tr>
-        <tr><td>SAb</td><td>Sabbath mode</td><td>Turn the oven's selector to Off to leave it.</td></tr>
-        <tr><td>Any error message</td><td>A fault that needs testing</td><td>Write it down, turn the oven off and call us.</td></tr>
-        <tr><td>Nothing at all</td><td>No power, or a failed control. It can still give a shock.</td><td>Touch nothing inside. If the breaker has tripped, don't reset it. Leave it and the oven off, and call us. If not, an electric oven that isn't <a href="#recalls">recalled</a> can have the <a href="#diy-checks">one restart</a>. With a gas oven, turn it off and call us.</td></tr>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">You see</th><th scope="col" role="columnheader">What it means</th><th scope="col" role="columnheader">What to do</th></tr></thead>
+        <tbody role="rowgroup">
+        <tr role="row"><td role="rowheader">LO</td><td role="cell">An electric oven is preheating</td><td role="cell">Nothing. It isn't a fault.</td></tr>
+        <tr role="row"><td role="rowheader">The red preheat light on a gas range flashes</td><td role="cell">The flame was lost, or the oven failed to light and locked itself out</td><td role="cell">Turn it off, leave it off and call us.</td></tr>
+        <tr role="row"><td role="rowheader">Steady dashes on a dual-fuel range</td><td role="cell">It's waiting for a temperature</td><td role="cell">Not recalled, and the breaker hasn't tripped? Set one, or touch Start.</td></tr>
+        <tr role="row"><td role="rowheader">Blinking dashes, a flashing temperature or a blank knob</td><td role="cell">The clock may not be set, or the knob may not be making contact</td><td role="cell">Do the <a href="#diy-checks">electric oven checks</a> once. If it stays, turn the oven off and call us.</td></tr>
+        <tr role="row"><td role="rowheader">SAb</td><td role="cell">Sabbath mode</td><td role="cell">Turn the oven's selector to Off to leave it.</td></tr>
+        <tr role="row"><td role="rowheader">Any error message</td><td role="cell">A fault that needs testing</td><td role="cell">Write it down, turn the oven off and call us.</td></tr>
+        <tr role="row"><td role="rowheader">Nothing at all</td><td role="cell">No power, or a failed control. It can still give a shock.</td><td role="cell">Touch nothing inside. <!-- part oven/breaker-short -->If the breaker has tripped, don't reset it. Leave it and the oven off, and call us.<!-- /part --> If not, an electric oven that isn't <a href="#recalls">recalled</a> can have the <a href="#diy-checks">one restart</a>. With a gas oven, turn it off and call us.</td></tr>
         </tbody>
         </table>
         <p class="art-src">Sources: <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/gr-gas-range-oven-preheat-indicator-light-flashing" target="_blank" rel="noopener">Wolf on flashing lights, gas</a> &middot; <a href="https://www.subzero-wolf.com/wolf/ranges/dual-fuel/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/wolf/dual-fuel-range-use-and-care-guide.pdf" target="_blank" rel="noopener">Wolf dual-fuel guide</a> &middot; <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/dual-fuel-oven-knob-not-functioning" target="_blank" rel="noopener">Wolf on oven knobs</a></p>
@@ -511,12 +514,12 @@
 
         <section class="art-sec" id="self-clean">
         <h2>Cold after a self-clean</h2>
-        <p class="art-stopline"><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.</p>
+        <p class="art-stopline"><!-- part oven/stop --><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<br><strong>Smoke or flames?</strong> Turn the oven off if safe, keep it shut, get out and call 911.<br><strong>Electrical burning smell, sparks, or heating by itself?</strong> If it could be gas, leave. If not, turn off the oven and, if safe, its breaker. Leave both off and call us. If it doesn't stop, or you can't do this safely, get out and call 911.<!-- /part --></p>
         <p>Only the electric ovens have this cycle. Wolf gives two reasons: the power was cut during the cycle, or the heat tripped a safety cut-out.</p>
         <p><strong>A dual-fuel range with a griddle, sold from August 2020 to September 2024?</strong> It may be recalled. Stop using it, don't restart it, and <a href="#recalls">check the recall</a> first.</p>
         <p>Check that the cycle has finished and the oven is cool.</p>
-        <p><strong>Has the breaker tripped?</strong> Don't reset it. Leave it and the oven off, and call us.</p>
-        <p><strong>Not tripped and not recalled?</strong> Do one restart: turn the oven and every burner off, switch the breaker off for 30 seconds, then on again. If it trips, leave it off and call us. Set the clock again, then try bake once. Any sign of gas, smoke, sparks or a burning smell while you try it? Go by the red box above.</p>
+        <p><!-- part oven/breaker --><strong>Has the breaker tripped?</strong> Don't reset it. Leave it and the oven off, and call us.<!-- /part --></p>
+        <p><strong>Not tripped and not recalled?</strong> Do one restart: turn the oven and every burner off, switch the breaker off for 30 seconds, then on again. If it trips, leave it off and call us. Set the clock again, then try bake once. <!-- part oven/trying -->Any sign of gas, smoke, sparks or a burning smell while you try it? Go by the red box above.<!-- /part --></p>
         <div class="art-call"><p><strong>Call us</strong> if it's still cold, with or without fan noise. Turn it off and leave it off. Wolf says an oven whose fans run without heat needs service.</p></div>
         <p class="art-src">Source: <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/no-heat-after-self-clean" target="_blank" rel="noopener">Wolf on no heat after self-clean</a></p>
         <p class="art-links art-jump"><a href="#pick-title">All symptoms</a> <a href="#repair-costs">Repair costs</a> <a href="#faq">FAQs</a></p>
@@ -524,16 +527,16 @@
 
         <section class="art-sec" id="five-causes">
         <h2>The 5 causes: diagnosis by symptom</h2>
-        <p class="art-stopline"><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.</p>
-        <table class="v2-table v2-table--plain v2-table--3col art-signs">
+        <p class="art-stopline"><!-- part gas/stop --><strong>Smell, hear or suspect gas?</strong> Leave and touch nothing: no knob, switch, phone or flame. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911.<!-- /part --></p>
+        <table role="table" class="v2-table v2-table--plain v2-table--3col art-signs">
         <caption class="sr-only">The 5 causes: diagnosis by symptom (columns: Cause; Which oven; What you notice)</caption>
-        <thead><tr><th scope="col">Cause</th><th scope="col">Which oven</th><th scope="col">What you notice</th></tr></thead>
-        <tbody>
-        <tr><td><strong>1. Weak bake igniter</strong></td><td>Gas</td><td>Slow preheat for weeks, then no heat. An older one may glow with no flame.</td></tr>
-        <tr><td><strong>2. Failed gas valve</strong></td><td>Gas</td><td>The igniter works, but no flame follows</td></tr>
-        <tr><td><strong>3. Broken bake element</strong></td><td>Dual fuel and wall</td><td>Cold on bake, while broil may still work</td></tr>
-        <tr><td><strong>4. Temperature sensor</strong></td><td>All</td><td>Wrong temperature, or it shuts off early</td></tr>
-        <tr><td><strong>5. Control or relay board</strong></td><td>All</td><td>No response, a setting that won't hold, or an odd display</td></tr>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Cause</th><th scope="col" role="columnheader">Which oven</th><th scope="col" role="columnheader">What you notice</th></tr></thead>
+        <tbody role="rowgroup">
+        <tr role="row"><td role="rowheader"><strong>1. Weak bake igniter</strong></td><td role="cell">Gas</td><td role="cell">Slow preheat for weeks, then no heat. An older one may glow with no flame.</td></tr>
+        <tr role="row"><td role="rowheader"><strong>2. Failed gas valve</strong></td><td role="cell">Gas</td><td role="cell">The igniter works, but no flame follows</td></tr>
+        <tr role="row"><td role="rowheader"><strong>3. Broken bake element</strong></td><td role="cell">Dual fuel and wall</td><td role="cell">Cold on bake, while broil may still work</td></tr>
+        <tr role="row"><td role="rowheader"><strong>4. Temperature sensor</strong></td><td role="cell">All</td><td role="cell">Wrong temperature, or it shuts off early</td></tr>
+        <tr role="row"><td role="rowheader"><strong>5. Control or relay board</strong></td><td role="cell">All</td><td role="cell">No response, a setting that won't hold, or an odd display</td></tr>
         </tbody>
         </table>
         </section>
@@ -545,19 +548,19 @@
         <caption class="sr-only">What does a Wolf oven repair cost in Orange County? (columns: Repair, parts and labor; Typical range)</caption>
         <thead><tr><th scope="col">Repair, parts and labor</th><th scope="col">Typical range</th></tr></thead>
         <tbody>
-        <tr><td>Diagnostic visit at shops in the area<small>All Wolf ovens. Ours is $99.</small></td><td>$95 &ndash; $150</td></tr>
-        <tr><td>Temperature sensor<small>Gas and electric ovens</small></td><td>$200 &ndash; $400</td></tr>
-        <tr><td>Bake igniter<small>Gas ovens</small></td><td>$250 &ndash; $450</td></tr>
-        <tr><td>Bake element<small>Dual-fuel ovens</small></td><td>$250 &ndash; $450</td></tr>
-        <tr><td>Gas safety valve<small>Gas ovens</small></td><td>$300 &ndash; $550</td></tr>
-        <tr><td>Control or relay board<small>Gas and dual-fuel ovens</small></td><td>$400 &ndash; $900</td></tr>
+        <tr><td role="rowheader">Diagnostic visit at shops in the area<small>All Wolf ovens. Ours is $99.</small></td><td>$95 &ndash; $150</td></tr>
+        <tr><td role="rowheader">Temperature sensor<small>Gas and electric ovens</small></td><td>$200 &ndash; $400</td></tr>
+        <tr><td role="rowheader">Bake igniter<small>Gas ovens</small></td><td>$250 &ndash; $450</td></tr>
+        <tr><td role="rowheader">Bake element<small>Dual-fuel ovens</small></td><td>$250 &ndash; $450</td></tr>
+        <tr><td role="rowheader">Gas safety valve<small>Gas ovens</small></td><td>$300 &ndash; $550</td></tr>
+        <tr><td role="rowheader">Control or relay board<small>Gas and dual-fuel ovens</small></td><td>$400 &ndash; $900</td></tr>
         </tbody>
         </table>
-        <p class="art-src">Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</p>
+        <p class="art-src"><!-- part any/estimates -->Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.<!-- /part --></p>
         <p>Most of these repairs cost far less than a new Wolf range. If several parts have failed at once, compare the written estimate with a quote to buy and install a similar model.</p>
-        <p>Every repair carries a warranty of 90 days on parts and 30 days on labor. See our <a href="../pages/testimonials.html">Google reviews</a>.</p>
+        <p><!-- part any/warranty -->Every repair carries a warranty of 90 days on parts and 30 days on labor.<!-- /part --> See our <a href="../pages/testimonials.html">Google reviews</a>.</p>
         <p class="art-links"><a href="../pages/wolf-appliance-repair-orange-county.html">Wolf appliance repair in Orange County</a> <a href="article-wolf-range-igniter-not-working-orange-county.html">Wolf range igniter not working</a></p>
-        <p><strong>Ready to call?</strong> Have the model number, what the display shows, and anything you noticed first, like a slow preheat or a recent power surge. We're open Mon–Sat, 8am–7pm, and Sunday by appointment. Outside those hours, <a href="../pages/contact.html">send a request</a>.</p>
+        <p><strong>Ready to call?</strong> Have the model number, what the display shows, and anything you noticed first, like a slow preheat or a recent power surge. <!-- part any/hours -->We're open Mon–Sat, 8am–7pm, and Sunday by appointment.<!-- /part --> Outside those hours, <a href="../pages/contact.html">send a request</a>.</p>
         </section>
 
         <section class="art-sec" id="faq">
@@ -565,34 +568,34 @@
         <div class="faq-list">
         <div class="faq-item open">
           <button type="button" class="faq-q" aria-expanded="true">Why is my Wolf oven not heating but the cooktop works?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">The two light separately. The cooktop has a spark igniter at each burner, and a gas oven has its own bake igniter. On a dual-fuel Wolf, the oven is electric, so it doesn't use the gas at all. On a gas Wolf, a weak bake igniter is the most common cause we see. If you smell gas, hear hissing or suspect a leak, touch nothing (no knob, switch, phone or flame), leave, and call your gas company or 911 from outside. If not, turn the oven off, leave it off and call us.</div>
+          <div class="faq-a">The two light separately. The cooktop has a spark igniter at each burner, and a gas oven has its own bake igniter. On a dual-fuel Wolf, the oven is electric, so it doesn't use the gas at all. On a gas Wolf, a weak bake igniter is the most common cause we see. <!-- part gas/if-leak -->If you smell gas, hear hissing or suspect a leak, touch nothing (no knob, switch, phone or flame), leave, and call your gas company or 911 from outside.<!-- /part --> If not, turn the oven off, leave it off and call us.</div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">How do I know if my Wolf oven bake igniter is bad?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">The usual signs are a preheat that got slower over several weeks, or a cold oven while the cooktop still works. On an older Wolf, you may have seen a dull orange glow with no flame. Glowing isn't the same as working. Don't test it again. If you smell gas, hear hissing or suspect a leak, touch nothing (no knob, switch, phone or flame), leave, and call your gas company or 911 from outside. If not, turn the oven off and call us, and we'll measure it.</div>
+          <div class="faq-a">The usual signs are a preheat that got slower over several weeks, or a cold oven while the cooktop still works. On an older Wolf, you may have seen a dull orange glow with no flame. Glowing isn't the same as working. Don't test it again. <!-- part gas/if-leak -->If you smell gas, hear hissing or suspect a leak, touch nothing (no knob, switch, phone or flame), leave, and call your gas company or 911 from outside.<!-- /part --> If not, turn the oven off and call us, and we'll measure it.</div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">Is it safe to use a Wolf oven that is not heating?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">No. On a gas oven, unlit gas can collect and flare. If you smell gas, hear hissing or suspect a leak, touch nothing (no knob, switch, phone or flame), leave, and call your gas company or 911 from outside. If not, turn it off and leave it off until it's checked. On an electric oven, leave it off and call us if the breaker has tripped. If it hasn't, <a href="#recalls">check the recalls</a>, because some dual-fuel ranges with a griddle shouldn't be used. After that, go through the <a href="#diy-checks">safe checks</a> on this page once, and leave it off if it still doesn't heat.</div>
+          <div class="faq-a">No. On a gas oven, unlit gas can collect and flare. <!-- part gas/if-leak -->If you smell gas, hear hissing or suspect a leak, touch nothing (no knob, switch, phone or flame), leave, and call your gas company or 911 from outside.<!-- /part --> If not, turn it off and leave it off until it's checked. On an electric oven, leave it off and call us if the breaker has tripped. If it hasn't, <a href="#recalls">check the recalls</a>, because some dual-fuel ranges with a griddle shouldn't be used. After that, go through the <a href="#diy-checks">safe checks</a> on this page once, and leave it off if it still doesn't heat.</div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">How much does it cost to fix a Wolf oven that is not heating in Orange County?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">Our diagnostic fee is $99, applied toward the repair if you proceed. A bake igniter runs $250 to $450, a gas safety valve $300 to $550, a bake element on a dual-fuel model $250 to $450, a temperature sensor $200 to $400, and a control or relay board $400 to $900. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</div>
+          <div class="faq-a">Our diagnostic fee is $99, applied toward the repair if you proceed. A bake igniter runs $250 to $450, a gas safety valve $300 to $550, a bake element on a dual-fuel model $250 to $450, a temperature sensor $200 to $400, and a control or relay board $400 to $900. <!-- part any/estimates -->Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.<!-- /part --></div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">Why does my Wolf dual fuel oven not heat when the gas burners work?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a">Its oven is electric, so the gas burners tell you nothing about it. If you smell gas, hear hissing or suspect a leak, touch nothing (no knob, switch, phone or flame), leave, and call your gas company or 911 from outside. If the breaker has tripped, don't reset it. Leave it and the oven off, and call us. If it's neither, <a href="#recalls">check the recalls</a> first, because some dual-fuel ranges with a griddle shouldn't be used. Then check the clock, the knob and the mode with the <a href="#diy-checks">safe checks</a> on this page. If those are fine, the likely causes are the bake element, the temperature sensor or the control board.</div>
+          <div class="faq-a">Its oven is electric, so the gas burners tell you nothing about it. <!-- part gas/if-leak -->If you smell gas, hear hissing or suspect a leak, touch nothing (no knob, switch, phone or flame), leave, and call your gas company or 911 from outside.<!-- /part --> <!-- part oven/breaker-short -->If the breaker has tripped, don't reset it. Leave it and the oven off, and call us.<!-- /part --> If it's neither, <a href="#recalls">check the recalls</a> first, because some dual-fuel ranges with a griddle shouldn't be used. Then check the clock, the knob and the mode with the <a href="#diy-checks">safe checks</a> on this page. If those are fine, the likely causes are the bake element, the temperature sensor or the control board.</div>
         </div>
         </div>
         <details class="v2-disc" id="sources">
         <summary>Sources for this guide</summary>
         <div>
-        <ul class="art-list">
+        <ul class="art-list" role="list">
         <li>Wolf, gas ovens: <a href="https://www.subzero-wolf.com/assistance/answers/wolf/gr-series-gas-range/gr-series-gas-bake-or-broil-burner-not-igniting" target="_blank" rel="noopener">GR ovens that don't light</a>, <a href="https://www.subzero-wolf.com/assistance/answers/gas-oven-bake-burner-not-working" target="_blank" rel="noopener">bake burner not working</a>, <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/gas-oven-delayed-ignition" target="_blank" rel="noopener">delayed ignition</a> and <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/gr-gas-range-oven-preheat-indicator-light-flashing" target="_blank" rel="noopener">flashing preheat light</a></li>
         <li>Wolf, electric ovens: <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/electric-oven-does-not-heat" target="_blank" rel="noopener">no heat</a>, <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/electric-oven-displays-lo" target="_blank" rel="noopener">LO on the display</a>, <a href="https://www.subzero-wolf.com/assistance/answers/wolf/dual-fuel-range/wolf-dual-fuel-range-does-not-turn-on" target="_blank" rel="noopener">range doesn't turn on</a>, <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/dual-fuel-oven-knob-not-functioning" target="_blank" rel="noopener">oven knobs</a>, <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/no-heat-after-self-clean" target="_blank" rel="noopener">after a self-clean</a> and the <a href="https://www.subzero-wolf.com/wolf/ranges/dual-fuel/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/wolf/dual-fuel-range-use-and-care-guide.pdf" target="_blank" rel="noopener">dual-fuel guide</a></li>
         <li>Wolf: <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/wolf-serial-tag-locations" target="_blank" rel="noopener">tag locations</a> and <a href="https://www.subzero-wolf.com/assistance/answers/wolf/common/wolf-model-number-key" target="_blank" rel="noopener">model number key</a></li>
         <li>U.S. Consumer Product Safety Commission: <a href="https://www.cpsc.gov/Recalls/2001/cpsc-wolf-range-co-inc-and-wolf-appliance-co-llc-announce-recall-of-gas-ranges" target="_blank" rel="noopener">2001 gas range recall</a>, <a href="https://www.cpsc.gov/Recalls/2008/wolf-appliance-recalls-gas-ranges-due-to-burn-hazard" target="_blank" rel="noopener">2008 gas range recall</a> and <a href="https://www.cpsc.gov/Recalls/2025/Wolf-Appliance-Recalls-Dual-Fuel-Ranges-with-Infrared-Griddles-Due-to-Burn-and-Fire-Hazards" target="_blank" rel="noopener">2024 dual-fuel recall</a></li>
-        <li>SoCalGas: <a href="https://www.socalgas.com/report-gas-leak" target="_blank" rel="noopener">what to do if you smell gas</a> and <a href="https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak" target="_blank" rel="noopener">the other signs of a leak</a></li>
+        <li><!-- part gas/sources -->SoCalGas: <a href="https://www.socalgas.com/report-gas-leak" target="_blank" rel="noopener">what to do if you smell gas</a> and <a href="https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak" target="_blank" rel="noopener">the other signs of a leak</a><!-- /part --></li>
         </ul>
         </div>
         </details>
