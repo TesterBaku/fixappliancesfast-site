@@ -1071,8 +1071,12 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .art-by { margin-top: 14px; color: var(--muted); font-size: 14px; }
 .v2 .art-hero .v2-hero-photo { min-height: 300px; }
 .v2 .art-start { background: var(--ice); padding: 0 var(--gut) clamp(28px, 3.6vw, 44px); }
-.v2 .art-stop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--col-gap); padding: 18px 22px; border: 1px solid #e3b8a8; border-radius: var(--r); background: #fff; font-size: 15px; line-height: 1.55; }
-.v2 .art-stop strong { color: #991b1b; }
+/* Alert strip: the urgent line first, sized to its own text, then the rest after a divider. Stacks on phones. */
+.v2 .art-stop { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; padding: 16px 22px 16px 62px; border: 1px solid #b91c1c; border-radius: var(--r); background: #fef2f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b91c1c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 22 20.5H2Z'/%3E%3Cpath d='M12 10v4.5M12 17.4v.1'/%3E%3C/svg%3E") 20px center / 28px no-repeat; color: #7f1d1d; font-size: 15px; line-height: 1.55; }
+.v2 .art-stop > :first-child { max-width: 22em; color: inherit; font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: 0; text-wrap: balance; }
+.v2 .art-stop > :last-child { margin-left: 24px; padding-left: 24px; border-left: 1px solid #e5a3a3; }
+.v2 .art-stop a { color: inherit; font-weight: 700; }
+.v2 .art-stop strong { color: inherit; }
 .v2 .art-pick { margin-top: 28px; }
 .v2 .art-note { max-width: 680px; margin-top: 16px; font-size: 15px; line-height: 1.55; }
 .v2 .art-note strong { color: var(--ink); }
@@ -1106,6 +1110,8 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .art-stopline { padding: 10px 14px; border: 1px solid #b91c1c; border-radius: var(--r); background: #fef2f2; color: #7f1d1d; font-size: 15px; line-height: 1.5; }
 .v2 .art-sec .art-stopline strong, .v2 .art-sec .art-stopline a { color: #7f1d1d; }
 .v2 .art-src { max-width: 600px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.v2 .art-src a, .v2 .art-sec [id="sources"] a { color: inherit; font-weight: 500; } /* sources stay quieter than the steps */
+.v2 .art-src a:hover, .v2 .art-sec [id="sources"] a:hover { color: var(--ember-dark); }
 .v2 .art-sec .v2-table { margin-top: 18px; }
 .v2 .art-sec .v2-table--plain td { vertical-align: top; }
 .v2 .art-sec .v2-table--plain td:first-child { white-space: normal; }
@@ -1132,15 +1138,21 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .art-help { margin-top: 20px; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--ice); font-size: 14px; line-height: 1.5; }
 .v2 .art-help strong { display: block; color: var(--ink); font-size: 16px; }
 .v2 .art-help .v2-btn { width: 100%; min-height: 44px; margin-top: 14px; padding: 10px 12px; font-size: 14px; }
-.v2 .art-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; }
-.v2 .art-jump { display: none; } /* the side list does this job on wide screens */
+/* Where to go next: links to other pages look like the city links (.v2-city). .art-jump, links within this page, is quieter. */
+.v2 .art-sec .art-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.v2 .art-links a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.3; text-decoration: none; transition: border-color .15s, color .15s; }
+.v2 .art-links a::after { content: "\2192"; flex: none; margin-left: 10px; color: var(--ember); font-weight: 400; }
+.v2 .art-links a:hover { border-color: var(--ember); color: var(--ember-dark); }
+.v2 .art-sec .art-jump { display: none; } /* the side list does this job on wide screens */
+.v2 .art-jump a { padding: 8px 14px; border-color: transparent; background: var(--ice); font-size: 14px; }
+.v2 .art-jump a::after { content: none; }
 /* Article pages keep the phone menu outside the nav bar (partials/nav-article.html), so it needs its own position. */
 .nav + .nav-drawer { position: fixed; top: 52px; left: 0; right: 0; z-index: 99; }
 @media (max-width: 1020px) {
   .v2 .art-cols { grid-template-columns: minmax(0, 1fr); }
   .v2 .art-cols > .v2-prose { max-width: 720px; }
   .v2 .art-side { display: none; }
-  .v2 .art-jump { display: flex; }
+  .v2 .art-sec .art-jump { display: flex; gap: 8px; }
 }
 @media (max-width: 768px) {
   .v2 .art-hero { padding-bottom: 14px; }
@@ -1149,7 +1161,9 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .v2 .art-hero .v2-hero-photo, .v2 .art-hero .v2-hero-cta { display: none; } /* the bottom bar has both buttons */
   .v2 .art-hero .v2-hero-lead { margin-top: 10px; font-size: 16px; line-height: 1.5; }
   .v2 .art-by { margin-top: 10px; font-size: 13px; line-height: 1.4; }
-  .v2 .art-stop { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+  .v2 .art-stop { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding: 12px 14px; background-position: 13px 12px; background-size: 22px; font-size: 14px; line-height: 1.45; }
+  .v2 .art-stop > :first-child { max-width: none; padding-left: 30px; font-size: 16px; }
+  .v2 .art-stop > :last-child { margin-left: 0; padding-left: 0; border-left: 0; }
   .v2 .art-pick { margin-top: 16px; }
   .v2 .art-pick h2 { font-size: 20px; }
   .v2 .art-pick ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
@@ -1160,14 +1174,11 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .v2 .art-job figcaption { padding: 14px 16px; font-size: 14px; }
   .v2 .art-fee { gap: 16px; padding: 18px; }
   .v2 .art-src { line-height: 2; }
-  .v2 .art-links { gap: 0 20px; }
-  .v2 .art-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .v2 .art-links:not(.art-jump) a { width: 100%; }
 }
 @media print { .v2 .art-side, .v2 .art-pick { display: none; } }
 /* Gas guides: full-width gas warning, four-way picker, "don't start if" box, steps numbered across groups, photo pair */
-.v2 .art-gas { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); border: 2px solid #b91c1c; background: #fef2f2; color: #7f1d1d; }
-.v2 .art-gas h2 { color: inherit; font-size: 19px; line-height: 1.35; letter-spacing: -0.01em; }
-.v2 .art-gas a { color: inherit; font-weight: 700; }
+.v2 .art-gas { border-width: 2px; }
 .v2 .art-pick--4 ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .v2 .art-warn { margin-top: 20px; padding: 18px 22px; border: 1px solid #b91c1c; border-radius: var(--r); background: #fff; font-size: 15px; line-height: 1.6; }
 .v2 .art-sec .art-warn h3 { margin-top: 0; }
@@ -1182,7 +1193,5 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .art-pair figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 @media (max-width: 768px) {
   .v2 .art-pick--4 ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .v2 .art-gas { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .v2 .art-gas h2 { font-size: 17px; }
   .v2 .art-warn { padding: 14px 16px; }
 }
