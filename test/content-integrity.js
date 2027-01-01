@@ -416,10 +416,14 @@ if (run('iso8601-timestamps')) {
 
 if (run('article-mobile-chrome')) {
   checked['article-mobile-chrome'] = { files: 0 };
+  const NAV_CTA_HIDDEN = /\.nav-cta\s*\{\s*display:\s*none/;
+  // v2 articles link shared.css instead of carrying the chrome rules inline, so the rule counts from there.
+  const sharedHidesCta = NAV_CTA_HIDDEN.test(fs.readFileSync(path.join(root, 'shared.css'), 'utf8'));
   for (const filePath of articles) {
     const content = fs.readFileSync(filePath, 'utf8');
     checked['article-mobile-chrome'].files++;
-    if (!/\.nav-cta\s*\{\s*display:\s*none/.test(content)) {
+    const linksShared = /<link[^>]*rel="stylesheet"[^>]*href="\.\.\/shared\.css"/.test(content);
+    if (!NAV_CTA_HIDDEN.test(content) && !(linksShared && sharedHidesCta)) {
       issues.push(`[MOBILE-CHROME] ${rel(filePath)} — missing ".nav-cta { display: none }" at ≤768px (header Request button not hidden on mobile; header crams).`);
     }
     if (!/class="sticky-mobile-bar"/.test(content)) {

@@ -5493,7 +5493,7 @@ for (const file of articleFiles) {
     });
 
     test('has CTA linking to contact or tel:', async ({ page }) => {
-      const links = await hrefs(page, 'a.btn-primary, a.btn-dark, .inline-cta a');
+      const links = await hrefs(page, 'a.btn-primary, a.btn-dark, .inline-cta a, .v2-cta a');
       expect(links.some(h => h && (h.includes('contact') || h.startsWith('tel:')))).toBe(true);
     });
 
