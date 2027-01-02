@@ -346,6 +346,23 @@ test('desktop nav dropdowns stay inside the viewport', async ({ page }) => {
   }
 });
 
+// A closed FAQ answer opens only through site.js, so a page whose script doesn't run shows its answers after
+// 3 seconds. Two families: a guide that loads shared.css, and an older article that carries the rule inline.
+for (const url of ['/articles/article-wolf-oven-not-heating-orange-county.html', '/articles/article-amana-dryer-not-heating-huntington-beach.html']) {
+  test(`FAQ answers show without site.js, and stay closed with it: ${url}`, async ({ page }) => {
+    await page.goto(url);
+    const closed = page.locator('.faq-item:not(.open) .faq-a');
+    const total = await closed.count();
+    expect(total).toBeGreaterThan(1);
+    await page.waitForTimeout(3300);
+    expect(await closed.evaluateAll(els => els.filter(e => e.checkVisibility({ visibilityProperty: true })).length)).toBe(0);
+
+    await page.route('**/site.js*', (route) => route.abort());
+    await page.reload();
+    await expect.poll(() => closed.evaluateAll(els => els.filter(e => e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().height > 20).length)).toBe(total);
+  });
+}
+
 // Opening one desktop dropdown closes the others, including one that holds keyboard
 // focus (mixed keyboard + mouse). A first cut skipped focused menus, which left a
 // tabbed-into menu stuck open under every later hover.

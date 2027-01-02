@@ -669,6 +669,22 @@ if (run('non-person-reviewers')) {
   }
 }
 
+// A closed answer opens only through site.js. A page whose script never runs has to show its answers
+// anyway: shared.css has that rule, and a page that doesn't load shared.css has to carry it inline.
+if (run('faq-without-script')) {
+  checked['faq-without-script'] = { files: 0, inline: 0 };
+  for (const filePath of allHtml) {
+    const content = fs.readFileSync(filePath, 'utf8');
+    if (!/<button\b[^>]*\bclass="[^"]*\bfaq-q\b/.test(content)) continue;
+    checked['faq-without-script'].files++;
+    if (/<link\b[^>]*\bhref="[^"]*shared\.css"/.test(content)) continue;
+    checked['faq-without-script'].inline++;
+    const shown = /\.faq-item:not\(\.open, \[data-ready\]\) > button\.faq-q \+ \.faq-a \{[^}]*animation: faq-without-script\b/.test(content)
+      && /@keyframes faq-without-script \{ to \{[^}]*visibility: visible;/.test(content);
+    if (!shown) issues.push(`[FAQ-WITHOUT-SCRIPT] ${rel(filePath)} — its FAQ answers stay hidden if site.js doesn't run. Copy the faq-without-script rules from shared.css into its style block`);
+  }
+}
+
 if (run('faq-jsonld-parity')) {
   checked['faq-jsonld-parity'] = { files: 0, pairs: 0, baselineFields: 0, baselineFiles: 0 };
   const BASELINE = JSON.parse(fs.readFileSync(path.join(root, 'test', 'faq-parity-baseline.json'), 'utf8'));
@@ -2745,6 +2761,7 @@ if (checked['nav-phone-mobile'])     parts.push(`header .nav-phone class + hide-
 if (checked['non-person-reviewers']) parts.push(`no do-not-display reviewers on ${checked['non-person-reviewers'].files} pages`);
 if (checked['contrast-aa'])          parts.push(`WCAG AA contrast on ${checked['contrast-aa'].pairs} same-rule colour pairs across ${checked['contrast-aa'].files} files, var() resolved (${checked['contrast-aa'].skippedVar} rgba()/keyword rules unresolvable; cross-rule + inline-style pairs NOT covered, see)`);
 if (checked['faq-schema-presence']) parts.push(`FAQPage schema present on all ${checked['faq-schema-presence'].pages} pages with a real FAQ accordion`);
+if (checked['faq-without-script']) parts.push(`FAQ answers show without site.js on all ${checked['faq-without-script'].files} pages with a collapsing FAQ (${checked['faq-without-script'].inline} carry the rule inline)`);
 if (checked['faq-jsonld-parity']) {
   const c = checked['faq-jsonld-parity'];
   parts.push(`FAQ/JSON-LD parity ratchet held on ${c.pairs} Q&A pairs across ${c.files} pages (debt measured ${c.measuredFields} fields in ${c.measuredFiles} files, baseline declares ${c.baselineFields}/${c.baselineFiles}, see)`);

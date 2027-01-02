@@ -117,6 +117,9 @@
     .faq-q:focus-visible { outline: 2px solid #e84c1e; outline-offset: -2px; border-radius: inherit; }
     .faq-a { padding: 0 22px 18px; font-size: 14px; color: #444; line-height: 1.8; display: none; text-align: left; }
     .faq-item.open .faq-a { display: block; }
+    /* If site.js doesn't run, no answer can be opened, so show them all after 3 seconds. Same rule as in shared.css. */
+    .faq-item:not(.open, [data-ready]) > button.faq-q + .faq-a { display: block; max-height: 0; margin-top: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; visibility: hidden; animation: faq-without-script 1ms 3s forwards; }
+    @keyframes faq-without-script { to { max-height: none; padding-bottom: 18px; visibility: visible; } }
     .faq-item.open .faq-icon { transform: rotate(45deg); }
     .faq-icon { display: inline-block; transition: transform 0.2s; flex-shrink: 0; font-style: normal; font-size: 20px; color: #aa3210; line-height: 1; }
 
@@ -230,7 +233,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2026-05-23T00:00:00+00:00",
-    "dateModified": "2026-12-26T00:00:00+00:00"
+    "dateModified": "2027-01-01T00:00:00+00:00"
   }
   </script>
   <script type="application/ld+json">
@@ -331,7 +334,7 @@
   <meta property="og:url" content="https://fixappliancesfast.com/articles/article-appliance-lifespan-data-2026.html" />
   <meta property="og:image" content="https://fixappliancesfast.com/images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.jpg" />
   <meta property="article:published_time" content="2026-05-23T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-26T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2027-01-01T00:00:00+00:00" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How Long Do Appliances Last? 2026 Life Expectancy Chart" />
   <meta name="twitter:description" content="Most major appliances last about 11 to 18 years on average, by U.S. Department of Energy figures. See the chart, what makers say by brand, and when to repair." />
@@ -518,7 +521,7 @@
       <div style="max-width:760px;margin:0 auto;">
         <div class="article-meta" style="margin-bottom:16px;">
           <span class="meta-tag">Data &amp; Statistics</span>
-          <span style="font-size:12px;color:#fff;">Originally published May 23, 2026 &middot; Updated December 2026 by <a href="../pages/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">the Universal Appliances Repair Team</a></span>
+          <span style="font-size:12px;color:#fff;">Originally published May 23, 2026 &middot; Updated January 2027 by <a href="../pages/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">the Universal Appliances Repair Team</a></span>
         </div>
         <h1 style="font-size:36px;font-weight:800;letter-spacing:-0.8px;color:#fff;line-height:1.15;">How Long Do Appliances Last? 2026 Life Expectancy Chart</h1>
       </div>
@@ -624,7 +627,7 @@
       <p>GE Appliances recommends replacing the water fill hoses every 5 years. Unplug the washer and shut off both water valves before you undo a hose.</p>
 
       <h3>Dryer</h3>
-      <p>Clean the lint filter before and after each load, and clean behind the dryer, where lint builds up, without moving a gas dryer. Check that the vent duct is not crushed or blocked, and that the outside vent flap opens when the dryer runs. These steps come from the U.S. Fire Administration, which also says to have a dryer installed and serviced by a professional. Moving a gas dryer is a professional's job too, because it can strain the gas line.</p>
+      <p>Clean the lint filter before and after each load, and keep the space behind the dryer clean, where lint builds up. Unplug the dryer or switch off its breaker before you reach behind it, and don't move a gas dryer. Check that the vent duct is not crushed or blocked, and that the outside vent flap opens when the dryer runs. These steps come from the U.S. Fire Administration, which also says to have a dryer installed and serviced by a professional. Moving a gas dryer is a professional's job too, because it can strain the gas line.</p>
 
       <h3>Dishwasher</h3>
       <p>Bosch recommends cleaning the filter every few months: take it out and wash it under running water with soap and a soft brush. Your own model's manual gives its schedule.</p>
