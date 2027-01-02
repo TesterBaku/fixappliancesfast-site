@@ -379,17 +379,55 @@ test('desktop nav dropdowns never stay open together, with keyboard or mouse', a
   await expect(menus.nth(0)).toBeVisible();
   await toggles.nth(2).hover();
   expect(await openStates()).toEqual([false, false, true]);
-  expect(await dropdowns.nth(0).evaluate(dd => dd.contains(document.activeElement))).toBe(false);
+  await expect(toggles.nth(0)).toBeFocused();
 
   // Then on to Brands: still exactly one menu open.
   await toggles.nth(1).hover();
   expect(await openStates()).toEqual([false, true, false]);
+  await expect(toggles.nth(0)).toBeFocused();
 
   await page.locator('a.logo').first().hover();
   await toggles.nth(2).focus();
   await expect(menus.nth(2)).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(menus.nth(2)).toBeHidden();
+});
+
+// The logo image and the name beside it are one link, so a screen reader hears the name once. The name is
+// hidden on narrow desktop widths, and the link still has to have one there.
+test('nav: the home link has one name, at every width', async ({ page }) => {
+  await page.goto('/pages/appliance-repair-irvine-ca.html');
+  for (const width of [375, 800, 950, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.getByRole('link', { name: 'Universal Appliances Repair home', exact: true })).toHaveCount(1);
+    await expect(page.locator('.nav a.logo img')).toHaveAttribute('alt', '');
+  }
+});
+
+// Keyboard focus on a link inside one menu, then the mouse opens another. The first menu hides, and
+// focus goes to its toggle: on <body> the next Tab would start again at the top of the page.
+test('desktop nav: opening another menu with the mouse keeps keyboard focus in the nav', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/pages/appliance-repair-irvine-ca.html');
+  const dropdowns = page.locator('.nav-links .nav-dropdown');
+  const menus = dropdowns.locator('.nav-dropdown-menu');
+  const toggles = dropdowns.locator('.nav-dropdown-toggle');
+  const openStates = () => menus.evaluateAll(ms => ms.map(m => getComputedStyle(m).display !== 'none'));
+
+  await toggles.nth(0).focus();
+  await page.keyboard.press('Tab');
+  await expect(menus.nth(0).locator('a').first()).toBeFocused();
+
+  await toggles.nth(2).hover();
+  expect(await openStates()).toEqual([false, false, true]);
+  await expect(toggles.nth(0)).toBeFocused();
+  await expect(toggles.nth(0)).toHaveAttribute('aria-expanded', 'false');
+
+  // The refocus must not reopen the first menu, and Tab goes on from there.
+  await page.waitForTimeout(350);
+  expect(await openStates()).toEqual([false, false, true]);
+  await page.keyboard.press('Tab');
+  await expect(toggles.nth(1)).toBeFocused();
 });
 
 test('desktop nav: Enter on a dropdown toggle follows its link', async ({ page }) => {
