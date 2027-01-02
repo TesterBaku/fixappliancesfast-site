@@ -415,6 +415,17 @@ module.exports = [
     before: { 'a mostly yellow flame': /\bmostly yellow\b/i },
   },
   {
+    id: 'gas-extralow-pause',
+    groups: ['cooktop'],
+    says: 'An ExtraLow burner turns its own flame off for up to 53 seconds of each minute. Where a reader can have one on, that pause is explained before the question about a knob left on with no flame, so that a working burner sends nobody outside.',
+    when: 'Every section and FAQ answer that mentions ExtraLow and asks about a knob left on.',
+    parts: ['cooktop/extralow-pause'],
+    sources: [['Thermador: Pro Grand range guide, page 14', 'https://media3.bsh-group.com/Documents/9001104938_A.pdf'], ['Thermador: Professional rangetop guide, page 10', 'https://media3.bsh-group.com/Documents/8001237563_A.pdf']],
+    onlyUnits: /\bExtraLow\b/,
+    step: /\bleft on with no flame\b/i,
+    before: { 'the normal pause on ExtraLow': /\bpause of up to 53 seconds\b/i },
+  },
+  {
     id: 'gas-wait-again',
     groups: ['cooktop'],
     says: 'Before a second try without the drying steps, every knob stays at Off for at least 5 minutes, so that the gas can clear. Makers ask for 1 to 5 minutes, and the longest holds for a guide that covers any brand.',
