@@ -25,7 +25,7 @@ The next items. The page adds its own after them, and ends the list with "tried"
 <!-- part dont-start -->
 <li><strong>There is smoke, or fire outside the burner.</strong> Get everyone out and call 911 from outside, even if you also smell gas.</li>
 <li><strong>A carbon monoxide alarm sounds, or anyone has a headache or feels dizzy or sick.</strong> Get everyone out and call 911 from outside, whatever the flame looks like and even if you also smell gas.</li>
-<li><strong>You see sparks away from the burner tip, or notice an electrical burning smell, with no smoke or fire.</strong> If you might be smelling gas, go by the gas line above. If not, turn it off and switch off its breaker if that's safe. If it doesn't stop, or you can't switch off the breaker safely, get out and call 911. If it stops, leave both off and call {{call}}.</li>
+<li><strong>You see sparks away from the burner tip, or notice an electrical burning smell, with no smoke or fire.</strong> If you might be smelling gas, go by the gas line above. If not, turn every knob to Off, then switch off the breaker if that's safe. If it doesn't stop, or you can't switch off the breaker safely, get out and call 911. If it stops, leave both off and call {{call}}.</li>
 <li><strong>Water ran in behind the knobs or into the controls, or you can't tell. Or the breaker has tripped, or the plug or cord looks burnt or wet.</strong> Stay out of any water, and don't touch the plug or cord. {{> cooktop/open-knob}} Switch off the breaker only from a dry spot. If it has tripped, don't reset it. Leave it off and call {{call}}. You can't see whether it's dry inside.</li>
 <!-- /part -->
 
@@ -56,9 +56,19 @@ Clicking with every knob at Off: this stands first, before a knob is checked or 
 {{> cooktop/open-knob}} Switch off the breaker from a dry spot, leave it off and call {{call}}. You can't see whether it's dry inside.
 <!-- /part -->
 
+Wherever a burner is silent, after cooktop/left-on and before the reader is told to leave the knob alone.
+<!-- part water-ask -->
+<strong>Did water or cleaner run in behind a knob or into the controls, or can't you tell?</strong> {{> cooktop/water-first}}
+<!-- /part -->
+
 In a FAQ answer, after "If not, think where the water went."
 <!-- part water-if -->
 If it ran in behind a knob or into the controls, or you can't tell, stop there. {{> cooktop/water-first}}
+<!-- /part -->
+
+After "call … if it still clicks after drying". The power is back on by then.
+<!-- part still-clicks -->
+Check that every knob is at Off, then switch off the breaker again and leave it off until it's been repaired.
 <!-- /part -->
 
 After "follow the checklist once", when it clicked with the knobs off.
@@ -101,21 +111,36 @@ For a guide that covers any brand, right under the table of what the range shows
 <h3 id="lock-steps">If it shows a lock</h3>
 <p>{{> gas/any-sign-unlit}} If not, start with the checks above, for a pilot that has gone out and for water inside.</p>
 <ol class="art-steps" role="list">
- <li><strong>Have you already tried to light it once after following this or another guide?</strong> Leave the knob at Off and call {{call}}. The failed start that brought you here doesn't count.</li>
- <li><strong>Was a knob left on with no flame for more than a brief try, or can't you tell how long?</strong> Turn it to Off, touch nothing else, get everyone out and call your gas company from outside, or 911 if there's any danger or they don't answer. Gas may have built up, even with no smell.</li>
+ <li>{{> cooktop/left-on}}</li>
+ <li>{{> cooktop/tried-ask}}</li>
  <li><strong>Leave every knob at Off</strong> and read what your guide says the lock covers. On most GE gas ranges made since summer 2013, it covers only the oven. Unless your guide says that it covers the burners, call {{call}}.</li>
  <li><strong>Wait at least 5 minutes</strong> after the last try, or longer if your guide says so, so that any gas can clear. Then unlock it as your guide shows, with every knob still at Off.</li>
  <li>Try one burner, once only. <strong>{{> gas/did-not-light}}</strong> Leave it off and call {{call}}. If it lights, see <a href="#what-happened">what happened</a> for what to check.</li>
 </ol>
 <!-- /part -->
 
-The same for igniters that run on a battery.
+Before any second try, and before the question about an earlier one: a reader who has let gas out leaves, whatever the next question would say.
+<!-- part left-on -->
+<strong>Was a knob left on with no flame for more than a brief try, or can't you tell how long?</strong> Turn it to Off, touch nothing else, get everyone out and call your gas company from outside, or 911 if there's any danger or they don't answer. Gas may have built up, even with no smell.
+<!-- /part -->
+
+After cooktop/left-on, before a second try.
+<!-- part tried-ask -->
+<strong>Have you already tried to light it once after following this or another guide?</strong> Leave the knob at Off and call {{call}}. The failed start that brought you here doesn't count.
+<!-- /part -->
+
+The question about a knob left on, in a FAQ answer, after gas/if-leak. Go on with "If neither, …".
+<!-- part left-on-if -->
+If a knob was left on with no flame for more than a brief try, or you can't tell how long, turn it to Off, touch nothing else, get everyone out and call your gas company from outside, or 911 if there's any danger or they don't answer.
+<!-- /part -->
+
+The lock steps for igniters that run on a battery.
 <!-- part new-battery -->
 <h3 id="battery-steps">If its igniters run on a battery</h3>
 <p>{{> gas/any-sign-unlit}} If not, start with the checks above, for a pilot that has gone out and for water inside.</p>
 <ol class="art-steps" role="list">
- <li><strong>Have you already tried to light it once after following this or another guide?</strong> Leave the knob at Off and call {{call}}. The failed start that brought you here doesn't count.</li>
- <li><strong>Was a knob left on with no flame for more than a brief try, or can't you tell how long?</strong> Turn it to Off, touch nothing else, get everyone out and call your gas company from outside, or 911 if there's any danger or they don't answer. Gas may have built up, even with no smell.</li>
+ <li>{{> cooktop/left-on}}</li>
+ <li>{{> cooktop/tried-ask}}</li>
  <li><strong>Leave every knob at Off and wait at least 5 minutes</strong> after the last try, or longer if your guide says so, so that any gas can clear.</li>
  <li><strong>Change the battery</strong> as your guide shows. If you can't find it, call {{call}}.</li>
  <li>Try one burner, once only. <strong>{{> gas/did-not-light}}</strong> Leave it off and call {{call}}. If it lights, see <a href="#what-happened">what happened</a> for what to check.</li>
@@ -149,7 +174,7 @@ GE says to turn the gas off too until it's been checked. Do that only if you can
 
 A lit burner that keeps clicking, for a guide that covers any brand. A brand guide goes by its maker.
 <!-- part lit-clicks -->
-<li><strong>The burner is lit:</strong> {{> cooktop/yellow-short}} {{> gas/any-sign}} If not, turn the knob from its lighting setting to a flame setting. If it still clicks, turn it to Off, leave it off and call {{call}}. GE says a range that does this needs service. If it clicks even with every knob at Off, switch off the breaker too. {{> cooktop/gas-off}} On GE ranges with a griddle burner, that burner has an igniter like the oven's, which stays on while it is lit. That's normal for that burner only, not for a griddle plate that sits on an ordinary burner.</li>
+<li><strong>The burner is lit:</strong> {{> cooktop/yellow-short}} {{> gas/any-sign}} If not, turn the knob from its lighting setting to a flame setting. If it still clicks, turn it to Off, leave it off and call {{call}}. GE says a range that does this needs service. If it clicks even with every knob at Off, switch off the breaker too. {{> cooktop/gas-off}} Some GE ranges have a built-in griddle burner. Its igniter works like the oven's and stays on while that burner is lit, which is normal. A griddle plate that you've set on an ordinary burner changes nothing above.</li>
 <!-- /part -->
 
 Wherever a mostly yellow flame is mentioned. Everyone goes outside first, with no stop at the knob or a window, and calls from there.
