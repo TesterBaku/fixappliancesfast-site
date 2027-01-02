@@ -5,7 +5,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
 const { checkRules, checkCopies, checkMarkup, RULES } = require('./guide-rules');
-const { loadParts, render, stamp, stampFaq } = require('../scripts/lib/guide-parts');
+const { loadParts, render, stamp, stampFaq, isGuide } = require('../scripts/lib/guide-parts');
 
 const parts = loadParts(path.resolve(__dirname, '..'));
 const part = (name, values = {}) => render(parts, name, { appliance: 'refrigerator', call: 'us', ...values });
@@ -27,6 +27,17 @@ const CASES = {
   'gas-leak-row': ['cooktop', page(`<p>${gasStop}</p>${row('Locked', 'Unlock it as your guide shows.')}`), page(row('Locked', `${leak} If not, unlock it as your guide shows.`))],
   'gas-not-only-smell': ['cooktop', page('<p>If you don\'t smell gas, go on.</p>'), page(`<p>${part('gas/before-power')}</p>`)],
   'gas-both-outcomes': ['cooktop', page(`<p>${gasStop} Try the burner once. If it doesn't light, turn the knob to Off.</p>`), page(`<p>${gasStop} Try the burner once. ${part('gas/did-not-light')}</p>`)],
+  'gas-unlit-knob': ['cooktop', page('<p>Smell gas? Touch nothing, leave, and call your gas company from outside. It clicks without lighting.</p>'), page(`<p>${part('cooktop/stop')} It clicks without lighting.</p>`)],
+  'gas-unlit-oven': ['oven', page('<p>Smell gas? Touch nothing, leave, and call your gas company from outside. The gas oven preheats slowly.</p>'), page(`<p>${part('oven/stop')}</p><p>The gas oven preheats slowly.</p>`)],
+  'gas-pilot-knob': ['oven', page('<p>Has the pilot flame gone out? Treat it as a gas leak: leave, and call your gas company from outside.</p>'), page(`<p>${part('oven/pilot-out')}</p>`)],
+  'gas-touch-nothing': ['cooktop', page('<p>Smell gas? Leave and touch nothing: no knob, switch, phone or flame.</p>'), page(`<p>${part('cooktop/stop')}</p><p>${part('gas/while-working')}</p>${row('Burns unevenly', part('gas/any-sign'))}`)],
+  'gas-off-before-breaker': ['cooktop', page(`<p>${part('cooktop/stop')}</p><p>If the griddle is on, or anything spilled, switch off the breaker if that's safe.</p>`), page(`<p>${part('cooktop/stop')}</p><p>${part('gas/griddle-recall')}</p>`)],
+  'food-freezer-too': ['cooling', page(`<p>${part('cooling/food-fridge')}</p><p>Both sections are warm.</p>`), page(`<p>${part('cooling/food-fridge')} ${part('cooling/freezer-too')}</p><p>Both sections are warm.</p>`)],
+  'gas-company-first': ['cooktop', page('<p>Leave, and call your gas company or 911.</p>'), page(`<p>${part('cooktop/stop')}</p>`)],
+  'gas-wait-again': ['cooktop', page(`<p>${gasStop} Try one burner, once only. ${part('gas/did-not-light')}</p>`), page(part('cooktop/new-battery'))],
+  'gas-water-unsure': ['cooktop', page('<p>If water ran in behind a knob, call us.</p>'), page(`<p>${part('cooktop/water-if')}</p>`)],
+  'gas-one-pilot': ['cooktop', page(row('A small pilot flame is burning', 'Call us.')), page(row('A small pilot flame is burning', part('cooktop/pilot-burning')))],
+  'gas-own-guide': ['cooktop', page('<p>Where your guide differs, go by the guide.</p>'), page(`<p>${part('cooktop/own-guide')}</p>`)],
   'gas-one-try': ['cooktop', page(`<p>${gasStop} Try the burner.</p>`), page(`<p>${gasStop} Try the burner once. ${part('gas/did-not-light')}</p>`)],
   'gas-lit-clicks': ['cooktop', page(row('One lit burner keeps clicking', `${leak} If not, follow the checklist once.`)), page(row('One lit burner keeps clicking', `${leak} If not, turn the knob to Off, leave it off and call us.`))],
   'gas-lock': ['cooktop', page(row('Locked', `${leak} If not, unlock it as your guide shows.`)), page(row('Locked', `${leak} ${part('cooktop/lock')}`))],
@@ -36,7 +47,17 @@ const CASES = {
   'gas-can-flow': ['cooktop', page('<p>Here gas keeps flowing.</p>'), page('<p>Here gas can keep flowing.</p>')],
   'gas-rule-in-words': ['cooktop', page(row('No click', 'Any sign of gas? Leave as above.')), page(row('No click', part('gas/any-sign')))],
   'gas-yellow-flame': ['cooktop', page(row('Mostly yellow', 'The checklist')), page(row('Mostly yellow', 'Turn it off and call us.'))],
-  'gas-yellow-co': ['cooktop', page(row('Mostly yellow', 'Turn it off and call us.')), page(row('Mostly yellow', `${part('cooktop/yellow-flame')} Turn it off and call us.`))],
+  'gas-yellow-co': ['cooktop', page(row('Mostly yellow', 'Turn it off and call us.')), page(row('Mostly yellow', `${leak} If not: ${part('cooktop/yellow-flame')}`))],
+  'gas-reseat': ['cooktop', answer('If not, dry and reseat it once.'), answer('If not, turn the knob to Off and cut the power. Then dry and reseat it once.')],
+  'gas-leak-then-knob': ['cooktop', page(`<p>${gasStop}</p><p>Turn the knob to Off. No sign of gas? Wait 5 minutes.</p>`), page(`<p>${gasStop}</p><p>No sign of gas? Turn the knob to Off and wait 5 minutes.</p>`)],
+  'gas-no-click-off': ['cooktop', page(`<p>${gasStop} Try the burner once. Any sign of gas? Leave. If it doesn't light, don't try again.</p>`), page(`<p>${gasStop} Try the burner once. ${part('gas/did-not-light')}</p>`)],
+  'gas-water-first': ['cooktop', page(`<p>${gasStop}</p><ul><li>After wiping or a small spill: follow the checklist once.</li><li>Water ran in behind the knobs: switch off the breaker and call us.</li></ul>`), page(`<p>${gasStop}</p><ul><li>Water ran in behind the knobs? ${part('cooktop/water-first')}</li><li>After wiping or a small spill: follow the checklist once.</li></ul>`)],
+  'gas-water-gas-off': ['cooktop', page(`<p>${gasStop}</p><p>Did water run in behind a knob? Switch off the breaker and call us.</p>`), page(`<p>${gasStop}</p><p>Did water run in behind a knob? ${part('cooktop/water-first')}</p>`)],
+  'power-restore-after': ['cooling', page(`<p>${powerStop} Unplug it. ${part('power/dry-first')}</p>`), page(`<p>${powerStop} Unplug it. ${part('power/dry-first')} ${part('power/restore')}</p>`)],
+  'food-switched-off': ['cooling', page('<p>If that section was off, switch it back on.</p>'), page(`<p>If that section was off: ${part('cooling/off-food')} Then switch it back on.</p>`)],
+  'gas-dry-power-off': ['cooktop', page(`<p>${gasStop} Follow the checklist once, and leave the power off overnight.</p>`), page(`<p>${gasStop} Follow the checklist once. ${part('cooktop/whole-night')}</p>`)],
+  'gas-cause-not-proven': ['cooktop', page('<p>The switch has likely failed.</p>'), page('<p>The switch may have failed. It is the most common cause we see.</p>')],
+  'food-mode': ['cooling', page('<p>The lights work, but nothing is being cooled.</p>'), page(`<p>The lights work, but nothing is being cooled. ${part('cooling/mode-food')}</p>`)],
   'gas-yellow-first': ['cooktop', page('<p>Follow the burner checklist. Call us if the flame is mostly yellow.</p>'), page('<p>Is the flame mostly yellow? Turn it off and call us. Otherwise, follow the burner checklist.</p>')],
   'gas-finish': ['cooktop', page(row('Steady blue', 'You\'re done.')), page(row('Steady blue', part('cooktop/done')))],
   'gas-wet-controls': ['cooktop', page('<p>If water ran in behind a knob, let it dry.</p>'), page(`<p>${part('cooktop/dry')}</p>`)],
@@ -130,4 +151,10 @@ test('a part line that is left open, unknown or from another group is an error',
   assert.ok(stamp(`${guide}<!-- part power/nothing -->x<!-- /part -->`, parts).errors.length);
   assert.ok(stamp(`${guide}<!-- part gas/stop -->x<!-- /part -->`, parts).errors.length);
   assert.ok(stamp('<p>no guide line</p>', parts).errors.length);
+});
+
+test('a guide that loses one of its two marks is still a guide', () => {
+  assert.ok(isGuide('<main><!-- guide cooling appliance="freezer" --><h1>x</h1>'));
+  assert.ok(isGuide('<main><div class="art-start"></div>'));
+  assert.ok(!isGuide('<main><h1>x</h1>'));
 });

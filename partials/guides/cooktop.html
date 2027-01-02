@@ -2,26 +2,32 @@ Gas burners and cooktops. Set call="us" or call="a technician" on the guide line
 
 The red stop line under every heading the picker jumps to.
 <!-- part stop -->
-{{> gas/stop}}<br><strong>Smoke, or fire outside the burner?</strong> Get out and call 911.<br><strong>Electrical burning smell, or sparks away from the burner?</strong> If you might be smelling gas, leave. If not, turn off the knob and, if safe, the breaker. Leave both off and call {{call}}. If it doesn't stop, or you can't do this safely, get out and call 911.
+{{> gas/stop}}{{> cooktop/stop-rest}}
+<!-- /part -->
+
+What the stop line ends with.
+<!-- part stop-rest -->
+<br><strong>Smoke, fire outside the burner, or a carbon monoxide alarm? Does anyone have a headache, or feel dizzy or sick?</strong> Get everyone out and call 911.<br><strong>Electrical burning smell, or sparks away from the burner?</strong> If you might be smelling gas, leave. If not, turn off the knob and, if safe, the breaker. Leave both off and call {{call}}. If it doesn't stop, or you can't do this safely, get out and call 911.
 <!-- /part -->
 
 First item of "Don't start if". A guide with a pilot section puts "pilot-stop" right after it.
 <!-- part dont-start-gas -->
-<li><strong>You smell gas, hear hissing or suspect a leak.</strong> You can miss the smell, so any sign counts. Touch nothing (no knob, switch, phone or flame). Leave the home and call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>) or 911 from outside.</li>
+<li><strong>You smell gas, hear hissing, see a damaged gas line or suspect a leak.</strong> You can miss the smell, so any sign counts. If you've just tried a burner and it isn't lit, turn its knob to Off. Then leave, touch nothing else (no switch, phone or flame), and call your gas company from outside and well away (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>), or 911 if you can't reach them or anyone is in danger.</li>
 <!-- /part -->
 
 Needs a section with the id pilot-out that uses gas/pilot-out.
 <!-- part pilot-stop -->
-<li><strong>Its pilot flame has gone out.</strong> Treat it as a gas leak, even with no smell. Touch nothing, leave, and <a href="#pilot-out">follow these steps</a>.</li>
+<li><strong>Its pilot flame has gone out.</strong> Treat it as a gas leak, even with no smell. If you've just tried a burner, turn its knob to Off. Then leave, touch nothing else, and call your gas company from outside: <a href="#pilot-out">these are the steps</a>.</li>
 <!-- /part -->
 
 The next items. The page adds its own after them, and ends the list with "tried".
 <!-- part dont-start -->
-<li><strong>There is smoke, or fire outside the burner.</strong> Get out and call 911.</li>
+<li><strong>There is smoke, or fire outside the burner.</strong> Get everyone out and call 911.</li>
+<li><strong>A carbon monoxide alarm sounds, or anyone has a headache or feels dizzy or sick.</strong> Get everyone out and call 911 from outside, whatever the flame looks like.</li>
 <li><strong>You see sparks away from the burner tip, or notice an electrical burning smell.</strong> If you might be smelling gas, leave as above. If not, turn it off and switch off its breaker if that's safe. If it doesn't stop, or you can't switch off the breaker safely, get out and call 911. If it stops, leave both off and call {{call}}.</li>
-<li><strong>The breaker has tripped.</strong> Leave it off and call {{call}}.</li>
-<li><strong>The plug or cord looks burnt or wet.</strong> Don't touch it, and stay out of any water. Switch off the breaker only from a dry spot, leave it off and call {{call}}.</li>
-<li><strong>Water ran in behind the knobs or into the controls.</strong> You can't see whether it's dry inside. Switch off the breaker from a dry spot, leave it off and call {{call}}.</li>
+<li><strong>The breaker has tripped.</strong> Turn every knob to Off, leave the breaker off and call {{call}}.</li>
+<li><strong>The plug or cord looks burnt or wet.</strong> Don't touch it, and stay out of any water. If you can reach the knobs from a dry spot, turn every one to Off. Switch off the breaker only from a dry spot too, leave it off and call {{call}}.</li>
+<li><strong>Water ran in behind the knobs or into the controls, or you can't tell.</strong> You can't see whether it's dry inside. If a burner is on, or a knob isn't at Off, turn it to Off with dry hands. Then leave every knob alone. Switch off the breaker from a dry spot, leave it off and call {{call}}.</li>
 <!-- /part -->
 
 <!-- part power-off -->
@@ -38,17 +44,32 @@ Gas can still flow, with no spark to light it.
 <!-- /part -->
 
 <!-- part dry -->
-Let everything dry completely. Allow a few hours, or overnight if it clicked with the knobs off. <strong>Did water run in behind a knob or into the controls?</strong> Leave the power off and call {{call}}.
+<strong>Did water run in behind a knob or into the controls, or can't you tell?</strong> Leave the power off and call {{call}}. If not, let everything dry completely before you go on. Allow a few hours, or a whole night if it clicked with the knobs off.
+<!-- /part -->
+
+Clicking with every knob at Off: this stands first, before a knob is checked or the checklist is named.
+<!-- part water-first -->
+If a burner is on, or a knob isn't at Off, turn it to Off with dry hands. Then leave every knob alone. Switch off the breaker from a dry spot, leave it off and call {{call}}. You can't see whether it's dry inside.
+<!-- /part -->
+
+In a FAQ answer, after "If not, think where the water went."
+<!-- part water-if -->
+If it ran in behind a knob or into the controls, or you can't tell, stop there. {{> cooktop/water-first}}
+<!-- /part -->
+
+After "follow the checklist once", when it clicked with the knobs off.
+<!-- part whole-night -->
+Let its drying step take a whole night, with the power still off.
 <!-- /part -->
 
 First row of the "What happened?" table.
 <!-- part result-danger -->
-<tr><td role="rowheader">Smoke, fire outside the burner, an electrical burning smell, or sparks away from the burner tip</td><td>With smoke or fire, get out and call 911. If you might be smelling gas, touch nothing, leave, and call your gas company or 911 from outside. With only an electrical smell or sparks, turn the knob to Off and switch off the breaker if that's safe. If it doesn't stop, or you can't reach the breaker safely, get out and call 911. If it stops, leave both off and call {{call}}.</td></tr>
+<tr><td role="rowheader">Smoke, fire outside the burner, a carbon monoxide alarm, an electrical burning smell, or sparks away from the burner tip</td><td>With smoke, fire or an alarm, get everyone out and call 911. If you might be smelling gas, turn the knob to Off if the burner isn't lit, then leave. Touch nothing else, and call your gas company from outside, or 911 if you can't reach them. With only an electrical smell or sparks, turn the knob to Off and switch off the breaker if that's safe. If it doesn't stop, or you can't reach the breaker safely, get out and call 911. If it stops, leave both off and call {{call}}.</td></tr>
 <!-- /part -->
 
 The row for a burner that works again.
 <!-- part done -->
-You're done. Turn the knob to Off when you finish.
+{{> gas/any-sign}} If not, you're done. Turn the knob to Off when you finish.
 <!-- /part -->
 
 Last item of "Don't start if".
@@ -58,8 +79,9 @@ Last item of "Don't start if".
 
 In place of "tried", for a guide that covers any brand.
 <!-- part any-brand -->
-<li><strong>Its igniters run on a battery, or you're not sure.</strong> A breaker doesn't cut a battery's power, so this checklist isn't for that range. Leave the knobs at Off and call {{call}}.</li>
-<li><strong>It lights from a pilot flame, or makes no click at all.</strong> Leave the knob at Off and call {{call}}.</li>
+<li><strong>Its igniters run on a battery, or you're not sure.</strong> A breaker doesn't cut a battery's power, so this checklist isn't for that range. Leave the knobs at Off. If nothing clicked, go by <a href="#battery-steps">the battery steps</a>. Otherwise, call {{call}}.</li>
+<li><strong>It lights from a pilot flame.</strong> Leave every knob at Off and call {{call}}.</li>
+<li><strong>It made no click at all.</strong> Leave the knob at Off and see <a href="#silent-signs">what the range shows</a>. This checklist doesn't fix that.</li>
 {{> cooktop/tried}}
 <!-- /part -->
 
@@ -68,22 +90,56 @@ After "lift off the grate and the burner cap". Some caps screw in.
 If the cap doesn't lift off by hand, don't force or unscrew it. Leave it on and go by your range's guide. No guide? Stop, leave the power off and call {{call}}.
 <!-- /part -->
 
-For a guide that covers any brand: the row for a lock, after gas/if-leak.
+For a guide that covers any brand, right under the table of what the range shows. The row links here, so that no step scrolls away from its warning.
 <!-- part lock -->
-If not, leave the knobs at Off and check what your guide says the lock covers. On most GE gas ranges made since summer 2013, it covers only the oven. Unless your guide says that it covers the burners, call {{call}}. Call one too if you have already tried a burner with the lock off. Otherwise unlock it as your guide shows, with every knob at Off. Then try one burner, once only. If it doesn't light within a few seconds: with any sign of gas, touch nothing and leave. With none, turn the knob to Off, leave it off and call {{call}}.
+<h3 id="lock-steps">If it shows a lock</h3>
+<p>{{> gas/any-sign-unlit}}</p>
+<ol class="art-steps" role="list">
+  <li><strong>Leave every knob at Off</strong> and read what your guide says the lock covers. On most GE gas ranges made since summer 2013, it covers only the oven. Unless your guide says that it covers the burners, call {{call}}.</li>
+  <li><strong>Have you already tried a burner with the lock off?</strong> Call {{call}}. Don't try it again.</li>
+  <li><strong>Wait at least 5 minutes</strong> after the last try, so that any gas can clear. Then unlock it as your guide shows, with every knob still at Off.</li>
+  <li>Try one burner, once only. <strong>{{> gas/did-not-light}}</strong> Leave it off and call {{call}}.</li>
+</ol>
 <!-- /part -->
 
 The same for igniters that run on a battery.
 <!-- part new-battery -->
-If not, keep every knob at Off and change the battery as your guide shows. If you can't find it, call {{call}}. With the new battery in, try one burner, once only. If it doesn't light within a few seconds: with any sign of gas, touch nothing and leave. With none, turn the knob to Off, leave it off and call {{call}}.
+<h3 id="battery-steps">If its igniters run on a battery</h3>
+<p>{{> gas/any-sign-unlit}}</p>
+<ol class="art-steps" role="list">
+  <li><strong>Leave every knob at Off and wait at least 5 minutes</strong> after the last try, so that any gas can clear.</li>
+  <li><strong>Have you already tried a burner with the new battery?</strong> Call {{call}}. Don't try it again.</li>
+  <li><strong>Change the battery</strong> as your guide shows. If you can't find it, call {{call}}.</li>
+  <li>Try one burner, once only. <strong>{{> gas/did-not-light}}</strong> Leave it off and call {{call}}.</li>
+</ol>
+<!-- /part -->
+
+The test step, for a guide that covers any brand.
+<!-- part test-any-brand -->
+Try the burner once: push and turn its knob as your guide shows, to its lighting setting, which many ranges mark Lite. It should light within a few seconds. <strong>{{> gas/did-not-light}}</strong> Once it lights, turn it to a flame setting. Some models, like certain Bosch ranges, need the knob held in for a few seconds once the flame shows, so go by your guide.
+<!-- /part -->
+
+The row for a pilot flame that is still burning, in a guide with a pilot section.
+<!-- part pilot-burning -->
+{{> gas/if-leak}} If not, turn every knob to Off and call {{call}}. This range lights from that flame, so it doesn't click. It can have more than one: GE's older range guide shows two, so one flame doesn't prove that the rest are lit. If you can't tell, treat it as <a href="#pilot-out">a pilot that has gone out</a>.
+<!-- /part -->
+
+What the range's own guide decides, and what it doesn't.
+<!-- part own-guide -->
+Go by your range's own guide for how its parts come apart and how it lights. The stop rules here hold whatever a guide says, and never relight a pilot yourself, even if an older guide shows how.
+<!-- /part -->
+
+Clicking that doesn't stop with every knob at Off, for a guide that covers any brand.
+<!-- part gas-off -->
+GE says to turn the gas off too until it's been checked. Do that only if you can reach the range's shutoff valve without moving the range. If you can't, tell the technician.
 <!-- /part -->
 
 A lit burner that keeps clicking, for a guide that covers any brand. A brand guide goes by its maker.
 <!-- part lit-clicks -->
-<li><strong>The burner is lit:</strong> turn the knob from its lighting setting to a flame setting. If it still clicks, turn it to Off, leave it off and call {{call}}. GE says a range that does this needs service. If it clicks even with every knob at Off, switch off the breaker too. A GE griddle is the exception: its igniter stays on while the griddle is lit.</li>
+<li><strong>The burner is lit:</strong> {{> gas/any-sign}} If not, turn the knob from its lighting setting to a flame setting. If it still clicks, turn it to Off, leave it off and call {{call}}. GE says a range that does this needs service. If it clicks even with every knob at Off, switch off the breaker too. {{> cooktop/gas-off}} A GE griddle has an igniter of its own that stays on while the griddle is lit. That's normal for the griddle only, not for a burner that clicks.</li>
 <!-- /part -->
 
 Wherever a mostly yellow flame is mentioned, before what to do about it.
 <!-- part yellow-flame -->
-{{flame|A mostly yellow flame}} can be a sign of carbon monoxide. If anyone feels dizzy or sick, get everyone out and call 911.
+{{flame|A mostly yellow flame}} can be a sign of carbon monoxide, so get everyone out. On your way, if there's no alarm, nobody feels ill and there's no sign of gas, turn the knob to Off and open the windows. From outside, call 911 if an alarm sounds, or anyone has a headache or feels dizzy or sick. If not, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>). Stay out until they say it's safe, and leave the burner off until it's been checked.
 <!-- /part -->
