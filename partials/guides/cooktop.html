@@ -5,24 +5,19 @@ The red stop line under every heading the picker jumps to.
 {{> gas/stop}}{{> cooktop/stop-rest}}
 <!-- /part -->
 
-The same under a heading about a burner that doesn't light, makes no click or goes out.
-<!-- part stop-unlit -->
-{{> gas/stop-unlit}}{{> cooktop/stop-rest}}
-<!-- /part -->
-
-What both stop lines end with.
+What the stop line ends with.
 <!-- part stop-rest -->
-<br><strong>Smoke, fire outside the burner, or a carbon monoxide alarm? Does anyone feel dizzy or sick?</strong> Get everyone out and call 911.<br><strong>Electrical burning smell, or sparks away from the burner?</strong> If you might be smelling gas, leave. If not, turn off the knob and, if safe, the breaker. Leave both off and call {{call}}. If it doesn't stop, or you can't do this safely, get out and call 911.
+<br><strong>Smoke, fire outside the burner, or a carbon monoxide alarm? Does anyone have a headache, or feel dizzy or sick?</strong> Get everyone out and call 911.<br><strong>Electrical burning smell, or sparks away from the burner?</strong> If you might be smelling gas, leave. If not, turn off the knob and, if safe, the breaker. Leave both off and call {{call}}. If it doesn't stop, or you can't do this safely, get out and call 911.
 <!-- /part -->
 
 First item of "Don't start if". A guide with a pilot section puts "pilot-stop" right after it.
 <!-- part dont-start-gas -->
-<li><strong>You smell gas, hear hissing or suspect a leak.</strong> You can miss the smell, so any sign counts. If you've just tried a burner and it isn't lit, turn its knob to Off. Then leave, touch nothing else (no switch, phone or flame), and call your gas company from outside (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>), or 911 if you can't reach them or anyone is in danger.</li>
+<li><strong>You smell gas, hear hissing, see a damaged gas line or suspect a leak.</strong> You can miss the smell, so any sign counts. If you've just tried a burner and it isn't lit, turn its knob to Off. Then leave, touch nothing else (no switch, phone or flame), and call your gas company from outside and well away (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>), or 911 if you can't reach them or anyone is in danger.</li>
 <!-- /part -->
 
 Needs a section with the id pilot-out that uses gas/pilot-out.
 <!-- part pilot-stop -->
-<li><strong>Its pilot flame has gone out.</strong> Treat it as a gas leak, even with no smell. Touch nothing, leave, and <a href="#pilot-out">follow these steps</a>.</li>
+<li><strong>Its pilot flame has gone out.</strong> Treat it as a gas leak, even with no smell. If you've just tried a burner, turn its knob to Off. Then leave, touch nothing else, and call your gas company from outside: <a href="#pilot-out">these are the steps</a>.</li>
 <!-- /part -->
 
 The next items. The page adds its own after them, and ends the list with "tried".
@@ -30,9 +25,9 @@ The next items. The page adds its own after them, and ends the list with "tried"
 <li><strong>There is smoke, or fire outside the burner.</strong> Get everyone out and call 911.</li>
 <li><strong>A carbon monoxide alarm sounds, or anyone has a headache or feels dizzy or sick.</strong> Get everyone out and call 911 from outside, whatever the flame looks like.</li>
 <li><strong>You see sparks away from the burner tip, or notice an electrical burning smell.</strong> If you might be smelling gas, leave as above. If not, turn it off and switch off its breaker if that's safe. If it doesn't stop, or you can't switch off the breaker safely, get out and call 911. If it stops, leave both off and call {{call}}.</li>
-<li><strong>The breaker has tripped.</strong> Leave it off and call {{call}}.</li>
-<li><strong>The plug or cord looks burnt or wet.</strong> Don't touch it, and stay out of any water. Switch off the breaker only from a dry spot, leave it off and call {{call}}.</li>
-<li><strong>Water ran in behind the knobs or into the controls, or you can't tell.</strong> You can't see whether it's dry inside. If a burner is on, or a knob isn't at Off, turn it to Off with dry hands. Switch off the breaker from a dry spot, leave it off and call {{call}}.</li>
+<li><strong>The breaker has tripped.</strong> Turn every knob to Off, leave the breaker off and call {{call}}.</li>
+<li><strong>The plug or cord looks burnt or wet.</strong> Don't touch it, and stay out of any water. If you can reach the knobs from a dry spot, turn every one to Off. Switch off the breaker only from a dry spot too, leave it off and call {{call}}.</li>
+<li><strong>Water ran in behind the knobs or into the controls, or you can't tell.</strong> You can't see whether it's dry inside. If a burner is on, or a knob isn't at Off, turn it to Off with dry hands. Then leave every knob alone. Switch off the breaker from a dry spot, leave it off and call {{call}}.</li>
 <!-- /part -->
 
 <!-- part power-off -->
@@ -113,6 +108,7 @@ The same for igniters that run on a battery.
 <p>{{> gas/any-sign-unlit}}</p>
 <ol class="art-steps" role="list">
   <li><strong>Leave every knob at Off and wait at least 5 minutes</strong> after the last try, so that any gas can clear.</li>
+  <li><strong>Have you already tried a burner with the new battery?</strong> Call {{call}}. Don't try it again.</li>
   <li><strong>Change the battery</strong> as your guide shows. If you can't find it, call {{call}}.</li>
   <li>Try one burner, once only. <strong>{{> gas/did-not-light}}</strong> Leave it off and call {{call}}.</li>
 </ol>
@@ -145,5 +141,5 @@ A lit burner that keeps clicking, for a guide that covers any brand. A brand gui
 
 Wherever a mostly yellow flame is mentioned, before what to do about it.
 <!-- part yellow-flame -->
-{{flame|A mostly yellow flame}} can be a sign of carbon monoxide. If an alarm sounds, or anyone has a headache or feels dizzy or sick, get everyone out and call 911 from outside. With neither, turn the knob to Off, open the windows if that's safe, and still get everyone out. From outside, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>). Stay out until they say it's safe, and don't use the burner until it's been checked.
+{{flame|A mostly yellow flame}} can be a sign of carbon monoxide, so get everyone out. On your way, if there's no alarm, nobody feels ill and there's no sign of gas, turn the knob to Off and open the windows. From outside, call 911 if an alarm sounds, or anyone has a headache or feels dizzy or sick. If not, call your gas company (SoCalGas: <a class="nb" href="tel:+18004272200">1-800-427-2200</a>). Stay out until they say it's safe, and leave the burner off until it's been checked.
 <!-- /part -->
